@@ -53,6 +53,7 @@ Earlier versions were called "Deutschmod" and shipped as `german_localization.dl
 
 ![Main menu, game settings and market hall in German](docs/screenshots/uebersicht.jpg)
 
+This release has a tool included that will generate these start screens. (no stolen artwork/AI)
 ![The main menu in all nine languages](docs/screenshots/hauptmenues.jpg)
 
 ## How it works
