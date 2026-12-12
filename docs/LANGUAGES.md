@@ -47,6 +47,10 @@ Slots come from `data/german_localization.tsv` and `data/extra_slots.tsv` (texts
 German and English and therefore missing in the German table). Month names contain no space. If a
 template is missing, the text concerned stays English.
 
+Every `resource:N` row of `data/render_translations.tsv`, and every German `render` row that is not
+already covered by a slot or the files table, must exist in each language; `cargo test` fails otherwise,
+so a German fix cannot silently stay German-only.
+
 For every embedded language, `cargo test` checks: valid slot, English original matches, `%`
 placeholders, backslash markup, line breaks and edge spaces unchanged, characters representable in
 Windows-1252, templates complete, render table buildable.

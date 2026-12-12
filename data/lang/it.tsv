@@ -1196,7 +1196,112 @@ render	Fortification	Fortificazione
 render	Select all	Seleziona tutto
 render	Capture	Abbordare
 render	Flee	Fuggire
+resource:20000	Options	Opzioni
+resource:20001	Fast forward	Avanti veloce
+resource:20002	Construction menu	Menu di costruzione
+resource:20003	End turn	Fine del turno
+resource:20004	Ships in port	Navi in porto
+resource:20005	Ships at sea	Navi in mare
+resource:20006	Convoys in port	Convogli in porto
+resource:20007	Convoys at sea	Convogli in mare
+resource:20008	News	Notizie
+resource:20009	Public notices	Avvisi pubblici
+resource:20010	Official letters	Scritti ufficiali
+resource:20011	Personal letters	Lettere personali
+resource:20012	Trading information	Informazioni commerciali
+resource:20013	Configure letter files	Configura l'archivio delle lettere
+resource:20014	Delete letters	Elimina lettera
+resource:20015	City data	Dati della città
+resource:20016	Municipal comparison	Confronto tra città
+resource:20017	Own company	Impresa propria
+resource:20018	Competition	Concorrenza
+resource:20019	Trading office	Fondaco
+resource:20020	City buildings	Edifici cittadini
+resource:20021	Raw materials	Materie prime
+resource:20022	Finishing	Trasformazione
+resource:20023	Change map	Cambia mappa
+resource:20024	Population	Abitanti
+resource:20025	Own buildings	Edifici propri
+resource:20026	Leave town	Lasciare la città
+resource:20027	Ship overview	Panoramica delle navi
+resource:20028	Goods	Merci
+resource:20029	Crew	Equipaggio
+resource:20031	Create convoy	Creare un convoglio
+resource:20032	Disband convoy	Sciogliere il convoglio
+resource:20033	Convoy view	Vista del convoglio
+resource:20034	Auto trade	Rotta commerciale
+resource:20035	Small catapult	piccola catapulta
+resource:20036	Small ballista	piccola balista
+resource:20037	Selling to the town	Vendita alla città
+resource:20038	Transfer to office	Trasferimento al fondaco
+resource:20039	Buying from town	Acquisto dalla città
+resource:20040	Transfer from office	Trasferimento dal fondaco
+resource:20041	Fortification	Fortificazione
+resource:20042	Continue	Continua
+resource:20043	Back	Indietro
+resource:20044	Demolish building	Demolire l'edificio
+resource:20045	Statistics	Statistiche
+resource:20046	Chronicle	Cronaca
+resource:20048	Select all	Seleziona tutto
+resource:20049	Capture	Abbordare
+resource:20050	Plunder	Saccheggiare
+resource:20051	Flee	Fuggire
 resource:20052	Surrender	Arrendersi
+resource:20053	Auction	Asta
+resource:20054	Quit	Esci dal gioco
+resource:20055	Load or Save Auto Trade	Carica o salva la rotta commerciale
+resource:20056	Dock in town	Attraccare in città
+resource:20057	Don't dock in town	Non attraccare in città
+resource:20058	Use town for repairs	Usare la città per le riparazioni
+resource:20059	Lock min. store quantity for auto trade ships	Bloccare la scorta minima delle navi
+resource:20060	Quantity, to remain in trading office	Quantità da lasciare nel fondaco
+resource:20061	Quantity, purchase maximum	Quantità fino a cui si acquista
+resource:20062	Quantity, to remain unsold	Quantità fino a cui si vende
+resource:30000	Market hall	Mercato coperto
+resource:30001	Shipyard	Cantiere navale
+resource:30002	Tavern	Taverna
+resource:30003	Town Hall	Municipio
+resource:30004	Church	Chiesa
+resource:30005	Money lender	Prestatore
+resource:30006	Market	Mercato
+resource:30007	Guild	Gilda
+resource:30008	Weapon smith	Fucina d'armi
+resource:30009	Bath house	Bagni pubblici
+resource:30010	Town information	Informazioni sulla città
+resource:30021	Harbourmaster	Capitano di porto
+resource:30022	Trade	Commercio
+resource:30027	Repair dock	Cantiere di riparazione
+resource:30042	Half-timbered house	Casa a graticcio
+resource:30044	Trading office	Fondaco
+resource:30045	Competition	Concorrenza
+resource:30047	Town gate	Porta della città
+resource:30051	Barn	Fienile
+resource:30080	Gabled house	Casa a timpano
+resource:30081	Merchant's House	Casa del mercante
+resource:30082	Well	Pozzo
+resource:30083	Grain farm	Azienda cerealicola
+resource:30084	Hemp farm	Coltivazione di canapa
+resource:30085	Sheep farm	Allevamento di pecore
+resource:30086	Cattle farm	Allevamento di bovini
+resource:30087	Fisherman's house	Casa del pescatore
+resource:30088	Brewery	Birreria
+resource:30089	Apiary	Apiario
+resource:30090	Weaving mill	Tessitoria
+resource:30091	Workshop	Officina
+resource:30092	Vineyard	Vigneto
+resource:30093	Hunting lodge	Casino di caccia
+resource:30094	Salt maker	Salina
+resource:30095	Coalmine	Miniera
+resource:30096	Iron smelter	Fonderia di ferro
+resource:30097	Pitchmaker	Produttore di pece
+resource:30098	Brickworks	Fornace
+resource:30099	Pottery	Bottega del vasaio
+resource:30100	Sawmill	Segheria
+resource:30101	Hospital	Ospedale
+resource:30102	Warehouse	Magazzino
+resource:30103	Coining	Zecca
+resource:30104	School	Scuola
+resource:30105	Chapel	Cappella
 render	Ready	Pronto
 render	Load or Save Auto Trade	Carica o salva la rotta commerciale
 render	Dock in town	Attraccare in città
@@ -1229,6 +1334,10 @@ render	Required XP	PE richiesti
 render	IronGoods	Ferramenta
 render	WhaleOil	Olio di balena
 render	PigIron	Ghisa
+render	amtliche Nachricht: Elections	Avviso ufficiale: Elezioni
+render	amtliche Nachricht: Hanse Day	Avviso ufficiale: Dieta anseatica
+render	He demands 50% of the loot.	Pretende il 50 % del bottino.
+render	Are you willing to announce a celebration?	Siete disposto ad annunciare una festa?
 addon	Pottery	Ceramica
 frag	month.Jan	gen
 frag	month.Feb	feb

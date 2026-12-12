@@ -1196,7 +1196,112 @@ render	Fortification	Fortificacao
 render	Select all	Selecionar tudo
 render	Capture	Abordar
 render	Flee	Fugir
+resource:20000	Options	Opcoes
+resource:20001	Fast forward	Avancar rápido
+resource:20002	Construction menu	Menu de construcao
+resource:20003	End turn	Terminar turno
+resource:20004	Ships in port	Navios no porto
+resource:20005	Ships at sea	Navios no mar
+resource:20006	Convoys in port	Comboios no porto
+resource:20007	Convoys at sea	Comboios no mar
+resource:20008	News	Notícias
+resource:20009	Public notices	Avisos públicos
+resource:20010	Official letters	Cartas oficiais
+resource:20011	Personal letters	Cartas pessoais
+resource:20012	Trading information	Informacao comercial
+resource:20013	Configure letter files	Configurar o arquivo de cartas
+resource:20014	Delete letters	Apagar cartas
+resource:20015	City data	Dados da cidade
+resource:20016	Municipal comparison	Comparacao de cidades
+resource:20017	Own company	Empresa própria
+resource:20018	Competition	Concorrência
+resource:20019	Trading office	Escritório comercial
+resource:20020	City buildings	Edifícios da cidade
+resource:20021	Raw materials	Matérias-primas
+resource:20022	Finishing	Transformacao
+resource:20023	Change map	Mudar mapa
+resource:20024	Population	Populacao
+resource:20025	Own buildings	Edifícios próprios
+resource:20026	Leave town	Sair da cidade
+resource:20027	Ship overview	Lista de navios
+resource:20028	Goods	Mercadorias
+resource:20029	Crew	Tripulacao
+resource:20031	Create convoy	Formar comboio
+resource:20032	Disband convoy	Dissolver comboio
+resource:20033	Convoy view	Vista do comboio
+resource:20034	Auto trade	Rota comercial
+resource:20035	Small catapult	catapulta pequena
+resource:20036	Small ballista	balista pequena
+resource:20037	Selling to the town	Venda à cidade
+resource:20038	Transfer to office	Transferência para o escritório
+resource:20039	Buying from town	Compra à cidade
+resource:20040	Transfer from office	Transferência do escritório
+resource:20041	Fortification	Fortificacao
+resource:20042	Continue	Continuar
+resource:20043	Back	Voltar
+resource:20044	Demolish building	Demolir edifício
+resource:20045	Statistics	Estatísticas
+resource:20046	Chronicle	Crónica
+resource:20048	Select all	Selecionar tudo
+resource:20049	Capture	Abordar
+resource:20050	Plunder	Pilhar
+resource:20051	Flee	Fugir
 resource:20052	Surrender	Render-se
+resource:20053	Auction	Leilao
+resource:20054	Quit	Sair
+resource:20055	Load or Save Auto Trade	Carregar ou guardar rota comercial
+resource:20056	Dock in town	Atracar na cidade
+resource:20057	Don't dock in town	Nao atracar na cidade
+resource:20058	Use town for repairs	Reparar na cidade
+resource:20059	Lock min. store quantity for auto trade ships	Bloquear existência mínima dos navios em rota comercial
+resource:20060	Quantity, to remain in trading office	Quantidade que fica no escritório
+resource:20061	Quantity, purchase maximum	Quantidade, compra máxima
+resource:20062	Quantity, to remain unsold	Quantidade que fica por vender
+resource:30000	Market hall	Mercado coberto
+resource:30001	Shipyard	Estaleiro
+resource:30002	Tavern	Taberna
+resource:30003	Town Hall	Câmara municipal
+resource:30004	Church	Igreja
+resource:30005	Money lender	Prestamista
+resource:30006	Market	Mercado
+resource:30007	Guild	Guilda
+resource:30008	Weapon smith	Ferreiro de armas
+resource:30009	Bath house	Banhos públicos
+resource:30010	Town information	Info da cidade
+resource:30021	Harbourmaster	Capitao do porto
+resource:30022	Trade	Comerciar
+resource:30027	Repair dock	Doca de reparacao
+resource:30042	Half-timbered house	Casa de enxaimel
+resource:30044	Trading office	Escritório comercial
+resource:30045	Competition	Concorrência
+resource:30047	Town gate	Porta da cidade
+resource:30051	Barn	Celeiro
+resource:30080	Gabled house	Casa de empena
+resource:30081	Merchant's House	Casa de mercador
+resource:30082	Well	Poco
+resource:30083	Grain farm	Quinta de cereais
+resource:30084	Hemp farm	Quinta de cânhamo
+resource:30085	Sheep farm	Quinta de ovelhas
+resource:30086	Cattle farm	Quinta de gado
+resource:30087	Fisherman's house	Casa de pescador
+resource:30088	Brewery	Cervejaria
+resource:30089	Apiary	Apiário
+resource:30090	Weaving mill	Tecelagem
+resource:30091	Workshop	Oficina
+resource:30092	Vineyard	Vinha
+resource:30093	Hunting lodge	Pavilhao de caca
+resource:30094	Salt maker	Salinas
+resource:30095	Coalmine	Mina
+resource:30096	Iron smelter	Fundicao de ferro
+resource:30097	Pitchmaker	Fábrica de pez
+resource:30098	Brickworks	Telheiro
+resource:30099	Pottery	Olaria
+resource:30100	Sawmill	Serracao
+resource:30101	Hospital	Hospital
+resource:30102	Warehouse	Armazém
+resource:30103	Coining	Casa da moeda
+resource:30104	School	Escola
+resource:30105	Chapel	Capela
 render	Ready	Pronto
 render	Load or Save Auto Trade	Carregar ou guardar rota comercial
 render	Dock in town	Atracar na cidade
@@ -1229,6 +1334,10 @@ render	Required XP	XP necessário
 render	IronGoods	Ferragens
 render	WhaleOil	Oleo de baleia
 render	PigIron	Ferro-gusa
+render	amtliche Nachricht: Elections	Aviso oficial: Eleicoes
+render	amtliche Nachricht: Hanse Day	Aviso oficial: Assembleia da Hansa
+render	He demands 50% of the loot.	Exige 50 % do saque.
+render	Are you willing to announce a celebration?	Estás disposto a anunciar uma festa?
 addon	Pottery	Cerâmica
 frag	month.Jan	jan
 frag	month.Feb	fev
@@ -1497,7 +1606,7 @@ frag	day_many	{n} dias
 0x29DA38	"I am pleased about your current delivery.	"Estou satisfeito com a tua entrega atual.
 0x29DA3C	As soon as you delivered the remaining %u	Assim que entregares os restantes %u
 0x29DA40	you get the agreed upon premium of %u	recebes o prémio acordado de %u
-0x29DA50	The pirates take	Os piratas capturam
+0x29DA50	The pirates take	Os piratas levam
 0x29DA54	and set sail.	e fazem-se ao mar.
 0x29DA58	on which you could load weapons."	onde poderias carregar armas."
 0x29DA5C	on which you can hire sailors.	onde podes contratar marinheiros.

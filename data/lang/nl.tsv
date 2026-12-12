@@ -1196,7 +1196,112 @@ render	Fortification	Versterking
 render	Select all	Alles selecteren
 render	Capture	Enteren
 render	Flee	Vluchten
+resource:20000	Options	Opties
+resource:20001	Fast forward	Vooruitspoelen
+resource:20002	Construction menu	Bouwmenu
+resource:20003	End turn	Beurt beeindigen
+resource:20004	Ships in port	Schepen in de haven
+resource:20005	Ships at sea	Schepen op zee
+resource:20006	Convoys in port	Konvooien in de haven
+resource:20007	Convoys at sea	Konvooien op zee
+resource:20008	News	Nieuws
+resource:20009	Public notices	Openbare mededelingen
+resource:20010	Official letters	Officiele geschriften
+resource:20011	Personal letters	Persoonlijke brieven
+resource:20012	Trading information	Handelsinformatie
+resource:20013	Configure letter files	Briefarchivering instellen
+resource:20014	Delete letters	Brief verwijderen
+resource:20015	City data	Stadsgegevens
+resource:20016	Municipal comparison	Stedenvergelijking
+resource:20017	Own company	Eigen onderneming
+resource:20018	Competition	Concurrentie
+resource:20019	Trading office	Kantoor
+resource:20020	City buildings	Stadsgebouwen
+resource:20021	Raw materials	Grondstoffen
+resource:20022	Finishing	Verwerking
+resource:20023	Change map	Kaart wijzigen
+resource:20024	Population	Inwoners
+resource:20025	Own buildings	Eigen gebouwen
+resource:20026	Leave town	Stad verlaten
+resource:20027	Ship overview	Scheepsoverzicht
+resource:20028	Goods	Waren
+resource:20029	Crew	Bemanning
+resource:20031	Create convoy	Konvooi samenstellen
+resource:20032	Disband convoy	Konvooi ontbinden
+resource:20033	Convoy view	Konvooioverzicht
+resource:20034	Auto trade	Handelsroute
+resource:20035	Small catapult	kleine blide
+resource:20036	Small ballista	kleine ballista
+resource:20037	Selling to the town	Verkoop aan de stad
+resource:20038	Transfer to office	Overboeking naar kantoor
+resource:20039	Buying from town	Aankoop van de stad
+resource:20040	Transfer from office	Overboeking van kantoor
+resource:20041	Fortification	Versterking
+resource:20042	Continue	Verder
+resource:20043	Back	Terug
+resource:20044	Demolish building	Gebouw afbreken
+resource:20045	Statistics	Statistieken
+resource:20046	Chronicle	Kroniek
+resource:20048	Select all	Alles selecteren
+resource:20049	Capture	Enteren
+resource:20050	Plunder	Plunderen
+resource:20051	Flee	Vluchten
 resource:20052	Surrender	Zich overgeven
+resource:20053	Auction	Veiling
+resource:20054	Quit	Spel afsluiten
+resource:20055	Load or Save Auto Trade	Handelsroute laden of opslaan
+resource:20056	Dock in town	In de stad aanleggen
+resource:20057	Don't dock in town	Niet in de stad aanleggen
+resource:20058	Use town for repairs	Stad voor reparaties gebruiken
+resource:20059	Lock min. store quantity for auto trade ships	Minimumvoorraad voor schepen vergrendelen
+resource:20060	Quantity, to remain in trading office	Hoeveelheid die in het kantoor blijft
+resource:20061	Quantity, purchase maximum	Hoeveelheid tot waar wordt ingekocht
+resource:20062	Quantity, to remain unsold	Hoeveelheid tot waar wordt verkocht
+resource:30000	Market hall	Markthal
+resource:30001	Shipyard	Scheepswerf
+resource:30002	Tavern	Herberg
+resource:30003	Town Hall	Stadhuis
+resource:30004	Church	Kerk
+resource:30005	Money lender	Geldschieter
+resource:30006	Market	Markt
+resource:30007	Guild	Gilde
+resource:30008	Weapon smith	Wapensmederij
+resource:30009	Bath house	Openbaar badhuis
+resource:30010	Town information	Stadsinformatie
+resource:30021	Harbourmaster	Havenmeester
+resource:30022	Trade	Handel
+resource:30027	Repair dock	Herstelwerf
+resource:30042	Half-timbered house	Vakwerkhuis
+resource:30044	Trading office	Kantoor
+resource:30045	Competition	Concurrentie
+resource:30047	Town gate	Stadspoort
+resource:30051	Barn	Schuur
+resource:30080	Gabled house	Gevelhuis
+resource:30081	Merchant's House	Koopmanshuis
+resource:30082	Well	Put
+resource:30083	Grain farm	Graanhoeve
+resource:30084	Hemp farm	Hennepteelt
+resource:30085	Sheep farm	Schapenteelt
+resource:30086	Cattle farm	Veeteelt
+resource:30087	Fisherman's house	Visserswoning
+resource:30088	Brewery	Brouwerij
+resource:30089	Apiary	Bijenstal
+resource:30090	Weaving mill	Weverij
+resource:30091	Workshop	Werkplaats
+resource:30092	Vineyard	Wijngaard
+resource:30093	Hunting lodge	Jachthut
+resource:30094	Salt maker	Zoutziederij
+resource:30095	Coalmine	Mijn
+resource:30096	Iron smelter	IJzersmelterij
+resource:30097	Pitchmaker	Pekstoker
+resource:30098	Brickworks	Steenbakkerij
+resource:30099	Pottery	Pottenbakkerij
+resource:30100	Sawmill	Houtzagerij
+resource:30101	Hospital	Gasthuis
+resource:30102	Warehouse	Pakhuis
+resource:30103	Coining	Munthuis
+resource:30104	School	School
+resource:30105	Chapel	Kapel
 render	Ready	Gereed
 render	Load or Save Auto Trade	Handelsroute laden of opslaan
 render	Dock in town	In de stad aanleggen
@@ -1229,6 +1334,10 @@ render	Required XP	Benodigde XP
 render	IronGoods	IJzerwaren
 render	WhaleOil	Traan
 render	PigIron	Ruwijzer
+render	amtliche Nachricht: Elections	Officiele mededeling: Verkiezingen
+render	amtliche Nachricht: Hanse Day	Officiele mededeling: Hanzedag
+render	He demands 50% of the loot.	Hij eist 50 % van de buit.
+render	Are you willing to announce a celebration?	Bent u bereid een feest aan te kondigen?
 addon	Pottery	Aardewerk
 frag	month.Jan	jan
 frag	month.Feb	feb
@@ -1497,7 +1606,7 @@ frag	day_many	{n} dagen
 0x29DA38	"I am pleased about your current delivery.	"Ik ben verheugd over uw huidige levering.
 0x29DA3C	As soon as you delivered the remaining %u	Zodra u de resterende %u
 0x29DA40	you get the agreed upon premium of %u	hebt geleverd, ontvangt u de afgesproken premie van %u
-0x29DA50	The pirates take	De piraten kapen
+0x29DA50	The pirates take	De piraten nemen
 0x29DA54	and set sail.	en zetten koers.
 0x29DA58	on which you could load weapons."	waarop u wapens zou kunnen laden."
 0x29DA5C	on which you can hire sailors.	waarop u matrozen kunt aanmonsteren.

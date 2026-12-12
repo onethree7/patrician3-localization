@@ -1196,7 +1196,112 @@ render	Fortification	Fortification
 render	Select all	Tout sélectionner
 render	Capture	Prendre à l'abordage
 render	Flee	Fuir
+resource:20000	Options	Options
+resource:20001	Fast forward	Avance rapide
+resource:20002	Construction menu	Menu de construction
+resource:20003	End turn	Fin du tour
+resource:20004	Ships in port	Navires au port
+resource:20005	Ships at sea	Navires en mer
+resource:20006	Convoys in port	Convois au port
+resource:20007	Convoys at sea	Convois en mer
+resource:20008	News	Nouvelles
+resource:20009	Public notices	Annonces publiques
+resource:20010	Official letters	Ecrits officiels
+resource:20011	Personal letters	Lettres personnelles
+resource:20012	Trading information	Informations commerciales
+resource:20013	Configure letter files	Configurer le classement des lettres
+resource:20014	Delete letters	Supprimer la lettre
+resource:20015	City data	Données de la ville
+resource:20016	Municipal comparison	Comparaison des villes
+resource:20017	Own company	Entreprise personnelle
+resource:20018	Competition	Concurrence
+resource:20019	Trading office	Comptoir
+resource:20020	City buildings	Bâtiments de la ville
+resource:20021	Raw materials	Matières premières
+resource:20022	Finishing	Transformation
+resource:20023	Change map	Changer de carte
+resource:20024	Population	Habitants
+resource:20025	Own buildings	Bâtiments personnels
+resource:20026	Leave town	Quitter la ville
+resource:20027	Ship overview	Apercu des navires
+resource:20028	Goods	Marchandises
+resource:20029	Crew	Equipage
+resource:20031	Create convoy	Créer un convoi
+resource:20032	Disband convoy	Dissoudre le convoi
+resource:20033	Convoy view	Vue du convoi
+resource:20034	Auto trade	Route commerciale
+resource:20035	Small catapult	petite catapulte
+resource:20036	Small ballista	petite baliste
+resource:20037	Selling to the town	Vente à la ville
+resource:20038	Transfer to office	Transfert vers le comptoir
+resource:20039	Buying from town	Achat à la ville
+resource:20040	Transfer from office	Transfert depuis le comptoir
+resource:20041	Fortification	Fortification
+resource:20042	Continue	Continuer
+resource:20043	Back	Retour
+resource:20044	Demolish building	Démolir le bâtiment
+resource:20045	Statistics	Statistiques
+resource:20046	Chronicle	Chronique
+resource:20048	Select all	Tout sélectionner
+resource:20049	Capture	Prendre à l'abordage
+resource:20050	Plunder	Piller
+resource:20051	Flee	Fuir
 resource:20052	Surrender	Se rendre
+resource:20053	Auction	Vente aux enchères
+resource:20054	Quit	Quitter le jeu
+resource:20055	Load or Save Auto Trade	Charger ou sauvegarder la route commerciale
+resource:20056	Dock in town	Accoster en ville
+resource:20057	Don't dock in town	Ne pas accoster en ville
+resource:20058	Use town for repairs	Utiliser la ville pour les réparations
+resource:20059	Lock min. store quantity for auto trade ships	Verrouiller le stock minimal des navires marchands automatiques
+resource:20060	Quantity, to remain in trading office	Quantité à conserver au comptoir
+resource:20061	Quantity, purchase maximum	Quantité maximale d'achat
+resource:20062	Quantity, to remain unsold	Quantité à conserver invendue
+resource:30000	Market hall	Halle du marché
+resource:30001	Shipyard	Chantier naval
+resource:30002	Tavern	Taverne
+resource:30003	Town Hall	Hôtel de ville
+resource:30004	Church	Eglise
+resource:30005	Money lender	Prêteur sur gages
+resource:30006	Market	Marché
+resource:30007	Guild	Guilde
+resource:30008	Weapon smith	Forge d'armes
+resource:30009	Bath house	Etuves publiques
+resource:30010	Town information	Informations sur la ville
+resource:30021	Harbourmaster	Maître de port
+resource:30022	Trade	Commerce
+resource:30027	Repair dock	Chantier de radoub
+resource:30042	Half-timbered house	Maison à colombages
+resource:30044	Trading office	Comptoir
+resource:30045	Competition	Concurrence
+resource:30047	Town gate	Porte de la ville
+resource:30051	Barn	Grange
+resource:30080	Gabled house	Maison à pignon
+resource:30081	Merchant's House	Maison de marchand
+resource:30082	Well	Puits
+resource:30083	Grain farm	Ferme céréalière
+resource:30084	Hemp farm	Culture du chanvre
+resource:30085	Sheep farm	Elevage de moutons
+resource:30086	Cattle farm	Elevage de bovins
+resource:30087	Fisherman's house	Maison de pêcheur
+resource:30088	Brewery	Brasserie
+resource:30089	Apiary	Rucher
+resource:30090	Weaving mill	Tissage
+resource:30091	Workshop	Atelier
+resource:30092	Vineyard	Vignoble
+resource:30093	Hunting lodge	Pavillon de chasse
+resource:30094	Salt maker	Saline
+resource:30095	Coalmine	Mine
+resource:30096	Iron smelter	Fonderie de fer
+resource:30097	Pitchmaker	Poissier
+resource:30098	Brickworks	Briqueterie
+resource:30099	Pottery	Atelier de potier
+resource:30100	Sawmill	Scierie
+resource:30101	Hospital	Hospice
+resource:30102	Warehouse	Entrepôt
+resource:30103	Coining	Hôtel des monnaies
+resource:30104	School	Ecole
+resource:30105	Chapel	Chapelle
 render	Ready	Prêt
 render	Load or Save Auto Trade	Charger ou sauvegarder la route commerciale
 render	Dock in town	Accoster en ville
@@ -1229,6 +1334,10 @@ render	Required XP	PX requis
 render	IronGoods	Quincaillerie de fer
 render	WhaleOil	Huile de baleine
 render	PigIron	Fonte brute
+render	amtliche Nachricht: Elections	Avis officiel : Elections
+render	amtliche Nachricht: Hanse Day	Avis officiel : Diète hanséatique
+render	He demands 50% of the loot.	Il exige 50 % du butin.
+render	Are you willing to announce a celebration?	Etes-vous disposé à annoncer une fête ?
 addon	Pottery	Poterie
 frag	month.Jan	janv.
 frag	month.Feb	févr.

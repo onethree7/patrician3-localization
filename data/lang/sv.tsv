@@ -1196,7 +1196,112 @@ render	Fortification	Befästning
 render	Select all	Markera alla
 render	Capture	Borda
 render	Flee	Fly
+resource:20000	Options	Alternativ
+resource:20001	Fast forward	Snabbspola
+resource:20002	Construction menu	Byggmeny
+resource:20003	End turn	Avsluta turen
+resource:20004	Ships in port	Skepp i hamn
+resource:20005	Ships at sea	Skepp till sjöss
+resource:20006	Convoys in port	Konvojer i hamn
+resource:20007	Convoys at sea	Konvojer till sjöss
+resource:20008	News	Nyheter
+resource:20009	Public notices	Offentliga anslag
+resource:20010	Official letters	Officiella skrivelser
+resource:20011	Personal letters	Personliga brev
+resource:20012	Trading information	Handelsinformation
+resource:20013	Configure letter files	Ställ in brevarkivet
+resource:20014	Delete letters	Radera brev
+resource:20015	City data	Stadsdata
+resource:20016	Municipal comparison	Jämförelse mellan städer
+resource:20017	Own company	Eget företag
+resource:20018	Competition	Konkurrens
+resource:20019	Trading office	Kontor
+resource:20020	City buildings	Stadsbyggnader
+resource:20021	Raw materials	Ravaror
+resource:20022	Finishing	Förädling
+resource:20023	Change map	Byt karta
+resource:20024	Population	Invanare
+resource:20025	Own buildings	Egna byggnader
+resource:20026	Leave town	Lämna staden
+resource:20027	Ship overview	Skeppsöversikt
+resource:20028	Goods	Varor
+resource:20029	Crew	Besättning
+resource:20031	Create convoy	Bilda konvoj
+resource:20032	Disband convoy	Upplös konvojen
+resource:20033	Convoy view	Konvojvy
+resource:20034	Auto trade	Handelsrutt
+resource:20035	Small catapult	liten katapult
+resource:20036	Small ballista	liten ballista
+resource:20037	Selling to the town	Försäljning till staden
+resource:20038	Transfer to office	Överföring till kontoret
+resource:20039	Buying from town	Inköp fran staden
+resource:20040	Transfer from office	Överföring fran kontoret
+resource:20041	Fortification	Befästning
+resource:20042	Continue	Fortsätt
+resource:20043	Back	Tillbaka
+resource:20044	Demolish building	Riv byggnaden
+resource:20045	Statistics	Statistik
+resource:20046	Chronicle	Krönika
+resource:20048	Select all	Markera alla
+resource:20049	Capture	Borda
+resource:20050	Plunder	Plundra
+resource:20051	Flee	Fly
 resource:20052	Surrender	Ge upp
+resource:20053	Auction	Auktion
+resource:20054	Quit	Avsluta spelet
+resource:20055	Load or Save Auto Trade	Ladda eller spara handelsrutt
+resource:20056	Dock in town	Lägg till i staden
+resource:20057	Don't dock in town	Lägg inte till i staden
+resource:20058	Use town for repairs	Reparera i staden
+resource:20059	Lock min. store quantity for auto trade ships	Las minsta lager för skepp pa handelsrutt
+resource:20060	Quantity, to remain in trading office	Mängd som stannar i kontoret
+resource:20061	Quantity, purchase maximum	Mängd att köpa till som mest
+resource:20062	Quantity, to remain unsold	Mängd som lämnas osald
+resource:30000	Market hall	Saluhall
+resource:30001	Shipyard	Skeppsvarv
+resource:30002	Tavern	Krog
+resource:30003	Town Hall	Radhus
+resource:30004	Church	Kyrka
+resource:30005	Money lender	Penningutlanare
+resource:30006	Market	Marknad
+resource:30007	Guild	Gille
+resource:30008	Weapon smith	Vapensmedja
+resource:30009	Bath house	Badstuga
+resource:30010	Town information	Stadsinfo
+resource:30021	Harbourmaster	Hamnkapten
+resource:30022	Trade	Handel
+resource:30027	Repair dock	Reparationsvarv
+resource:30042	Half-timbered house	Korsvirkeshus
+resource:30044	Trading office	Kontor
+resource:30045	Competition	Konkurrens
+resource:30047	Town gate	Stadsport
+resource:30051	Barn	Lada
+resource:30080	Gabled house	Gavelhus
+resource:30081	Merchant's House	Köpmansgard
+resource:30082	Well	Brunn
+resource:30083	Grain farm	Spannmalsgard
+resource:30084	Hemp farm	Hampodling
+resource:30085	Sheep farm	Farskötsel
+resource:30086	Cattle farm	Nötboskap
+resource:30087	Fisherman's house	Fiskarstuga
+resource:30088	Brewery	Bryggeri
+resource:30089	Apiary	Bigard
+resource:30090	Weaving mill	Väveri
+resource:30091	Workshop	Verkstad
+resource:30092	Vineyard	Vingard
+resource:30093	Hunting lodge	Jaktstuga
+resource:30094	Salt maker	Saltsjuderi
+resource:30095	Coalmine	Gruva
+resource:30096	Iron smelter	Järnsmedja
+resource:30097	Pitchmaker	Beckbrännare
+resource:30098	Brickworks	Tegelbruk
+resource:30099	Pottery	Krukmakeri
+resource:30100	Sawmill	Sagverk
+resource:30101	Hospital	Hospital
+resource:30102	Warehouse	Lagerhus
+resource:30103	Coining	Myntverk
+resource:30104	School	Skola
+resource:30105	Chapel	Kapell
 render	Ready	Redo
 render	Load or Save Auto Trade	Ladda eller spara handelsrutt
 render	Dock in town	Lägg till i staden
@@ -1229,6 +1334,10 @@ render	Required XP	Erforderliga EP
 render	IronGoods	Järnvaror
 render	WhaleOil	Valolja
 render	PigIron	Tackjärn
+render	amtliche Nachricht: Elections	Officiellt meddelande: Val
+render	amtliche Nachricht: Hanse Day	Officiellt meddelande: Hansedag
+render	He demands 50% of the loot.	Han kräver 50 % av bytet.
+render	Are you willing to announce a celebration?	Vill Ni utlysa en fest?
 addon	Pottery	Keramik
 frag	month.Jan	jan
 frag	month.Feb	feb
