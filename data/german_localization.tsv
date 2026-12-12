@@ -2421,8 +2421,8 @@
 0x2B2F20	0x2B2E98	The shipyard in %s is repairing %s for you. The actual condition amounts to %i%c. You will get a bill of %i\\C for the maintenance work.	Die Werft in %s repariert für Euch %s. Der aktuelle Zustand beträgt %i%c - für die Instandsetzung werden Euch %i\\C in Rechnung gestellt.
 0x2B3048	0x2B2F28	%s %s cannot be repaired. The shipyard in %s could not find any damage and wish a pleasant journey.	%s %s kann nicht repariert werden. Die Werft in %s konnte keine Beschädigungen feststellen und wünscht eine gute Fahrt.
 0x2B304C	0x2B2F90	%s %s cannot be repaired. The shipyard management in %s has found out that you cannot  pay the agreed price of %i\\C. Please arrange the required liquidity before placing  a new order.	%s %s kann nicht repariert werden. Die Werftleitung in %s hat festgestellt, daß Ihr den vereinbarten Reparaturpreis von %i\\C nicht bezahlen könnt. Bitte sorgt für die nötige Liquidität, bevor Ihr demnächst einen neuen Auftrag erteilt.
-0x2B30D8	0x2B3050	The construction work on a building in %s was completed on %s.\n%s %s is ready for use by your trading office.	Die Bauarbeiten für ein Gebäude in %s wurden am %s abgeschlossen.\n%s %s steht zur Nutzung durch Euer Kontor bereit.
-0x2B30DC	0x2B30C0	A new	Ein neues
+0x2B30D8	0x2B3050	The construction work on a building in %s was completed on %s.\n%s %s is ready for use by your trading office.	Die Bauarbeiten für ein Gebäude in %s wurden am %s abgeschlossen.\n%s (%s) steht zur Nutzung durch Euer Kontor bereit.
+0x2B30DC	0x2B30C0	A new	Der Neubau
 0x2B30E0	0x2B30C8	A new	Eine neue
 0x2B30E4	0x2B30D0	A new	Ein neuer
 0x2B317C	0x2B30E8	Captain %s %s has just completed formalities with the Harbour Master in %s and taken up his duties on %s.\nHe is waiting for orders for the ship.	Kapitän %s %s hat soeben die Formalitäten beim Hafenmeister in %s beendet und tritt auf der %s seinen Dienst an.\nEr erwartet neue Befehle für das Schiff.

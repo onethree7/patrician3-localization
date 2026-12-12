@@ -2490,7 +2490,7 @@ frag	day_many	{n} dias
 0x2B2F20	The shipyard in %s is repairing %s for you. The actual condition amounts to %i%c. You will get a bill of %i\\C for the maintenance work.	O estaleiro de %s está a reparar %s para ti. O estado atual é de %i%c. Receberás uma fatura de %i\\C pelos trabalhos de manutencao.
 0x2B3048	%s %s cannot be repaired. The shipyard in %s could not find any damage and wish a pleasant journey.	%s %s nao pode ser reparado. O estaleiro de %s nao encontrou qualquer dano e deseja-te boa viagem.
 0x2B304C	%s %s cannot be repaired. The shipyard management in %s has found out that you cannot  pay the agreed price of %i\\C. Please arrange the required liquidity before placing  a new order.	%s %s nao pode ser reparado. A direcao do estaleiro de %s verificou que nao podes pagar o preco acordado de %i\\C. Providencia a liquidez necessária antes de fazeres uma nova encomenda.
-0x2B30D8	The construction work on a building in %s was completed on %s.\n%s %s is ready for use by your trading office.	As obras de um edifício em %s foram concluídas em %s.\n%s %s está pronto a ser usado pelo teu escritório comercial.
+0x2B30D8	The construction work on a building in %s was completed on %s.\n%s %s is ready for use by your trading office.	As obras de um edifício em %s foram concluídas em %s.\n%s (%s) está pronto a ser usado pelo teu escritório comercial.
 0x2B317C	Captain %s %s has just completed formalities with the Harbour Master in %s and taken up his duties on %s.\nHe is waiting for orders for the ship.	O capitao %s %s acabou de concluir as formalidades com o capitao do porto de %s e assumiu funcoes no %s.\nAguarda ordens para o navio.
 0x2B31E0	The captain %s %s has hired a crew today. He is leaving in %s the %s, on which he last served.	O capitao %s %s contratou hoje uma tripulacao. Parte de %s a %s no navio em que serviu por último.
 0x2B3274	%s %s %s %s has received the new title of  %s in her hometown %s	%s %s %s %s recebeu o novo título de %s na sua cidade natal, %s.
@@ -3268,7 +3268,7 @@ frag	day_many	{n} dias
 0x2B2CBC	Warehouse	Armazém
 0x2B2CD0	Trading Office	Comércio do escritório
 0x2B2DF0	 and 	 e 
-0x2B30DC	A new	Um novo
+0x2B30DC	A new	O novo edifício
 0x2B30E0	A new	Uma nova
 0x2B30E4	A new	Um novo
 0x2B3AA4	 today.\nThe loan has to be repaid within the next 10 days; otherwise, you run the risk of a seizure.	 hoje.\nO empréstimo tem de ser reembolsado nos próximos dez dias; caso contrário, corres o risco de penhora.
