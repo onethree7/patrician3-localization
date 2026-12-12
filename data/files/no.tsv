@@ -741,7 +741,7 @@ scripts/tutorial_eng.ini	\\f1_Now click once on the population symbol on the tit
 scripts/tutorial_eng.ini	\\f1_In this window, you can also see how satisfied a particular group is. A dissatisfied or angry group of citizens cannot grow; on the contrary, it will shrink. To satisfy the citizens of a town, at the least, the most important goods must be available.	\\f1_I dette vinduet kan De ogsaa se hvor tilfreds en bestemt gruppe er. En misfornoeyd eller sint gruppe borgere kan ikke vokse; tvert imot krymper den. For aa tilfredsstille en bys borgere maa i det minste de viktigste varene vaere tilgjengelige.
 scripts/tutorial_eng.ini	\\f1_Incidentally, once a group has become mutinous, it'll take some time to get the mood back to normal again, therefore, you have to have patience. On the arrow to the right of "Satisfaction" you can recognise whether the mood of a group is improving or getting worse.	\\f1_For oevrig tar det tid aa faa stemningen tilbake til det normale naar en gruppe foerst har gjort mytteri; De maa altsaa ha taalmodighet. Paa pilen til hoeyre for "Tilfredshet" kan De se om en gruppes stemning blir bedre eller daarligere.
 scripts/tutorial_eng.ini	\\f1_But luckily, you are not the only trader who transports and supplies goods. However, you can have great influence on whether a town really grows to become one of importance.	\\f1_Men heldigvis er De ikke den eneste handlende som transporterer og leverer varer. De kan imidlertid ha stor innflytelse paa om en by virkelig vokser til en betydelig by.
-scripts/tutorial_eng.ini	\\f1_Apart from the availability of goods however, there are other factors that influence satisfaction. Wells, hospitals, good roads and the defence situation can all to some degree improve the quality of life in the town.	\\f1_I tillegg til tilgangen til varer er det andre faktorer som paavirker tilfredsheten. Broenner, sykehus, gode veier og forsvarssituasjonen kan alle i en viss utstrekning forbedre livskvaliteten i byen.
+scripts/tutorial_eng.ini	\\f1_Apart from the availability of goods however, there are other factors that influence satisfaction. Wells, hospitals, good roads and the defence situation can all to some degree improve the quality of life in the town.	\\f1_I tillegg til tilgangen til varer er det andre faktorer som paavirker tilfredsheten. Broenner, hospital, gode veier og forsvarssituasjonen kan alle i en viss utstrekning forbedre livskvaliteten i byen.
 scripts/tutorial_eng.ini	\\f1_Now click the "continue" button to end this chapter.	\\f1_Klikk naa paa knappen "fortsett" for aa avslutte dette kapitlet.
 scripts/tutorial_eng.ini	\\f1_Welcome to the tutorial on sea battles.\nDuring your long journeys through the sea area of the Hanse, you can repeatedly be attacked by pirates who, unfortunately, have nothing else in mind than to steal your ship and its cargo.	\\f1_Velkommen til oevelsen om sjoeslag.\nUnder de lange reisene Deres gjennom Hansaens sjoeomraade kan De gang paa gang bli angrepet av pirater, som dessverre ikke har annet i sinne enn aa stjele skipet Deres og lasten.
 scripts/tutorial_eng.ini	\\f1_If you meet a pirate on the sea map, you will be informed about it and additionally asked whether you want to handle the sea-battle automatically or manually. If you select manually, you will see this sea-battle view.	\\f1_Hvis De moeter en pirat paa sjoekartet, faar De beskjed om det og blir dessuten spurt om De vil haandtere sjoeslaget automatisk eller manuelt. Velger De manuelt, ser De denne sjoeslagsvisningen.
@@ -813,46 +813,46 @@ scripts/stadtauswahl.ini	Stadt-Info	Byinfo
 scripts/stadtauswahl.ini	Test	=
 scripts/stadtauswahl.ini	test	=
 # Guild and tavern names (scripts/namenstaedte_eng.txt, lines 41-120)
-scripts/namenstaedte_eng.txt	Scottish Guild	Skotsk laug
-scripts/namenstaedte_eng.txt	Castle Guild	Borglauget
-scripts/namenstaedte_eng.txt	York Moor Guild	York Moor-lauget
-scripts/namenstaedte_eng.txt	English Guild	Engelsk laug
-scripts/namenstaedte_eng.txt	Steelyard Guild	Staalhoflauget
-scripts/namenstaedte_eng.txt	Weavers' Guild	Veverlauget
-scripts/namenstaedte_eng.txt	Merchants' Guild	Kjoepmannslauget
+scripts/namenstaedte_eng.txt	Scottish Guild	Skotsk gilde
+scripts/namenstaedte_eng.txt	Castle Guild	Borggildet
+scripts/namenstaedte_eng.txt	York Moor Guild	York Moor-gildet
+scripts/namenstaedte_eng.txt	English Guild	Engelsk gilde
+scripts/namenstaedte_eng.txt	Steelyard Guild	Staalhofgildet
+scripts/namenstaedte_eng.txt	Weavers' Guild	Vevergildet
+scripts/namenstaedte_eng.txt	Merchants' Guild	Kjoepmannsgildet
 scripts/namenstaedte_eng.txt	Trading Community	Handelsfellesskapet
-scripts/namenstaedte_eng.txt	Brothers' Guild	Broedrelauget
-scripts/namenstaedte_eng.txt	St. Nicholas' Guild	Sankt Nikolaus laug
-scripts/namenstaedte_eng.txt	Carmelites' Guild	Karmelittlauget
-scripts/namenstaedte_eng.txt	Limfjord Guild	Limfjordlauget
-scripts/namenstaedte_eng.txt	Noble Guild	Adelslauget
-scripts/namenstaedte_eng.txt	Traders' Guild	Handelslauget
-scripts/namenstaedte_eng.txt	St. Jacob's Guild	Sankt Jakobs laug
-scripts/namenstaedte_eng.txt	Free Guild	Frilauget
-scripts/namenstaedte_eng.txt	St. Matilda's Guild	Sankt Mathildes laug
-scripts/namenstaedte_eng.txt	Boknavjard Guild	Boknavjardlauget
-scripts/namenstaedte_eng.txt	Tonsberg Guild	Toensberglauget
-scripts/namenstaedte_eng.txt	Skerry Guild	Skjaergaardslauget
-scripts/namenstaedte_eng.txt	Danish Guild	Dansk laug
-scripts/namenstaedte_eng.txt	Gotland Guild	Gotlandslauget
+scripts/namenstaedte_eng.txt	Brothers' Guild	Broedregildet
+scripts/namenstaedte_eng.txt	St. Nicholas' Guild	Sankt Nikolaus gilde
+scripts/namenstaedte_eng.txt	Carmelites' Guild	Karmelittgildet
+scripts/namenstaedte_eng.txt	Limfjord Guild	Limfjordgildet
+scripts/namenstaedte_eng.txt	Noble Guild	Adelsgildet
+scripts/namenstaedte_eng.txt	Traders' Guild	Handelsgildet
+scripts/namenstaedte_eng.txt	St. Jacob's Guild	Sankt Jakobs gilde
+scripts/namenstaedte_eng.txt	Free Guild	Frigildet
+scripts/namenstaedte_eng.txt	St. Matilda's Guild	Sankt Mathildes gilde
+scripts/namenstaedte_eng.txt	Boknavjard Guild	Boknavjardgildet
+scripts/namenstaedte_eng.txt	Tonsberg Guild	Toensberggildet
+scripts/namenstaedte_eng.txt	Skerry Guild	Skjaergaardsgildet
+scripts/namenstaedte_eng.txt	Danish Guild	Dansk gilde
+scripts/namenstaedte_eng.txt	Gotland Guild	Gotlandsgildet
 scripts/namenstaedte_eng.txt	Island Club	Oeyklubben
-scripts/namenstaedte_eng.txt	St. Stephen's Guild	Sankt Stefans laug
-scripts/namenstaedte_eng.txt	Councillors' Guild	Raadmannslauget
-scripts/namenstaedte_eng.txt	St. Eric's Guild	Sankt Eriks laug
-scripts/namenstaedte_eng.txt	Santa Maria Guild	Santa Maria-lauget
-scripts/namenstaedte_eng.txt	Northern Guild	Nordlauget
-scripts/namenstaedte_eng.txt	St. John's Guild	Sankt Hans laug
-scripts/namenstaedte_eng.txt	Rugenwald Guild	Rügenwaldlauget
-scripts/namenstaedte_eng.txt	Prussian Guild	Proeyssisk laug
-scripts/namenstaedte_eng.txt	Marian Guild	Marialauget
-scripts/namenstaedte_eng.txt	King's Guild	Kongelauget
+scripts/namenstaedte_eng.txt	St. Stephen's Guild	Sankt Stefans gilde
+scripts/namenstaedte_eng.txt	Councillors' Guild	Raadmannsgildet
+scripts/namenstaedte_eng.txt	St. Eric's Guild	Sankt Eriks gilde
+scripts/namenstaedte_eng.txt	Santa Maria Guild	Santa Maria-gildet
+scripts/namenstaedte_eng.txt	Northern Guild	Nordgildet
+scripts/namenstaedte_eng.txt	St. John's Guild	Sankt Hans gilde
+scripts/namenstaedte_eng.txt	Rugenwald Guild	Rügenwaldgildet
+scripts/namenstaedte_eng.txt	Prussian Guild	Proeyssisk gilde
+scripts/namenstaedte_eng.txt	Marian Guild	Mariagildet
+scripts/namenstaedte_eng.txt	King's Guild	Kongegildet
 scripts/namenstaedte_eng.txt	Klaipeda Club	Memelklubben
 scripts/namenstaedte_eng.txt	Windau Union	Windauforbundet
-scripts/namenstaedte_eng.txt	Crusaders' Guild	Korsfarerlauget
-scripts/namenstaedte_eng.txt	Eastern Traders' Guild	Oesthandlernes laug
-scripts/namenstaedte_eng.txt	German Guild	Tysk laug
+scripts/namenstaedte_eng.txt	Crusaders' Guild	Korsfarergildet
+scripts/namenstaedte_eng.txt	Eastern Traders' Guild	Oesthandlernes gilde
+scripts/namenstaedte_eng.txt	German Guild	Tysk gilde
 scripts/namenstaedte_eng.txt	Traders' Union	Handelsforbundet
-scripts/namenstaedte_eng.txt	St. Peter's Guild	Sankt Peders laug
+scripts/namenstaedte_eng.txt	St. Peter's Guild	Sankt Peders gilde
 scripts/namenstaedte_eng.txt	The Caledonian	Kaledonieren
 scripts/namenstaedte_eng.txt	Scot's Pub	=
 scripts/namenstaedte_eng.txt	Limerick	=
