@@ -228,7 +228,7 @@ pub(crate) fn configured_language() -> Result<&'static LanguageInfo, String> {
     resolve(setting.as_deref().unwrap_or(DEFAULT_LANGUAGE))
 }
 
-fn load_extra_slots() -> Result<Vec<TextEntry>, String> {
+pub(crate) fn load_extra_slots() -> Result<Vec<TextEntry>, String> {
     let input = include_str!("../data/extra_slots.tsv");
     let mut entries = Vec::new();
     for line in input

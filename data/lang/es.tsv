@@ -1196,7 +1196,112 @@ render	Fortification	Fortificación
 render	Select all	Seleccionar todo
 render	Capture	Abordar
 render	Flee	Huir
+resource:20000	Options	Opciones
+resource:20001	Fast forward	Avance rápido
+resource:20002	Construction menu	Menú de construcción
+resource:20003	End turn	Terminar turno
+resource:20004	Ships in port	Barcos en el puerto
+resource:20005	Ships at sea	Barcos en el mar
+resource:20006	Convoys in port	Convoyes en el puerto
+resource:20007	Convoys at sea	Convoyes en el mar
+resource:20008	News	Noticias
+resource:20009	Public notices	Avisos públicos
+resource:20010	Official letters	Escritos oficiales
+resource:20011	Personal letters	Cartas personales
+resource:20012	Trading information	Información comercial
+resource:20013	Configure letter files	Configurar el archivo de cartas
+resource:20014	Delete letters	Borrar carta
+resource:20015	City data	Datos de la ciudad
+resource:20016	Municipal comparison	Comparación de ciudades
+resource:20017	Own company	Empresa propia
+resource:20018	Competition	Competencia
+resource:20019	Trading office	Kontor
+resource:20020	City buildings	Edificios de la ciudad
+resource:20021	Raw materials	Materias primas
+resource:20022	Finishing	Transformación
+resource:20023	Change map	Cambiar mapa
+resource:20024	Population	Habitantes
+resource:20025	Own buildings	Edificios propios
+resource:20026	Leave town	Abandonar la ciudad
+resource:20027	Ship overview	Resumen de barcos
+resource:20028	Goods	Mercancías
+resource:20029	Crew	Tripulación
+resource:20031	Create convoy	Crear convoy
+resource:20032	Disband convoy	Disolver convoy
+resource:20033	Convoy view	Vista del convoy
+resource:20034	Auto trade	Ruta comercial
+resource:20035	Small catapult	catapulta pequenia
+resource:20036	Small ballista	ballesta de torno pequenia
+resource:20037	Selling to the town	Venta a la ciudad
+resource:20038	Transfer to office	Traspaso al Kontor
+resource:20039	Buying from town	Compra a la ciudad
+resource:20040	Transfer from office	Traspaso desde el Kontor
+resource:20041	Fortification	Fortificación
+resource:20042	Continue	Continuar
+resource:20043	Back	Atrás
+resource:20044	Demolish building	Derribar edificio
+resource:20045	Statistics	Estadísticas
+resource:20046	Chronicle	Crónica
+resource:20048	Select all	Seleccionar todo
+resource:20049	Capture	Abordar
+resource:20050	Plunder	Saquear
+resource:20051	Flee	Huir
 resource:20052	Surrender	Rendirse
+resource:20053	Auction	Subasta
+resource:20054	Quit	Salir del juego
+resource:20055	Load or Save Auto Trade	Cargar o guardar ruta comercial
+resource:20056	Dock in town	Atracar en la ciudad
+resource:20057	Don't dock in town	No atracar en la ciudad
+resource:20058	Use town for repairs	Usar la ciudad para reparaciones
+resource:20059	Lock min. store quantity for auto trade ships	Bloquear existencias mínimas de los barcos
+resource:20060	Quantity, to remain in trading office	Cantidad que permanece en el Kontor
+resource:20061	Quantity, purchase maximum	Cantidad hasta la que se compra
+resource:20062	Quantity, to remain unsold	Cantidad hasta la que se vende
+resource:30000	Market hall	Lonja
+resource:30001	Shipyard	Astillero
+resource:30002	Tavern	Taberna
+resource:30003	Town Hall	Ayuntamiento
+resource:30004	Church	Iglesia
+resource:30005	Money lender	Prestamista
+resource:30006	Market	Mercado
+resource:30007	Guild	Gremio
+resource:30008	Weapon smith	Herrería de armas
+resource:30009	Bath house	Banios públicos
+resource:30010	Town information	Información de la ciudad
+resource:30021	Harbourmaster	Capitán de puerto
+resource:30022	Trade	Comercio
+resource:30027	Repair dock	Astillero de reparaciones
+resource:30042	Half-timbered house	Casa de entramado
+resource:30044	Trading office	Kontor
+resource:30045	Competition	Competencia
+resource:30047	Town gate	Puerta de la ciudad
+resource:30051	Barn	Granero
+resource:30080	Gabled house	Casa de hastiales
+resource:30081	Merchant's House	Casa de mercader
+resource:30082	Well	Pozo
+resource:30083	Grain farm	Granja de cereales
+resource:30084	Hemp farm	Cultivo de cániamo
+resource:30085	Sheep farm	Cría de ovejas
+resource:30086	Cattle farm	Cría de ganado
+resource:30087	Fisherman's house	Casa de pescador
+resource:30088	Brewery	Cervecería
+resource:30089	Apiary	Colmenar
+resource:30090	Weaving mill	Telar
+resource:30091	Workshop	Taller
+resource:30092	Vineyard	Viniedo
+resource:30093	Hunting lodge	Pabellón de caza
+resource:30094	Salt maker	Salinas
+resource:30095	Coalmine	Mina
+resource:30096	Iron smelter	Fundición de hierro
+resource:30097	Pitchmaker	Peguero
+resource:30098	Brickworks	Tejar
+resource:30099	Pottery	Alfarería
+resource:30100	Sawmill	Aserradero
+resource:30101	Hospital	Hospital
+resource:30102	Warehouse	Almacén
+resource:30103	Coining	Casa de la moneda
+resource:30104	School	Escuela
+resource:30105	Chapel	Capilla
 render	Ready	Listo
 render	Load or Save Auto Trade	Cargar o guardar ruta comercial
 render	Dock in town	Atracar en la ciudad
@@ -1229,6 +1334,10 @@ render	Required XP	PX necesarios
 render	IronGoods	Ferretería
 render	WhaleOil	Aceite de ballena
 render	PigIron	Arrabio
+render	amtliche Nachricht: Elections	Notificación oficial: Elecciones
+render	amtliche Nachricht: Hanse Day	Notificación oficial: Dieta hanseática
+render	He demands 50% of the loot.	Exige el 50 % del botín.
+render	Are you willing to announce a celebration?	Estáis dispuesto a anunciar una fiesta?
 addon	Pottery	Cerámica
 frag	month.Jan	ene
 frag	month.Feb	feb

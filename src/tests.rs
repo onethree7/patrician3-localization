@@ -646,6 +646,45 @@ mod regression_tests {
     }
 
     #[test]
+    fn slots_copied_by_runtime_initializers_are_translated_in_every_language() {
+        let copies = load_copied_slots().unwrap();
+        let entries = load_translations().unwrap();
+        let extra = crate::language::load_extra_slots().unwrap();
+        let mut seen = HashSet::new();
+        for (copy, slot) in &copies {
+            assert!(seen.insert(*copy), "copy 0x{copy:X} is listed twice");
+            assert!(
+                entries.iter().all(|entry| entry.slot_rva != *copy),
+                "copy 0x{copy:X} is itself a slot"
+            );
+            assert!(
+                entries
+                    .iter()
+                    .chain(&extra)
+                    .any(|entry| entry.slot_rva == *slot),
+                "copied slot 0x{slot:X} is not in the slot tables"
+            );
+        }
+        // Statistics labels (issues #8, #9) are drawn from the copies.
+        for slot in [0x2C18F0, 0x2C18FC, 0x2C1918, 0x2C1940] {
+            assert!(copies.iter().any(|(_, copied)| *copied == slot));
+        }
+        for language in crate::language::LANGUAGES {
+            let bundle = crate::language::load(language.code).unwrap();
+            for (_, slot) in &copies {
+                // German leaves slots whose text is identical ("Name") untranslated.
+                let german_identical =
+                    language.code == "de" && extra.iter().any(|entry| entry.slot_rva == *slot);
+                assert!(
+                    german_identical || bundle.entries.iter().any(|entry| entry.slot_rva == *slot),
+                    "{} lacks copied slot 0x{slot:X}",
+                    language.code
+                );
+            }
+        }
+    }
+
+    #[test]
     fn abbreviated_months_are_slots_but_not_global_render_keys() {
         let entries = load_translations().unwrap();
         let render = load_render_translations(&entries).unwrap();
@@ -790,6 +829,39 @@ mod language_tests {
 
     fn bundle(code: &str) -> Bundle {
         language::load(code).unwrap_or_else(|error| panic!("{code}: {error}"))
+    }
+
+    /// German is the reference: every text it translates through a string resource or at
+    /// render time must reach the other languages too, so later German fixes are not lost.
+    #[test]
+    fn every_language_covers_the_german_resource_and_render_rows() {
+        let german = crate::render_overrides().unwrap();
+        for language in LANGUAGES.iter().filter(|language| language.code != "de") {
+            let bundle = bundle(language.code);
+            let mut missing = Vec::new();
+            for (scope, source, _) in &german {
+                let covered = match *scope {
+                    "render" => {
+                        let english = encode_cp1252(source, "test").unwrap();
+                        bundle
+                            .overrides
+                            .iter()
+                            .any(|row| row.0 == "render" && row.1 == *source)
+                            || bundle
+                                .entries
+                                .iter()
+                                .any(|entry| entry.source.as_bytes() == english)
+                            || language.files.contains(&format!("\t{source}\t"))
+                    }
+                    "frag" | "addon" => true,
+                    _ => bundle.overrides.iter().any(|row| row.0 == *scope),
+                };
+                if !covered {
+                    missing.push(format!("{scope} {source}"));
+                }
+            }
+            assert!(missing.is_empty(), "{} lacks {missing:?}", language.code);
+        }
     }
 
     #[test]

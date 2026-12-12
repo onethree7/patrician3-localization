@@ -14,9 +14,13 @@ use std::{
     },
 };
 use windows::core::{PCSTR, PCWSTR};
+use windows::Win32::Foundation::HMODULE;
 use windows::Win32::System::{
     Diagnostics::Debug::{OutputDebugStringA, ReadProcessMemory},
-    LibraryLoader::GetModuleHandleW,
+    LibraryLoader::{
+        GetModuleFileNameW, GetModuleHandleExW, GetModuleHandleW,
+        GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS, GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT,
+    },
     Threading::GetCurrentProcess,
 };
 use windows::Win32::UI::WindowsAndMessaging::{MessageBoxW, MB_ICONERROR, MB_OK};
@@ -881,6 +885,26 @@ fn encode_cp1252(value: &str, field: &str) -> Result<Vec<u8>, String> {
         .collect()
 }
 
+/// Variables that C runtime initializers fill from text slots (`copy`, `slot`).
+fn load_copied_slots() -> Result<Vec<(usize, usize)>, String> {
+    include_str!("../data/copied_slots.tsv")
+        .lines()
+        .filter(|line| !line.is_empty() && !line.starts_with('#'))
+        .map(
+            |line| match line.split('\t').collect::<Vec<_>>().as_slice() {
+                [copy, slot, _] => {
+                    let copy = parse_rva(copy, "copy RVA")?;
+                    if copy + 4 > GAME_IMAGE_SIZE {
+                        return Err(format!("Copy RVA is outside the supported image: {line}"));
+                    }
+                    Ok((copy, parse_rva(slot, "copied slot RVA")?))
+                }
+                _ => Err(format!("Malformed copied slot: {line}")),
+            },
+        )
+        .collect()
+}
+
 fn load_translations() -> Result<Vec<TextEntry>, String> {
     let input = include_str!("../data/german_localization.tsv");
     let input = input.strip_prefix('\u{feff}').unwrap_or(input);
@@ -941,6 +965,35 @@ unsafe fn read_process_bytes(address: usize, length: usize) -> Result<Vec<u8>, S
     Ok(bytes)
 }
 
+/// Explains a redirected slot when its pointer leads into another loaded module,
+/// typically a second copy of this mod under an older file name.
+fn foreign_owner_hint(pointer: usize, base: usize) -> String {
+    if (base..base + GAME_IMAGE_SIZE).contains(&pointer) {
+        return String::new();
+    }
+    let mut module = HMODULE::default();
+    let found = unsafe {
+        GetModuleHandleExW(
+            GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS | GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT,
+            PCWSTR(pointer as *const u16),
+            &mut module,
+        )
+    };
+    // Translations usually live on the heap; then only the fact is known, not the owner.
+    let (name_de, name_en) = if found.as_bool() {
+        let mut path = [0u16; 260];
+        let length = unsafe { GetModuleFileNameW(module, &mut path) } as usize;
+        let path = String::from_utf16_lossy(&path[..length.min(path.len())]);
+        let name = path.rsplit(['\\', '/']).next().unwrap_or(&path).to_string();
+        (name.clone(), name)
+    } else {
+        ("Eine andere Mod".to_string(), "Another mod".to_string())
+    };
+    format!(
+        "\n\n{name_de} hat die Texte bereits ersetzt. Nur eine Übersetzungs-DLL im Ordner mods behalten (alte german_localization.dll löschen).\n{name_en} already replaced the texts. Keep only one localization DLL in the mods folder (delete an old german_localization.dll)."
+    )
+}
+
 unsafe fn install() -> Result<usize, String> {
     if std::mem::size_of::<usize>() != 4 {
         return Err("Only x86 is supported".into());
@@ -963,6 +1016,14 @@ unsafe fn install() -> Result<usize, String> {
         return Err("Unsupported executable headers".into());
     }
 
+    // Should not be in the code, but you know how it is: someone didn't read the README
+    // and kept the old German DLL next to this one.
+    let old_dll = std::env::current_exe()
+        .ok()
+        .and_then(|exe| Some(exe.parent()?.join("mods").join("german_localization.dll")));
+    if old_dll.is_some_and(|path| path.exists()) {
+        return Err("mods\\german_localization.dll ist eine alte Version dieser Mod, bitte löschen.\nmods\\german_localization.dll is an old version of this mod, please delete it.".into());
+    }
     let language = language::configured_language()?;
     let bundle = language::load(language.code)?;
     let render_translations = build_render_translations(
@@ -991,8 +1052,9 @@ unsafe fn install() -> Result<usize, String> {
         if slot.read_unaligned() as usize != base + entry.text_rva {
             if strict {
                 return Err(format!(
-                    "Unexpected source pointer at slot 0x{:X}",
-                    entry.slot_rva
+                    "Unexpected source pointer at slot 0x{:X}{}",
+                    entry.slot_rva,
+                    foreign_owner_hint(slot.read_unaligned() as usize, base)
                 ));
             }
             skipped += 1;
@@ -1042,6 +1104,24 @@ unsafe fn install() -> Result<usize, String> {
                 .to_vec(),
         }
     }));
+    // C runtime initializers copied some slots before the mod started; those copies
+    // still point at the English text. A copy that holds anything else stays untouched.
+    for (copy_rva, slot_rva) in load_copied_slots()? {
+        let Some(entry) = entries.iter().find(|entry| entry.slot_rva == slot_rva) else {
+            continue;
+        };
+        let copy = (base + copy_rva) as *const u32;
+        if copy.read_unaligned() as usize != base + entry.text_rva {
+            continue;
+        }
+        patches.push(patch::Patch {
+            address: base + copy_rva,
+            before: ((base + entry.text_rva) as u32).to_le_bytes().to_vec(),
+            after: (entry.translation.as_ptr() as usize as u32)
+                .to_le_bytes()
+                .to_vec(),
+        });
+    }
     let count = entries.len();
     // Keep replacement strings alive even if Windows prevents a complete rollback.
     TRANSLATIONS

@@ -1196,7 +1196,112 @@ render	Fortification	Befestning
 render	Select all	Velg alle
 render	Capture	Entre
 render	Flee	Flykt
+resource:20000	Options	Valg
+resource:20001	Fast forward	Spol frem
+resource:20002	Construction menu	Byggemeny
+resource:20003	End turn	Avslutt runden
+resource:20004	Ships in port	Skip i havn
+resource:20005	Ships at sea	Skip til sjoes
+resource:20006	Convoys in port	Konvoier i havn
+resource:20007	Convoys at sea	Konvoier til sjoes
+resource:20008	News	Nyheter
+resource:20009	Public notices	Offentlige kunngjoeringer
+resource:20010	Official letters	Offisielle brev
+resource:20011	Personal letters	Personlige brev
+resource:20012	Trading information	Handelsinformasjon
+resource:20013	Configure letter files	Sett opp brevarkivet
+resource:20014	Delete letters	Slett brev
+resource:20015	City data	Bydata
+resource:20016	Municipal comparison	Bysammenligning
+resource:20017	Own company	Eget firma
+resource:20018	Competition	Konkurranse
+resource:20019	Trading office	Handelskontor
+resource:20020	City buildings	Bybygninger
+resource:20021	Raw materials	Raavarer
+resource:20022	Finishing	Foredling
+resource:20023	Change map	Bytt kart
+resource:20024	Population	Folketall
+resource:20025	Own buildings	Egne bygninger
+resource:20026	Leave town	Forlat byen
+resource:20027	Ship overview	Skipsoversikt
+resource:20028	Goods	Varer
+resource:20029	Crew	Mannskap
+resource:20031	Create convoy	Danne konvoi
+resource:20032	Disband convoy	Opploes konvoien
+resource:20033	Convoy view	Konvoivisning
+resource:20034	Auto trade	Handelsrute
+resource:20035	Small catapult	liten katapult
+resource:20036	Small ballista	liten ballista
+resource:20037	Selling to the town	Salg til byen
+resource:20038	Transfer to office	Overfoering til kontoret
+resource:20039	Buying from town	Kjoep fra byen
+resource:20040	Transfer from office	Overfoering fra kontoret
+resource:20041	Fortification	Befestning
+resource:20042	Continue	Fortsett
+resource:20043	Back	Tilbake
+resource:20044	Demolish building	Riv bygningen
+resource:20045	Statistics	Statistikk
+resource:20046	Chronicle	Kroenike
+resource:20048	Select all	Velg alle
+resource:20049	Capture	Entre
+resource:20050	Plunder	Plyndre
+resource:20051	Flee	Flykte
 resource:20052	Surrender	Overgi seg
+resource:20053	Auction	Auksjon
+resource:20054	Quit	Avslutt
+resource:20055	Load or Save Auto Trade	Last eller lagre handelsrute
+resource:20056	Dock in town	Legg til kai i byen
+resource:20057	Don't dock in town	Ikke legg til kai i byen
+resource:20058	Use town for repairs	Reparer i byen
+resource:20059	Lock min. store quantity for auto trade ships	Laas minste lager for skip paa handelsrute
+resource:20060	Quantity, to remain in trading office	Mengde som blir igjen i kontoret
+resource:20061	Quantity, purchase maximum	Mengde, hoeyeste kjoep
+resource:20062	Quantity, to remain unsold	Mengde som forblir usolgt
+resource:30000	Market hall	Markedshall
+resource:30001	Shipyard	Skipsverft
+resource:30002	Tavern	Vertshus
+resource:30003	Town Hall	Raadhus
+resource:30004	Church	Kirke
+resource:30005	Money lender	Pengeutlaaner
+resource:30006	Market	Marked
+resource:30007	Guild	Gilde
+resource:30008	Weapon smith	Vaapensmed
+resource:30009	Bath house	Offentlig badstue
+resource:30010	Town information	Byinfo
+resource:30021	Harbourmaster	Havnefogd
+resource:30022	Trade	Handle
+resource:30027	Repair dock	Reparasjonsdokk
+resource:30042	Half-timbered house	Bindingsverkshus
+resource:30044	Trading office	Handelskontor
+resource:30045	Competition	Konkurranse
+resource:30047	Town gate	Byport
+resource:30051	Barn	Laave
+resource:30080	Gabled house	Gavlhus
+resource:30081	Merchant's House	Kjoepmannsgaard
+resource:30082	Well	Broenn
+resource:30083	Grain farm	Kornbruk
+resource:30084	Hemp farm	Hampaaker
+resource:30085	Sheep farm	Sauegaard
+resource:30086	Cattle farm	Februk
+resource:30087	Fisherman's house	Fiskerhus
+resource:30088	Brewery	Bryggeri
+resource:30089	Apiary	Bigaard
+resource:30090	Weaving mill	Veveri
+resource:30091	Workshop	Verksted
+resource:30092	Vineyard	Vingaard
+resource:30093	Hunting lodge	Jakthytte
+resource:30094	Salt maker	Saltsyderi
+resource:30095	Coalmine	Gruve
+resource:30096	Iron smelter	Jernsmelteverk
+resource:30097	Pitchmaker	Bekbrenneri
+resource:30098	Brickworks	Teglverk
+resource:30099	Pottery	Pottemakeri
+resource:30100	Sawmill	Sagbruk
+resource:30101	Hospital	Sykehus
+resource:30102	Warehouse	Lagerhus
+resource:30103	Coining	Myntverk
+resource:30104	School	Skole
+resource:30105	Chapel	Kapell
 render	Ready	Klar
 render	Load or Save Auto Trade	Last eller lagre handelsrute
 render	Dock in town	Legg til kai i byen
@@ -1229,6 +1334,10 @@ render	Required XP	Noedvendig EP
 render	IronGoods	Jernvarer
 render	WhaleOil	Hvalolje
 render	PigIron	Raajern
+render	amtliche Nachricht: Elections	Offisiell melding: Valg
+render	amtliche Nachricht: Hanse Day	Offisiell melding: Hansadag
+render	He demands 50% of the loot.	Han krever 50 % av byttet.
+render	Are you willing to announce a celebration?	Er De villig til aa kunngjoere en fest?
 addon	Pottery	Keramikk
 frag	month.Jan	jan
 frag	month.Feb	feb
@@ -1497,7 +1606,7 @@ frag	day_many	{n} dager
 0x29DA38	"I am pleased about your current delivery.	"Jeg er fornoeyd med den naavaerende leveransen Deres.
 0x29DA3C	As soon as you delivered the remaining %u	Saa snart De har levert de resterende %u
 0x29DA40	you get the agreed upon premium of %u	faar De den avtalte premien paa %u
-0x29DA50	The pirates take	Piratene kaprer
+0x29DA50	The pirates take	Piratene tar
 0x29DA54	and set sail.	og setter seil.
 0x29DA58	on which you could load weapons."	hvor De kunne laste vaapen."
 0x29DA5C	on which you can hire sailors.	hvor De kan moenstre sjoefolk.

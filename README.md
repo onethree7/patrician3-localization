@@ -86,6 +86,7 @@ patrician3-localization/
 │   ├── german_localization.tsv
 │   ├── render_translations.tsv
 │   ├── extra_slots.tsv
+│   ├── copied_slots.tsv    slot copies made before the mod starts (tools/textkit/crtcopies.py)
 │   ├── files/              texts of the game files, one table per language, source.tsv = English
 │   ├── glossary/           town names per language
 │   ├── lang/               one table per additional language
