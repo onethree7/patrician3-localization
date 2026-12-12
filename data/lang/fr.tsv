@@ -2080,7 +2080,7 @@ frag	day_many	{n} jours
 0x2A9648	\\f1_The proposal was rejected by %d votes to %d with %d abstentions. The military will not be allowed to expand for the time being.	\\f1_La proposition a été rejetée par %d voix contre %d, avec %d abstentions. La milice ne pourra pas être augmentée pour le moment.
 0x2A964C	\\f1_The proposal was accepted by %d votes to %d, with %d abstentions. A new tax rate has been set at %d%%.	\\f1_La proposition a été adoptée par %d voix contre %d, avec %d abstentions. Un nouveau taux d'imposition a été fixé à %d%%.
 0x2A9650	\\f1_The proposal was rejected by %d votes to %d with %d abstentions. The tax rate of %d%% remains unchanged.	\\f1_La proposition a été rejetée par %d voix contre %d, avec %d abstentions. Le taux d'imposition de %d%% reste inchangé.
-0x2A9654	\\f1_You can choose between the following orders, each will allow you to be put forward as candidate for Alderman:	\\f1_Vous pouvez choisir entre les missions suivantes ; chacune vous permettra d'être proposé comme candidat au rang d'échevin :
+0x2A9654	\\f1_You can choose between the following orders, each will allow you to be put forward as candidate for Alderman:	\\f1_Vous pouvez choisir entre les missions suivantes ; chacune vous permettra d'être proposé comme candidat au rang d'alderman :
 0x2A966C	\\f1_The Hanseatic League intends to create a new trade and production town in the %s. Negotiations with the prince have already been successfully concluded. Now they are looking for a town manager to erect the various buildings and build a town wall.	\\f1_La Hanse entend fonder une nouvelle ville de commerce et de production en %s. Les négociations avec le prince ont déjà abouti. On cherche à présent un administrateur de ville chargé d'ériger les divers bâtiments et de construire un rempart.
 0x2A9670	\\f1_An overland trade route is to be established between two towns in the %s. Your task is to bring in the necessary raw materials.	\\f1_Une route commerciale terrestre doit être établie entre deux villes en %s. Votre tâche est d'apporter les matières premières nécessaires.
 0x2A9674	\\f1_The Hanseatic League is being targeted by a notorious pirate. Your task is to find him and put a stop to his activities.	\\f1_La Hanse est prise pour cible par un pirate notoire. Votre tâche est de le trouver et de mettre un terme à ses activités.
@@ -2092,7 +2092,7 @@ frag	day_many	{n} jours
 0x2A968C	\\f1_Many thanks for offering to go after the notorious pirate %s %s.\nIt is up to you to decide whether you wish to sink his ship or take him prisoner once you have found him.\nYou have got to have located and stopped the pirate by %d. %s %d.	\\f1_Grand merci de vous être proposé pour traquer le pirate notoire %s %s.\nA vous de décider si vous voulez couler son navire ou le faire prisonnier une fois que vous l'aurez trouvé.\nVous devez avoir repéré et arrêté le pirate avant le %d %s %d.
 0x2A9690	\\f1_Many thanks for offering to find the pirates' nest.\nYou have been given a map showing the approximate position of the hideout.\nYou have got until %d. %s. %d to destroy the pirates hideaway.	\\f1_Grand merci de vous être proposé pour trouver le nid de pirates.\nOn vous a remis une carte montrant la position approximative du repaire.\nVous avez jusqu'au %d %s %d pour détruire le repaire des pirates.
 0x2A9694	\\f1_Many thanks for offering to bring the town of %s back to prosperity.\nSupply the town and build businesses and housing so that the population increases.\nYour aim is to increase the population there to at least %$5$d people by %$2$d. %$3$s %$4$d.	\\f1_Grand merci de vous être proposé pour ramener la ville de %s à la prospérité.\nApprovisionnez la ville et construisez des établissements et des logements afin que la population augmente.\nVotre but est d'y porter la population à au moins %$5$d personnes avant le %$2$d %$3$s %$4$d.
-0x2A9698	\\f1_The Hanseatic League has no contracts on offer right now so that you can be put forward for the Alderman elections.	\\f1_La Hanse n'a actuellement aucune mission à offrir qui vous permettrait d'être proposé aux élections d'échevin.
+0x2A9698	\\f1_The Hanseatic League has no contracts on offer right now so that you can be put forward for the Alderman elections.	\\f1_La Hanse n'a actuellement aucune mission à offrir qui vous permettrait d'être proposé aux élections d'alderman.
 0x2A969C	\\f1_The Hanseatic League is currently being attacked by a huge number of pirates.	\\f1_La Hanse est actuellement attaquée par un très grand nombre de pirates.
 0x2A96A4	to create a pirate fleet.	de créer une flotte de pirates.
 0x2A96AC	to create a pirate fleet	de créer une flotte de pirates
@@ -2162,8 +2162,8 @@ frag	day_many	{n} jours
 0x2AA448	\\f1_You can't train this unit as the town council has not authorised further units.	\\f1_Vous ne pouvez pas former cette unité, car le conseil de la ville n'a pas autorisé d'unités supplémentaires.
 0x2AA44C	\\f1_The town council has authorised a total of %u units.	\\f1_Le conseil de la ville a autorisé au total %u unités.
 0x2AA450	\\f1_The weapons needed by this unit are not available in your trading office.	\\f1_Les armes dont cette unité a besoin ne sont pas disponibles dans votre comptoir.
-0x2AA4B4	\\c\\f4_%s %s is an Alderman	\\c\\f4_%s %s est doyen des échevins
-0x2AA4B8	\\c\\f4_%s %s is an Alderman	\\c\\f4_%s %s est doyen des échevins
+0x2AA4B4	\\c\\f4_%s %s is an Alderman	\\c\\f4_%s %s est alderman
+0x2AA4B8	\\c\\f4_%s %s is an Alderman	\\c\\f4_%s %s est alderman
 0x2AA674	\\c\\f1_Today saw the betrothal of %s %s in a splendid wedding ceremony. The blushing bride %s %s was given away by her father.	\\c\\f1_Aujourd'hui ont été célébrées les noces de %s %s en une splendide cérémonie. La mariée rougissante %s %s fut conduite à l'autel par son père.
 0x2AA678	\\c\\f1_Today saw a splendid wedding ceremony taking place, where %s %s was married to the handsom %s %s, watched by her tearful mother.	\\c\\f1_Aujourd'hui a eu lieu une splendide cérémonie de mariage où %s %s a épousé le bel %s %s, sous le regard de sa mère en larmes.
 0x2AA67C	\\c\\f1_After searching far and wide you have at last found the treasure.	\\c\\f1_Après de longues recherches aux quatre coins du monde, vous avez enfin trouvé le trésor.
@@ -2176,8 +2176,8 @@ frag	day_many	{n} jours
 0x2AA9B4	\\c\\f1_You have put an end to the pirate %s %s's games and with this have fulfilled the contract bestowed upon you.	\\c\\f1_Vous avez mis fin aux agissements du pirate %s %s et rempli ainsi la mission qui vous avait été confiée.
 0x2AA9B8	\\c\\f1_You have destroyed the pirate hideout. Your mission is complete.	\\c\\f1_Vous avez détruit le repaire des pirates. Votre mission est accomplie.
 0x2AA9BC	\\c\\f1_You have helped the town of %s regain new vigour and have therefore fulfilled your contract.	\\c\\f1_Vous avez aidé la ville de %s à retrouver une nouvelle vigueur et avez ainsi rempli votre mission.
-0x2AAB84	The %s %s %s of %s was elected as the new Alderman on this Hanse Day.	Le %s %s %s de %s a été élu nouvel échevin lors de cette Diète hanséatique.
-0x2AAB88	The %s %s %s of %s was elected as the new Alderman on this Hanse Day.	Le %s %s %s de %s a été élu nouvel échevin lors de cette Diète hanséatique.
+0x2AAB84	The %s %s %s of %s was elected as the new Alderman on this Hanse Day.	Le %s %s %s de %s a été élu nouvel alderman lors de cette Diète hanséatique.
+0x2AAB88	The %s %s %s of %s was elected as the new Alderman on this Hanse Day.	Le %s %s %s de %s a été élu nouvel alderman lors de cette Diète hanséatique.
 0x2AAB8C	Betrothal of %s %s to %s %s	Noces de %s %s avec %s %s
 0x2AAB90	%s %s has discovered treasure.	%s %s a découvert un trésor.
 0x2AAB94	You have discovered treasure.	Vous avez découvert un trésor.
@@ -2211,7 +2211,7 @@ frag	day_many	{n} jours
 0x2ABA84	You have removed the pirate hideout in %s.	Vous avez éliminé le repaire de pirates de %s.
 0x2ABA88	Your care and dedication have made the town of %s prosper once again.	Vos soins et votre dévouement ont fait prospérer de nouveau la ville de %s.
 0x2ABA8C	\nThe Hanseatic League is therefore deeply in your debt.\n\n	\nLa Hanse vous est donc profondément redevable.\n\n
-0x2ABA90	You will be added to the list of candidates standing for the next Alderman elections	Vous avez été inscrit sur la liste des candidats aux prochaines élections d'échevin.
+0x2ABA90	You will be added to the list of candidates standing for the next Alderman elections	Vous avez été inscrit sur la liste des candidats aux prochaines élections d'alderman.
 0x2ABA98	to establish the town of %s.	pour fonder la ville de %s.
 0x2ABA9C	to improve the overland trade route between %s and %s.	pour améliorer la route commerciale terrestre entre %s et %s.
 0x2ABAA0	to stop the pirate %s %s.	pour mettre fin aux agissements du pirate %s %s.
@@ -2260,8 +2260,8 @@ frag	day_many	{n} jours
 0x2ADD58	has imposed an extra tax on Hanseatic League businesses.	a imposé un impôt extraordinaire aux établissements de la Hanse.
 0x2ADD74	\n\\l\nAn extraordinary Hanse Day has been declared in %s on %d. %s %d	\n\\l\nUne Diète hanséatique extraordinaire se tient à %s le %d %s %d
 0x2ADD78	\nThe subject for discussion is %s%s as %s\n\n	\nL'objet de la discussion est %s%s, car %s\n\n
-0x2ADD7C	\\lThe %s Alderman\n%s %s	\\lL'échevin %s\n%s %s
-0x2ADD80	\\lThe %s Alderman\n%s %s	\\lL'échevin %s\n%s %s
+0x2ADD7C	\\lThe %s Alderman\n%s %s	\\lL'alderman %s\n%s %s
+0x2ADD80	\\lThe %s Alderman\n%s %s	\\lL'alderman %s\n%s %s
 0x2ADD84	\\cExport tax in %s\n\\l\n	\\cDroit d'exportation à %s\n\\l\n
 0x2ADD88	\\cExtra tax in %s\n\\l\n	\\cImpôt extraordinaire à %s\n\\l\n
 0x2ADD8C	\\cPirate activity in %s\n\\l\n	\\cPiraterie à %s\n\\l\n
@@ -2273,17 +2273,17 @@ frag	day_many	{n} jours
 0x2ADDA4	It was announced today after statements from many local traders that Hanseatic trade offices in %s have been plundered. The situation is made all the more worrying as it would appear that this action was ordered by the Lord Mayor himself.	Il a été annoncé aujourd'hui, après les déclarations de nombreux marchands locaux, que des comptoirs hanséatiques à %s ont été pillés. La situation est d'autant plus inquiétante qu'il semblerait que cette action ait été ordonnée par le bourgmestre lui-même.
 0x2ADDA8	Pirate raids have of late been increasing so sharply, that many traders are worried about their goods and chattles.	Les attaques de pirates se sont multipliées si fortement ces derniers temps que de nombreux marchands s'inquiètent pour leurs biens et leurs effets.
 0x2ADDAC	\nIf an extraordinary Hanse Day is called to address this question, then each individual member of the Hanseatic League will be informed via a special letter.	\nSi une Diète hanséatique extraordinaire est convoquée pour traiter cette question, chaque membre de la Hanse en sera informé par une lettre spéciale.
-0x2ADDB0	\nThe Alderman is currently investigating whether an extraordinary Hanse Day should be called because of this situation.	\nL'échevin examine actuellement s'il y a lieu de convoquer une Diète hanséatique extraordinaire en raison de cette situation.
-0x2ADDB4	\nThe Alderman is currently investigating whether an extraordinary Hanse Day should be called because of this unbelievable situation.	\nL'échevin examine actuellement s'il y a lieu de convoquer une Diète hanséatique extraordinaire en raison de cette situation incroyable.
-0x2ADDB8	\nIn connection with this, the Alderman is just investigating whether or not to call an extraordinary Hanse Day.	\nA ce propos, l'échevin examine précisément s'il faut ou non convoquer une Diète hanséatique extraordinaire.
+0x2ADDB0	\nThe Alderman is currently investigating whether an extraordinary Hanse Day should be called because of this situation.	\nL'alderman examine actuellement s'il y a lieu de convoquer une Diète hanséatique extraordinaire en raison de cette situation.
+0x2ADDB4	\nThe Alderman is currently investigating whether an extraordinary Hanse Day should be called because of this unbelievable situation.	\nL'alderman examine actuellement s'il y a lieu de convoquer une Diète hanséatique extraordinaire en raison de cette situation incroyable.
+0x2ADDB8	\nIn connection with this, the Alderman is just investigating whether or not to call an extraordinary Hanse Day.	\nA ce propos, l'alderman examine précisément s'il faut ou non convoquer une Diète hanséatique extraordinaire.
 0x2ADDBC	\n\\r\nHanseatic League Council	\n\\r\nLe Conseil de la Hanse
-0x2ADDC0	Honourable Alderman %s %s,\n\n	Honorable échevin %s %s,\n\n
-0x2ADDC4	Honourable Alderman %s %s,\n\n	Honorable échevin %s %s,\n\n
+0x2ADDC0	Honourable Alderman %s %s,\n\n	Honorable alderman %s %s,\n\n
+0x2ADDC4	Honourable Alderman %s %s,\n\n	Honorable alderman %s %s,\n\n
 0x2ADDC8	I have with my own eyes seen a pirate ship sailing to safety in %s's port. This means that %s is protecting pirates or could even be despatching them to weaken the position of the Hanseatic League. We must take immediate action against %s!	J'ai vu de mes propres yeux un navire pirate faire voile vers un abri sûr dans le port de %s. Cela signifie que %s protège des pirates, voire les envoie pour affaiblir la position de la Hanse. Nous devons agir sans délai contre %s !
 0x2ADDCC	My trading office in %s was robbed last night. I am positive that this monstrous action was planned at the highest level and puts not just my own, but the safety of all the local traders in %s in jeapody. I feel there must be no hesitation by the Hanseatic League in taking urgent action against %s.	Mon comptoir de %s a été dévalisé la nuit dernière. Je suis convaincu que cet acte monstrueux a été prémédité au plus haut niveau et met en péril non seulement ma propre sécurité, mais celle de tous les marchands de %s. J'estime que la Hanse ne doit pas hésiter à agir d'urgence contre %s.
 0x2ADDD0	\n\\r\n%s %s	\n\\r\n%s %s
 0x2ADDD4	\\cDemand for a Hanse Day \n\\l\n10 days ago saw an event the consequences of which must be discussed by the members of the Hanseatic League. Yet you have still not called for a Hanse Day! This must be remedied most urgently, as only swift and determined action can protect the interests of the Hanseatic League! Please proceed apace to your office in the Town Hall of %s.\n\\r\nThe Hanseatic League Council	\\cRequête pour une Diète hanséatique \n\\l\nIl y a 10 jours s'est produit un événement dont les conséquences doivent être discutées par les membres de la Hanse. Et pourtant vous n'avez toujours pas convoqué de Diète hanséatique ! Il faut y remédier de toute urgence, car seule une action rapide et résolue peut protéger les intérêts de la Hanse ! Veuillez vous rendre sans tarder à votre bureau de l'hôtel de ville de %s.\n\\r\nLe Conseil de la Hanse
-0x2ADDD8	\\cHanse Day was not called\n\\l\nIt is your duty as the Hanseatic League's Alderman to call a Hanse Day in the wake of any important event. It has come to our attention that recently you failed in this duty, despite a reminder from the council. Such behaviour reduces the faith the Lord Mayors have in you and not least damages your reputation throughout the Hanseatic League\n\\r\nThe Hanseatic League Council	\\cDiète hanséatique non convoquée\n\\l\nIl est de votre devoir, en tant qu'échevin de la Hanse, de convoquer une Diète hanséatique à la suite de tout événement important. Il est venu à notre connaissance que vous avez récemment manqué à ce devoir, malgré un rappel du conseil. Une telle conduite diminue la confiance que les bourgmestres placent en vous et nuit, qui plus est, à votre réputation dans toute la Hanse\n\\r\nLe Conseil de la Hanse
+0x2ADDD8	\\cHanse Day was not called\n\\l\nIt is your duty as the Hanseatic League's Alderman to call a Hanse Day in the wake of any important event. It has come to our attention that recently you failed in this duty, despite a reminder from the council. Such behaviour reduces the faith the Lord Mayors have in you and not least damages your reputation throughout the Hanseatic League\n\\r\nThe Hanseatic League Council	\\cDiète hanséatique non convoquée\n\\l\nIl est de votre devoir, en tant qu'alderman de la Hanse, de convoquer une Diète hanséatique à la suite de tout événement important. Il est venu à notre connaissance que vous avez récemment manqué à ce devoir, malgré un rappel du conseil. Une telle conduite diminue la confiance que les bourgmestres placent en vous et nuit, qui plus est, à votre réputation dans toute la Hanse\n\\r\nLe Conseil de la Hanse
 0x2ADDDC	\nHanse Day in %s\n\\l\n\\d %s was debating the formation of a pirate fleet today.\n	\nDiète hanséatique à %s\n\\l\n\\d %s a débattu aujourd'hui de la formation d'une flotte de pirates.\n
 0x2AE5C8	\\dYou stand accused of taking part in a punishable offence, undermining the good of the Hanseatic League.	\\dVous êtes accusé d'avoir pris part à un acte punissable, portant atteinte au bien de la Hanse.
 0x2AE608	%s have sworn that they recognised your ship %s	%s, plusieurs témoins ont juré avoir reconnu votre navire %s
@@ -2661,8 +2661,8 @@ frag	day_many	{n} jours
 0x2B88C8	After a long expedition to the end of the world,  %s %s %s %s %s has discovered a new country.	Après une longue expédition au bout du monde, %s %s %s %s %s a découvert un nouveau pays.
 0x2B8924	%s %s %s %s %s has discovered a new goods transhipment location in the far South.	%s %s %s %s %s a découvert un nouveau lieu de transbordement de marchandises dans l'extrême Sud.
 0x2B8974	%s %s %s %s %s has located a friendly new Indian tribe in the new world.	%s %s %s %s %s a trouvé une nouvelle tribu indienne amicale dans le Nouveau Monde.
-0x2B8A68	The %s %s %s %s from %s was elected as the new Alderman of the Hanseatic League at todays Hanseatic conference at %s.	%s %s %s %s de %s a été élu nouvel échevin de la Hanse lors de la diète hanséatique d'aujourd'hui à %s.
-0x2B8A6C	The %s %s %s %s from %s was elected as the new Alderman of the Hanseatic League at todays Hanseatic conference at %s.	%s %s %s %s de %s a été élu nouvel échevin de la Hanse lors de la diète hanséatique d'aujourd'hui à %s.
+0x2B8A68	The %s %s %s %s from %s was elected as the new Alderman of the Hanseatic League at todays Hanseatic conference at %s.	%s %s %s %s de %s a été élu nouvel alderman de la Hanse lors de la diète hanséatique d'aujourd'hui à %s.
+0x2B8A6C	The %s %s %s %s from %s was elected as the new Alderman of the Hanseatic League at todays Hanseatic conference at %s.	%s %s %s %s de %s a été élu nouvel alderman de la Hanse lors de la diète hanséatique d'aujourd'hui à %s.
 0x2B8AB8	An extraordinary meeting of the Hanseatic League was held in %s today.	Une assemblée extraordinaire de la Hanse s'est tenue aujourd'hui à %s.
 0x2B8B60	The black death is sweping through the narrow streets and alleys of %s. Many inhabitants are seeking their salvation through this harvest of the grim reaper.	La peste noire ravage les ruelles et venelles étroites de %s. Nombreux sont les habitants qui cherchent leur salut devant cette moisson de la grande faucheuse.
 0x2B8BE0	A great conflagration of fire is spreading through %s. The firemen have not succeeded in taming the red devil today.	Un grand incendie se propage dans %s. Les pompiers n'ont pas réussi aujourd'hui à dompter le diable rouge.
@@ -3001,7 +3001,7 @@ frag	day_many	{n} jours
 0x2A0748	Councillor	conseiller
 0x2A074C	Patrician	patricien
 0x2A0750	Lord Mayor	bourgmestre
-0x2A0754	Alderman	échevin
+0x2A0754	Alderman	alderman
 0x2A0808	Stock	Stock
 0x2A080C	sell to	vendre à
 0x2A0810	buy from	acheter auprès de
@@ -3085,36 +3085,36 @@ frag	day_many	{n} jours
 0x2A3398	\\c\\f1_You are now a recognized trader in your hometown.	\\c\\f1_Vous êtes désormais un négociant reconnu dans votre ville natale.
 0x2A339C	\\c\\f1_You have now reached the level of a merchant in your hometown.	\\c\\f1_Dans votre ville natale, vous avez désormais atteint le rang de marchand.
 0x2A33A0	\\c\\f1_You now have the status of a traveling merchant in your hometown.	\\c\\f1_Vous avez désormais, dans votre ville natale, le statut de marchand au long cours.
-0x2A33B0	\\c\\f1_Congratulations! You have been elected as the new Alderman of the Hanseatic League.	\\c\\f1_Félicitations ! Vous avez été élu nouvel échevin de la Hanse.
+0x2A33B0	\\c\\f1_Congratulations! You have been elected as the new Alderman of the Hanseatic League.	\\c\\f1_Félicitations ! Vous avez été élu nouvel alderman de la Hanse.
 0x2A33D0	\\c\\f1_... and thereby won the game	\\c\\f1_... et ainsi gagné la partie
 0x2A33E4	\\c\\f1_You are now a recognized trader in your hometown.	\\c\\f1_Vous êtes désormais une négociante reconnue dans votre ville natale.
 0x2A33E8	\\c\\f1_You have now reached the level of a merchant in your hometown.	\\c\\f1_Dans votre ville natale, vous avez désormais atteint le rang de marchande.
 0x2A33EC	\\c\\f1_You now have the status of a traveling merchant in your hometown.	\\c\\f1_Vous avez désormais, dans votre ville natale, le statut de marchande au long cours.
-0x2A33F4	\\c\\f1_Congratulations! You have been elected as the new Alderman of the Hanseatic League.	\\c\\f1_Félicitations ! Vous avez été élue nouvelle échevine de la Hanse.
+0x2A33F4	\\c\\f1_Congratulations! You have been elected as the new Alderman of the Hanseatic League.	\\c\\f1_Félicitations ! Vous avez été élue nouvelle alderman de la Hanse.
 0x2A3808	\\c\\f4_Trader	\\c\\f4_Négociant
 0x2A380C	\\c\\f4_Merchant	\\c\\f4_Marchand
 0x2A3810	\\c\\f4_Travelling Merchant	\\c\\f4_Marchand au long cours
 0x2A3814	\\c\\f4_Rank of Patrician	\\c\\f4_Rang de patricien
 0x2A3818	\\c\\f4_Appointed councillor	\\c\\f4_Nommé conseiller
-0x2A3820	\\c\\f4_You are Alderman	\\c\\f4_Vous êtes échevin
+0x2A3820	\\c\\f4_You are Alderman	\\c\\f4_Vous êtes alderman
 0x2A386C	\\c\\f4_Trader	\\c\\f4_Négociante
 0x2A3870	\\c\\f4_Merchant	\\c\\f4_Marchande
 0x2A3874	\\c\\f4_Travelling Merchant	\\c\\f4_Marchande au long cours
 0x2A3878	\\c\\f4_Rank of Patrician	\\c\\f4_Rang de patricienne
 0x2A387C	\\c\\f4_Appointed councillor	\\c\\f4_Nommée conseillère
-0x2A3884	\\c\\f4_You are Alderman	\\c\\f4_Vous êtes échevine
+0x2A3884	\\c\\f4_You are Alderman	\\c\\f4_Vous êtes alderman
 0x2A3BD0	You are Trader	Vous êtes négociant
 0x2A3BD4	You are Merchant	Vous êtes marchand
 0x2A3BD8	You are Travelling Merchant	Vous êtes marchand au long cours
 0x2A3BDC	You are Patrician	Vous êtes patricien
 0x2A3BE0	You are councillor	Vous êtes conseiller
-0x2A3BE8	You are Alderman	Vous êtes échevin
+0x2A3BE8	You are Alderman	Vous êtes alderman
 0x2A3C34	You are Trader	Vous êtes négociante
 0x2A3C38	You are Merchant	Vous êtes marchande
 0x2A3C3C	You are Travelling Merchant	Vous êtes marchande au long cours
 0x2A3C40	You are Patrician	Vous êtes patricienne
 0x2A3C44	You are councillor	Vous êtes conseillère
-0x2A3C4C	You are Alderman	Vous êtes échevine
+0x2A3C4C	You are Alderman	Vous êtes alderman
 0x2A3F74	bad	mauvais
 0x2A3F88	Shopkeeper	Boutiquier
 0x2A3F8C	Trader	Négociant
@@ -3122,7 +3122,7 @@ frag	day_many	{n} jours
 0x2A3F98	Councillor	conseiller
 0x2A3F9C	Patrician	patricien
 0x2A3FA0	Lord Mayor	bourgmestre
-0x2A3FA4	Alderman	échevin
+0x2A3FA4	Alderman	alderman
 0x2A4390	Announce celebration	Annoncer une fête
 0x2A439C	Announce celebration	Fête annoncée
 0x2A4674	\n\\c\\f0_Network failure\n\n\\l\\f1_A synchronizing error has occured.\nIt is recommended to stop the current game and to start a new network game by loading the savegame "network". This savegame has been created automatically when the error occured.	\n\\c\\f0_Erreur réseau\n\n\\l\\f1_Une erreur de synchronisation s'est produite.\nIl est recommandé d'arrêter la partie en cours et de démarrer une nouvelle partie en réseau en chargeant la sauvegarde "network". Cette sauvegarde a été créée automatiquement lors de l'erreur.
@@ -3179,12 +3179,12 @@ frag	day_many	{n} jours
 0x2AB634	 Lord Mayor 	 bourgmestre 
 0x2AB638	Honourable 	Honorable 
 0x2AB63C	 Lady Mayoress 	 bourgmestresse 
-0x2AB640	,\n\nThe Hanseatic League council has long been observing your meteoric rise in establishing yourself as one of the most successful traders in the Hanseatic League. Even the office of Alderman appears to be coming within your grasp in the not too distant future. However consider this: Only someone who is exemplory in supporting the Hanseatic League 's interests and expansion can expect to become Alderman. Therefore accept and fulfill special contracts and prove yourself worthy by your deeds as well as with your gold. Come to my office in the town hall, 	,\n\nLe conseil de la Hanse observe depuis longtemps votre ascension fulgurante vers le rang des marchands les plus prospères de la Hanse. La charge d'échevin ne semble plus très éloignée. Mais songez-y : seul peut devenir échevin celui qui se montre exemplaire dans le soutien aux intérêts et à l'expansion de la Hanse. Acceptez donc des contrats spéciaux et prouvez, par leur exécution, que vous savez briller non seulement par votre or, mais aussi par vos actes. Venez à mon bureau de l'hôtel de ville le 
+0x2AB640	,\n\nThe Hanseatic League council has long been observing your meteoric rise in establishing yourself as one of the most successful traders in the Hanseatic League. Even the office of Alderman appears to be coming within your grasp in the not too distant future. However consider this: Only someone who is exemplory in supporting the Hanseatic League 's interests and expansion can expect to become Alderman. Therefore accept and fulfill special contracts and prove yourself worthy by your deeds as well as with your gold. Come to my office in the town hall, 	,\n\nLe conseil de la Hanse observe depuis longtemps votre ascension fulgurante vers le rang des marchands les plus prospères de la Hanse. La charge d'alderman ne semble plus très éloignée. Mais songez-y : seul peut devenir alderman celui qui se montre exemplaire dans le soutien aux intérêts et à l'expansion de la Hanse. Acceptez donc des contrats spéciaux et prouvez, par leur exécution, que vous savez briller non seulement par votre or, mais aussi par vos actes. Venez à mon bureau de l'hôtel de ville le 
 0x2AB644	 so that we can have a little chat about some Hanseatic League business. \n\nRespectfully yours,\n	 afin que nous puissions discuter de quelques affaires de la Hanse.\n\nRespectueusement,\n
 0x2AB648	the 	le 
-0x2AB64C	 Alderman\n	 échevin\n
+0x2AB64C	 Alderman\n	 alderman\n
 0x2AB650	the 	la 
-0x2AB654	 Alderman\n	 échevine\n
+0x2AB654	 Alderman\n	 alderman\n
 0x2AB744	 has eliminated a pirate hideout.	 a éliminé un repaire de pirates.
 0x2ABA94	You received a contract 	Vous aviez recu la mission de 
 0x2ABB78	,\n\n\\lLast night our warehouses in 	,\n\n\\lLa nuit dernière, nos entrepôts de 
@@ -3249,7 +3249,7 @@ frag	day_many	{n} jours
 0x2B0384	Name	Nommer
 0x2B0500	Save	Sauvegarder
 0x2B0540	...Trading Office transfer	...Transfert de comptoir
-0x2B061C	School	Ecole élémentaire
+0x2B061C	School	Ecole
 0x2B1364	 (Sunk)\n	 (Coulé)\n
 0x2B1368	 (Seized)\n	 (Capturé)\n
 0x2B1750	 where new and lucrative trade opportunities have been discovered.\n	 où de nouvelles et lucratives possibilités de commerce ont été découvertes.\n

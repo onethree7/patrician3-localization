@@ -156,9 +156,9 @@ an empty gap, so the translations use these substitutions (a unit test enforces 
 
 | Language | Substitution |
 |---|---|
-| sv | `å` -> `a` |
+| sv | `å` -> `aa` (the older Swedish spelling, as in da and no) |
 | da, no | `å` -> `aa`, `æ` -> `ae`, `ø` -> `oe` (accepted digraph spelling) |
-| es | `ñ` -> `ni`, `¡` `¿` dropped |
+| es | `ñ` -> `nn` (the Old Castilian spelling it comes from: anno, sennor), `¡` `¿` dropped |
 | pt | `ã` -> `a`, `õ` -> `o`, `ç` -> `c` |
 | fr | `ç` -> `c`, `ï` -> `i`, `œ` -> `oe`, `« »` -> `"` |
 | nl | `ë` -> `e`, `ï` -> `i` |
@@ -178,7 +178,8 @@ cogs), not in dictionary or machine style. Guidelines:
 2. Hanseatic terms without a common equivalent stay in their Hanseatic form
    (Alderman, Kontor, Schnigge, Kraier).
 3. The player is addressed in the polite or plural form of the language, not in today's everyday
-   address ("vous", "u", "ni", "De").
+   address ("vous", "u", "Ni", "De", "I", "vos", "voi", "vós"). Letters between family members or
+   from rogues may use the familiar form where the original does.
 4. Currencies and measures in the unit of the time (Last, not tonne).
 5. Short labels stay short: buttons in the base form, without punctuation.
 6. English is authoritative for the meaning; German is only a reference for length and context.
@@ -190,15 +191,16 @@ cogs), not in dictionary or machine style. Guidelines:
 | Trading office | Kontor | comptoir | kantoor | Kontor | fondaco | kontor | kontor | kontor | escritório |
 | Hanseatic League | Hanse | Hanse | Hanze | Hansa | Lega anseatica | Hansan | Hansaen | Hansaen | Hansa |
 | Hanse Day | Hansetag | diète hanséatique | Hanzedag | dieta hanseática | dieta anseatica | hansedag | hansedag | hansadag | assembleia da Hansa |
-| Alderman | Eldermann | alderman | olderman | alderman | alderman | äldermann | oldermand | olderman | vereador |
-| Lord Mayor | Bürgermeister | bourgmestre | burgemeester | burgomaestre | borgomastro | borgmästare | borgmester | borgermester | burgomestre |
-| Guild | Gilde | guilde | gilde | gremio | gilda | gille | lav | gilde | guilda |
+| Alderman | Eldermann | alderman | olderman | alderman | alderman | ålderman | oldermand | olderman | alderman |
+| Lord Mayor | Bürgermeister | bourgmestre | burgemeester | alcalde | borgomastro | borgmästare | borgmester | borgermester | burgomestre |
+| Guild | Gilde | guilde | gilde | gremio | gilda | gille | gilde (craft guild: lav) | gilde (craft guild: laug) | guilda |
 | Cog | Kogge | cogue | kogge | coca | cocca | kogg | kogge | kogge | cogue |
 | Hulk | Holk | hourque | hulk | holk | holk | holk | holk | holk | hulque |
 | Snaikka | Schnigge | schnigge | snikke | schnigge | schnigge | snäcka | snekke | schnigge | schnigge |
 | Crayer | Kraier | kraier | kraeyer | kraier | kraier | kraier | kraier | kraier | kraier |
 | Load (measure) | Last | last | last | last | last | läst | læst | last | last |
 | Prince | Landesfürst | prince territorial | landsheer | príncipe | principe | furste | fyrste | fyrste | príncipe |
+| Hospital | Spital | hôpital | gasthuis | hospital | ospedale | hospital | hospital | hospital | hospital |
 | Town hall | Rathaus | hôtel de ville | stadhuis | ayuntamiento | municipio | rådhus | rådhus | rådhus | câmara municipal |
 
 All languages are translated in this form; the glossary is the common starting point, individual words

@@ -1628,9 +1628,9 @@ frag	day_many	{n} dagen
 0x29EE38	\\f1_Lord Mayor of %s is %s %s %s %s.	\\f1_De burgemeester van %s is %s %s %s %s.
 0x29EE3C	\\f1_Lady Mayoress of %s is %s %s %s %s.	\\f1_De burgemeester van %s is %s %s %s %s.
 0x29EE8C	\\f1_The next Lord Mayor's election takes place on %d. %s %d. The following citizens from %s have been nominated to date:	\\f1_De volgende burgemeestersverkiezing vindt plaats op %d %s %d. De volgende burgers uit %s zijn tot dusver voorgedragen:
-0x29EE90	\\f1_Alderman of the Hanseatic League is %s %s %s %s from %s.	\\f1_De alderman van de Hanze is %s %s %s %s uit %s.
-0x29EE94	\\f1_Alderman of the Hanseatic League is %s %s %s %s from %s.	\\f1_De alderman van de Hanze is %s %s %s %s uit %s.
-0x29EE98	\\f1_The following Lord Mayors have been nominated for the next Alderman election on %d. %s %d in %s:	\\f1_De volgende burgemeesters zijn voorgedragen voor de volgende aldermanverkiezing op %d %s %d in %s:
+0x29EE90	\\f1_Alderman of the Hanseatic League is %s %s %s %s from %s.	\\f1_De olderman van de Hanze is %s %s %s %s uit %s.
+0x29EE94	\\f1_Alderman of the Hanseatic League is %s %s %s %s from %s.	\\f1_De olderman van de Hanze is %s %s %s %s uit %s.
+0x29EE98	\\f1_The following Lord Mayors have been nominated for the next Alderman election on %d. %s %d in %s:	\\f1_De volgende burgemeesters zijn voorgedragen voor de volgende oldermanverkiezing op %d %s %d in %s:
 0x29EEA0	\\f1_An extraordinary Hanseatic League day will take place on %d-%d-%d in %s. Theme for discussion is a trade embargo against %s, because 	\\f1_Op %d-%d-%d vindt in %s een buitengewone Hanzedag plaats. Onderwerp van bespreking is een handelsembargo tegen %s, omdat 
 0x29EEA4	\\c\\f1_%s is already your hometown.	\\c\\f1_%s is al uw thuisstad.
 0x29EEA8	\\f1_You have to own a trading office in %s, if it is to become your hometown.	\\f1_U moet een kantoor in %s bezitten als dat uw thuisstad moet worden.
@@ -1652,7 +1652,7 @@ frag	day_many	{n} dagen
 0x29EF14	\\f1_You are held to be not reliable enough to get this order.	\\f1_U wordt niet betrouwbaar genoeg geacht om deze opdracht te krijgen.
 0x29EF68	\\c\\f1_Choose a candidate and cast your vote.	\\c\\f1_Kies een kandidaat en breng uw stem uit.
 0x29EF6C	\\f1_Choose one of the following voting possibilities:	\\f1_Kies een van de volgende stemmogelijkheden:
-0x29EF7C	%s %s %s %s from %s was elected Alderman of the Hanseatic League by %d votes.	%s %s %s %s uit %s is met %d stemmen gekozen tot alderman van de Hanze.
+0x29EF7C	%s %s %s %s from %s was elected Alderman of the Hanseatic League by %d votes.	%s %s %s %s uit %s is met %d stemmen gekozen tot olderman van de Hanze.
 0x29EF80	\\f1_The motion was accepted by %d to %d votes, with %d abstentions. The trade embargo against %s will be carried out shortly.	\\f1_De motie is met %d tegen %d stemmen aangenomen, met %d onthoudingen. Het handelsembargo tegen %s wordt binnenkort uitgevoerd.
 0x29EF84	\\f1_The motion was rejected by %d to %d votes, with %d abstentions. There will be no boycott against %s.	\\f1_De motie is met %d tegen %d stemmen verworpen, met %d onthoudingen. Er komt geen boycot tegen %s.
 0x29EF8C	%s %s %s %s from %s	%s %s %s %s uit %s
@@ -2080,7 +2080,7 @@ frag	day_many	{n} dagen
 0x2A9648	\\f1_The proposal was rejected by %d votes to %d with %d abstentions. The military will not be allowed to expand for the time being.	\\f1_Het voorstel werd verworpen met %d stemmen tegen %d, bij %d onthoudingen. De militie mag voorlopig niet worden uitgebreid.
 0x2A964C	\\f1_The proposal was accepted by %d votes to %d, with %d abstentions. A new tax rate has been set at %d%%.	\\f1_Het voorstel werd aangenomen met %d stemmen tegen %d, bij %d onthoudingen. Een nieuw belastingtarief is vastgesteld op %d%%.
 0x2A9650	\\f1_The proposal was rejected by %d votes to %d with %d abstentions. The tax rate of %d%% remains unchanged.	\\f1_Het voorstel werd verworpen met %d stemmen tegen %d, bij %d onthoudingen. Het belastingtarief van %d%% blijft ongewijzigd.
-0x2A9654	\\f1_You can choose between the following orders, each will allow you to be put forward as candidate for Alderman:	\\f1_U kunt kiezen uit de volgende opdrachten; elke opdracht stelt u in staat als kandidaat voor schepen te worden voorgedragen:
+0x2A9654	\\f1_You can choose between the following orders, each will allow you to be put forward as candidate for Alderman:	\\f1_U kunt kiezen uit de volgende opdrachten; elke opdracht stelt u in staat als kandidaat voor olderman te worden voorgedragen:
 0x2A966C	\\f1_The Hanseatic League intends to create a new trade and production town in the %s. Negotiations with the prince have already been successfully concluded. Now they are looking for a town manager to erect the various buildings and build a town wall.	\\f1_De Hanze wil in %s een nieuwe handels- en productiestad stichten. De onderhandelingen met de vorst zijn al met succes afgerond. Nu zoekt men een stadsbeheerder die de diverse gebouwen opricht en een stadsmuur bouwt.
 0x2A9670	\\f1_An overland trade route is to be established between two towns in the %s. Your task is to bring in the necessary raw materials.	\\f1_Tussen twee steden in %s moet een landhandelsroute worden aangelegd. Uw taak is de benodigde grondstoffen aan te voeren.
 0x2A9674	\\f1_The Hanseatic League is being targeted by a notorious pirate. Your task is to find him and put a stop to his activities.	\\f1_De Hanze wordt belaagd door een beruchte piraat. Uw taak is hem op te sporen en een einde aan zijn bedrijvigheid te maken.
@@ -2092,7 +2092,7 @@ frag	day_many	{n} dagen
 0x2A968C	\\f1_Many thanks for offering to go after the notorious pirate %s %s.\nIt is up to you to decide whether you wish to sink his ship or take him prisoner once you have found him.\nYou have got to have located and stopped the pirate by %d. %s %d.	\\f1_Hartelijk dank dat u zich aanbiedt de beruchte piraat %s %s te achtervolgen.\nHet is aan u te beslissen of u zijn schip tot zinken brengt of hem gevangen neemt zodra u hem gevonden hebt.\nU moet de piraat vóór %d %s %d hebben opgespoord en uitgeschakeld.
 0x2A9690	\\f1_Many thanks for offering to find the pirates' nest.\nYou have been given a map showing the approximate position of the hideout.\nYou have got until %d. %s. %d to destroy the pirates hideaway.	\\f1_Hartelijk dank dat u zich aanbiedt het piratennest te vinden.\nU hebt een kaart gekregen die de ongeveer plaats van de schuilplaats toont.\nU hebt tot %d %s %d om het piratenhol te vernietigen.
 0x2A9694	\\f1_Many thanks for offering to bring the town of %s back to prosperity.\nSupply the town and build businesses and housing so that the population increases.\nYour aim is to increase the population there to at least %$5$d people by %$2$d. %$3$s %$4$d.	\\f1_Hartelijk dank dat u zich aanbiedt de stad %s weer tot bloei te brengen.\nBevoorraad de stad en bouw bedrijven en huizen zodat de bevolking groeit.\nUw doel is de bevolking daar te laten groeien tot minstens %$5$d mensen vóór %$2$d %$3$s %$4$d.
-0x2A9698	\\f1_The Hanseatic League has no contracts on offer right now so that you can be put forward for the Alderman elections.	\\f1_De Hanze heeft momenteel geen opdrachten aan te bieden waarmee u voor de schepenverkiezingen kunt worden voorgedragen.
+0x2A9698	\\f1_The Hanseatic League has no contracts on offer right now so that you can be put forward for the Alderman elections.	\\f1_De Hanze heeft momenteel geen opdrachten aan te bieden waarmee u voor de oldermanverkiezingen kunt worden voorgedragen.
 0x2A969C	\\f1_The Hanseatic League is currently being attacked by a huge number of pirates.	\\f1_De Hanze wordt momenteel aangevallen door een enorm aantal piraten.
 0x2A96A4	to create a pirate fleet.	een piratenvloot te vormen.
 0x2A96AC	to create a pirate fleet	een piratenvloot te vormen
@@ -2162,8 +2162,8 @@ frag	day_many	{n} dagen
 0x2AA448	\\f1_You can't train this unit as the town council has not authorised further units.	\\f1_U kunt deze eenheid niet opleiden, omdat de stadsraad geen verdere eenheden heeft toegestaan.
 0x2AA44C	\\f1_The town council has authorised a total of %u units.	\\f1_De stadsraad heeft in totaal %u eenheden toegestaan.
 0x2AA450	\\f1_The weapons needed by this unit are not available in your trading office.	\\f1_De wapens die deze eenheid nodig heeft, zijn niet beschikbaar in uw kantoor.
-0x2AA4B4	\\c\\f4_%s %s is an Alderman	\\c\\f4_%s %s is ouderman
-0x2AA4B8	\\c\\f4_%s %s is an Alderman	\\c\\f4_%s %s is ouderman
+0x2AA4B4	\\c\\f4_%s %s is an Alderman	\\c\\f4_%s %s is olderman
+0x2AA4B8	\\c\\f4_%s %s is an Alderman	\\c\\f4_%s %s is olderman
 0x2AA674	\\c\\f1_Today saw the betrothal of %s %s in a splendid wedding ceremony. The blushing bride %s %s was given away by her father.	\\c\\f1_Vandaag werd de verloving van %s %s gevierd in een prachtige huwelijksceremonie. De blozende bruid %s %s werd door haar vader weggegeven.
 0x2AA678	\\c\\f1_Today saw a splendid wedding ceremony taking place, where %s %s was married to the handsom %s %s, watched by her tearful mother.	\\c\\f1_Vandaag vond een prachtige huwelijksceremonie plaats, waarbij %s %s trouwde met de knappe %s %s, gadegeslagen door haar tranende moeder.
 0x2AA67C	\\c\\f1_After searching far and wide you have at last found the treasure.	\\c\\f1_Na een zoektocht in alle windstreken hebt u eindelijk de schat gevonden.
@@ -2176,8 +2176,8 @@ frag	day_many	{n} dagen
 0x2AA9B4	\\c\\f1_You have put an end to the pirate %s %s's games and with this have fulfilled the contract bestowed upon you.	\\c\\f1_U hebt een einde gemaakt aan de streken van de piraat %s %s en daarmee de u opgedragen opdracht vervuld.
 0x2AA9B8	\\c\\f1_You have destroyed the pirate hideout. Your mission is complete.	\\c\\f1_U hebt de piratenschuilplaats vernietigd. Uw missie is volbracht.
 0x2AA9BC	\\c\\f1_You have helped the town of %s regain new vigour and have therefore fulfilled your contract.	\\c\\f1_U hebt de stad %s geholpen nieuwe kracht te herwinnen en daarmee uw opdracht vervuld.
-0x2AAB84	The %s %s %s of %s was elected as the new Alderman on this Hanse Day.	De %s %s %s uit %s werd op deze Hanzedag tot nieuwe ouderman gekozen.
-0x2AAB88	The %s %s %s of %s was elected as the new Alderman on this Hanse Day.	De %s %s %s uit %s werd op deze Hanzedag tot nieuwe ouderman gekozen.
+0x2AAB84	The %s %s %s of %s was elected as the new Alderman on this Hanse Day.	De %s %s %s uit %s werd op deze Hanzedag tot nieuwe olderman gekozen.
+0x2AAB88	The %s %s %s of %s was elected as the new Alderman on this Hanse Day.	De %s %s %s uit %s werd op deze Hanzedag tot nieuwe olderman gekozen.
 0x2AAB8C	Betrothal of %s %s to %s %s	Verloving van %s %s met %s %s
 0x2AAB90	%s %s has discovered treasure.	%s %s heeft een schat ontdekt.
 0x2AAB94	You have discovered treasure.	U hebt een schat ontdekt.
@@ -2211,7 +2211,7 @@ frag	day_many	{n} dagen
 0x2ABA84	You have removed the pirate hideout in %s.	U hebt de piratenschuilplaats in %s opgeruimd.
 0x2ABA88	Your care and dedication have made the town of %s prosper once again.	Door uw zorg en toewijding bloeit de stad %s weer op.
 0x2ABA8C	\nThe Hanseatic League is therefore deeply in your debt.\n\n	\nDe Hanze staat daarom diep bij u in het krijt.\n\n
-0x2ABA90	You will be added to the list of candidates standing for the next Alderman elections	U bent nu opgenomen op de kandidatenlijst voor de volgende ouderman-verkiezing.
+0x2ABA90	You will be added to the list of candidates standing for the next Alderman elections	U bent nu opgenomen op de kandidatenlijst voor de volgende olderman-verkiezing.
 0x2ABA98	to establish the town of %s.	om de stad %s te stichten.
 0x2ABA9C	to improve the overland trade route between %s and %s.	om de landhandelsroute tussen %s en %s te verbeteren.
 0x2ABAA0	to stop the pirate %s %s.	om de piraat %s %s een halt toe te roepen.
@@ -2260,8 +2260,8 @@ frag	day_many	{n} dagen
 0x2ADD58	has imposed an extra tax on Hanseatic League businesses.	heeft een extra belasting opgelegd aan bedrijven van de Hanze.
 0x2ADD74	\n\\l\nAn extraordinary Hanse Day has been declared in %s on %d. %s %d	\n\\l\nIn %s is op %d %s %d een buitengewone Hanzedag uitgeroepen
 0x2ADD78	\nThe subject for discussion is %s%s as %s\n\n	\nTer bespreking staat %s%s, omdat %s\n\n
-0x2ADD7C	\\lThe %s Alderman\n%s %s	\\lDe ouderman %s\n%s %s
-0x2ADD80	\\lThe %s Alderman\n%s %s	\\lDe ouderman %s\n%s %s
+0x2ADD7C	\\lThe %s Alderman\n%s %s	\\lDe olderman %s\n%s %s
+0x2ADD80	\\lThe %s Alderman\n%s %s	\\lDe olderman %s\n%s %s
 0x2ADD84	\\cExport tax in %s\n\\l\n	\\cUitvoerrecht in %s\n\\l\n
 0x2ADD88	\\cExtra tax in %s\n\\l\n	\\cExtra belasting in %s\n\\l\n
 0x2ADD8C	\\cPirate activity in %s\n\\l\n	\\cPiraterij bij %s\n\\l\n
@@ -2273,17 +2273,17 @@ frag	day_many	{n} dagen
 0x2ADDA4	It was announced today after statements from many local traders that Hanseatic trade offices in %s have been plundered. The situation is made all the more worrying as it would appear that this action was ordered by the Lord Mayor himself.	Vandaag werd na verklaringen van vele plaatselijke kooplieden bekendgemaakt dat Hanzekantoren in %s zijn geplunderd. De situatie is des te zorgwekkender omdat deze actie naar het schijnt door de burgemeester zelf is bevolen.
 0x2ADDA8	Pirate raids have of late been increasing so sharply, that many traders are worried about their goods and chattles.	De piratenovervallen zijn de laatste tijd zo sterk toegenomen dat veel kooplieden zich zorgen maken over hun have en goed.
 0x2ADDAC	\nIf an extraordinary Hanse Day is called to address this question, then each individual member of the Hanseatic League will be informed via a special letter.	\nIndien een buitengewone Hanzedag wordt bijeengeroepen om deze kwestie te behandelen, wordt elk lid van de Hanze per afzonderlijke brief op de hoogte gesteld.
-0x2ADDB0	\nThe Alderman is currently investigating whether an extraordinary Hanse Day should be called because of this situation.	\nDe ouderman onderzoekt momenteel of vanwege deze situatie een buitengewone Hanzedag moet worden bijeengeroepen.
-0x2ADDB4	\nThe Alderman is currently investigating whether an extraordinary Hanse Day should be called because of this unbelievable situation.	\nDe ouderman onderzoekt momenteel of vanwege deze ongelooflijke situatie een buitengewone Hanzedag moet worden bijeengeroepen.
-0x2ADDB8	\nIn connection with this, the Alderman is just investigating whether or not to call an extraordinary Hanse Day.	\nIn dit verband onderzoekt de ouderman net of een buitengewone Hanzedag al dan niet moet worden bijeengeroepen.
+0x2ADDB0	\nThe Alderman is currently investigating whether an extraordinary Hanse Day should be called because of this situation.	\nDe olderman onderzoekt momenteel of vanwege deze situatie een buitengewone Hanzedag moet worden bijeengeroepen.
+0x2ADDB4	\nThe Alderman is currently investigating whether an extraordinary Hanse Day should be called because of this unbelievable situation.	\nDe olderman onderzoekt momenteel of vanwege deze ongelooflijke situatie een buitengewone Hanzedag moet worden bijeengeroepen.
+0x2ADDB8	\nIn connection with this, the Alderman is just investigating whether or not to call an extraordinary Hanse Day.	\nIn dit verband onderzoekt de olderman net of een buitengewone Hanzedag al dan niet moet worden bijeengeroepen.
 0x2ADDBC	\n\\r\nHanseatic League Council	\n\\r\nDe Raad van de Hanze
-0x2ADDC0	Honourable Alderman %s %s,\n\n	Gewaardeerde ouderman %s %s,\n\n
-0x2ADDC4	Honourable Alderman %s %s,\n\n	Gewaardeerde ouderman %s %s,\n\n
+0x2ADDC0	Honourable Alderman %s %s,\n\n	Gewaardeerde olderman %s %s,\n\n
+0x2ADDC4	Honourable Alderman %s %s,\n\n	Gewaardeerde olderman %s %s,\n\n
 0x2ADDC8	I have with my own eyes seen a pirate ship sailing to safety in %s's port. This means that %s is protecting pirates or could even be despatching them to weaken the position of the Hanseatic League. We must take immediate action against %s!	Ik heb met eigen ogen een piratenschip in de haven van %s zien wegzeilen naar veilig water. Dit betekent dat %s piraten beschermt of ze zelfs uitzendt om de positie van de Hanze te verzwakken. Wij moeten onmiddellijk optreden tegen %s!
 0x2ADDCC	My trading office in %s was robbed last night. I am positive that this monstrous action was planned at the highest level and puts not just my own, but the safety of all the local traders in %s in jeapody. I feel there must be no hesitation by the Hanseatic League in taking urgent action against %s.	Mijn kantoor in %s werd afgelopen nacht beroofd. Ik ben ervan overtuigd dat deze monsterlijke daad op het hoogste niveau werd beraamd en niet alleen mijn eigen veiligheid, maar die van alle plaatselijke kooplieden in %s in gevaar brengt. Ik meen dat de Hanze niet mag aarzelen om dringend op te treden tegen %s.
 0x2ADDD0	\n\\r\n%s %s	\n\\r\n%s %s
 0x2ADDD4	\\cDemand for a Hanse Day \n\\l\n10 days ago saw an event the consequences of which must be discussed by the members of the Hanseatic League. Yet you have still not called for a Hanse Day! This must be remedied most urgently, as only swift and determined action can protect the interests of the Hanseatic League! Please proceed apace to your office in the Town Hall of %s.\n\\r\nThe Hanseatic League Council	\\cVerzoek om een Hanzedag \n\\l\n10 dagen geleden vond een gebeurtenis plaats waarvan de gevolgen door de leden van de Hanze moeten worden besproken. Toch hebt u nog steeds geen Hanzedag bijeengeroepen! Dit moet met de grootste spoed worden hersteld, want alleen snel en vastberaden optreden kan de belangen van de Hanze beschermen! Begeef u zonder dralen naar uw kantoor in het stadhuis van %s.\n\\r\nDe Raad van de Hanze
-0x2ADDD8	\\cHanse Day was not called\n\\l\nIt is your duty as the Hanseatic League's Alderman to call a Hanse Day in the wake of any important event. It has come to our attention that recently you failed in this duty, despite a reminder from the council. Such behaviour reduces the faith the Lord Mayors have in you and not least damages your reputation throughout the Hanseatic League\n\\r\nThe Hanseatic League Council	\\cHanzedag niet bijeengeroepen\n\\l\nHet is uw plicht als ouderman van de Hanze om na elke belangrijke gebeurtenis een Hanzedag bijeen te roepen. Het is ons ter ore gekomen dat u onlangs in deze plicht hebt gefaald, ondanks een herinnering van de raad. Zulk gedrag vermindert het vertrouwen dat de burgemeesters in u stellen en schaadt niet in de laatste plaats uw aanzien in de hele Hanze\n\\r\nDe Raad van de Hanze
+0x2ADDD8	\\cHanse Day was not called\n\\l\nIt is your duty as the Hanseatic League's Alderman to call a Hanse Day in the wake of any important event. It has come to our attention that recently you failed in this duty, despite a reminder from the council. Such behaviour reduces the faith the Lord Mayors have in you and not least damages your reputation throughout the Hanseatic League\n\\r\nThe Hanseatic League Council	\\cHanzedag niet bijeengeroepen\n\\l\nHet is uw plicht als olderman van de Hanze om na elke belangrijke gebeurtenis een Hanzedag bijeen te roepen. Het is ons ter ore gekomen dat u onlangs in deze plicht hebt gefaald, ondanks een herinnering van de raad. Zulk gedrag vermindert het vertrouwen dat de burgemeesters in u stellen en schaadt niet in de laatste plaats uw aanzien in de hele Hanze\n\\r\nDe Raad van de Hanze
 0x2ADDDC	\nHanse Day in %s\n\\l\n\\d %s was debating the formation of a pirate fleet today.\n	\nHanzedag in %s\n\\l\n\\d %s beraadslaagde vandaag over de vorming van een piratenvloot.\n
 0x2AE5C8	\\dYou stand accused of taking part in a punishable offence, undermining the good of the Hanseatic League.	\\dU wordt beschuldigd van deelname aan een strafbaar feit dat het welzijn van de Hanze ondermijnt.
 0x2AE608	%s have sworn that they recognised your ship %s	%s hebben meerdere getuigen gezworen uw schip %s te hebben herkend
@@ -2661,8 +2661,8 @@ frag	day_many	{n} dagen
 0x2B88C8	After a long expedition to the end of the world,  %s %s %s %s %s has discovered a new country.	Na een lange expeditie naar het einde van de wereld heeft %s %s %s %s %s een nieuw land ontdekt.
 0x2B8924	%s %s %s %s %s has discovered a new goods transhipment location in the far South.	%s %s %s %s %s heeft in het verre Zuiden een nieuwe overslagplaats voor goederen ontdekt.
 0x2B8974	%s %s %s %s %s has located a friendly new Indian tribe in the new world.	%s %s %s %s %s heeft in de nieuwe wereld een vriendelijke nieuwe Indiaanse stam gevonden.
-0x2B8A68	The %s %s %s %s from %s was elected as the new Alderman of the Hanseatic League at todays Hanseatic conference at %s.	De %s %s %s %s uit %s is op de Hanzedag van vandaag in %s tot nieuwe ouderman van de Hanze gekozen.
-0x2B8A6C	The %s %s %s %s from %s was elected as the new Alderman of the Hanseatic League at todays Hanseatic conference at %s.	De %s %s %s %s uit %s is op de Hanzedag van vandaag in %s tot nieuwe ouderman van de Hanze gekozen.
+0x2B8A68	The %s %s %s %s from %s was elected as the new Alderman of the Hanseatic League at todays Hanseatic conference at %s.	De %s %s %s %s uit %s is op de Hanzedag van vandaag in %s tot nieuwe olderman van de Hanze gekozen.
+0x2B8A6C	The %s %s %s %s from %s was elected as the new Alderman of the Hanseatic League at todays Hanseatic conference at %s.	De %s %s %s %s uit %s is op de Hanzedag van vandaag in %s tot nieuwe olderman van de Hanze gekozen.
 0x2B8AB8	An extraordinary meeting of the Hanseatic League was held in %s today.	Vandaag werd in %s een buitengewone vergadering van de Hanze gehouden.
 0x2B8B60	The black death is sweping through the narrow streets and alleys of %s. Many inhabitants are seeking their salvation through this harvest of the grim reaper.	De zwarte dood trekt door de smalle straten en steegjes van %s. Veel inwoners zoeken hun heil voor deze oogst van de magere Hein.
 0x2B8BE0	A great conflagration of fire is spreading through %s. The firemen have not succeeded in taming the red devil today.	Een grote brand verspreidt zich door %s. De brandweerlieden zijn er vandaag niet in geslaagd de rode haan te beteugelen.
@@ -2823,7 +2823,7 @@ frag	day_many	{n} dagen
 0x29A9A0	Patrician	Patricier
 0x29AA14	Councillor	Raadsheer
 0x29AA18	Lord Mayor	Burgemeester
-0x29AA1C	Alderman	Ouderman
+0x29AA1C	Alderman	Olderman
 0x29AA28	Wealth	Hanzebevolking
 0x29AA30	of	van
 0x29ADFC	low	Laag
@@ -2973,7 +2973,7 @@ frag	day_many	{n} dagen
 0x2A0530	Send offer	Aanbod versturen
 0x2A0534	Offer	Bieden
 0x2A0538	\\f1_\n\nLeave the ship in the harbour, as long as the offer was not accepted. Otherwise you could lose the goods, because you have no trading office in this town.	\\f1_\n\nLaat het schip in de haven liggen zolang het aanbod niet is aanvaard. Anders zou u de goederen kunnen verliezen, omdat u in deze stad geen kantoor hebt.
-0x2A0608	shopkeeper	kraamster
+0x2A0608	shopkeeper	kramerse
 0x2A060C	trader	handelaarster
 0x2A0610	merchant	koopvrouw
 0x2A0614	travelling merchant	reizende koopvrouw
@@ -2987,8 +2987,8 @@ frag	day_many	{n} dagen
 0x2A0638	Councillor	Raadsheer
 0x2A063C	Patrician	Patricier
 0x2A0640	Lord Mayor	Burgemeester
-0x2A0644	Alderman	Ouderman
-0x2A0718	shopkeeper	kraamster
+0x2A0644	Alderman	Olderman
+0x2A0718	shopkeeper	kramerse
 0x2A071C	trader	handelaarster
 0x2A0720	merchant	koopvrouw
 0x2A0724	travelling merchant	reizende koopvrouw
@@ -3001,7 +3001,7 @@ frag	day_many	{n} dagen
 0x2A0748	Councillor	raadsheer
 0x2A074C	Patrician	patricier
 0x2A0750	Lord Mayor	burgemeester
-0x2A0754	Alderman	ouderman
+0x2A0754	Alderman	olderman
 0x2A0808	Stock	Voorraad
 0x2A080C	sell to	verkopen aan
 0x2A0810	buy from	kopen van
@@ -3085,7 +3085,7 @@ frag	day_many	{n} dagen
 0x2A3398	\\c\\f1_You are now a recognized trader in your hometown.	\\c\\f1_U bent nu in uw thuisstad een erkend handelaar.
 0x2A339C	\\c\\f1_You have now reached the level of a merchant in your hometown.	\\c\\f1_In uw thuisstad hebt u nu de rang van koopman bereikt.
 0x2A33A0	\\c\\f1_You now have the status of a traveling merchant in your hometown.	\\c\\f1_U hebt nu in uw thuisstad het aanzien van een reizend koopman.
-0x2A33B0	\\c\\f1_Congratulations! You have been elected as the new Alderman of the Hanseatic League.	\\c\\f1_Gefeliciteerd! U bent gekozen tot nieuwe ouderman van de Hanze.
+0x2A33B0	\\c\\f1_Congratulations! You have been elected as the new Alderman of the Hanseatic League.	\\c\\f1_Gefeliciteerd! U bent gekozen tot nieuwe olderman van de Hanze.
 0x2A33D0	\\c\\f1_... and thereby won the game	\\c\\f1_... en daarmee het spel gewonnen
 0x2A33E4	\\c\\f1_You are now a recognized trader in your hometown.	\\c\\f1_U bent nu in uw thuisstad een erkende handelaarster.
 0x2A33E8	\\c\\f1_You have now reached the level of a merchant in your hometown.	\\c\\f1_In uw thuisstad hebt u nu de rang van koopvrouw bereikt.
@@ -3096,7 +3096,7 @@ frag	day_many	{n} dagen
 0x2A3810	\\c\\f4_Travelling Merchant	\\c\\f4_Reizend koopman
 0x2A3814	\\c\\f4_Rank of Patrician	\\c\\f4_Rang van patricier
 0x2A3818	\\c\\f4_Appointed councillor	\\c\\f4_Benoemd tot raadsheer
-0x2A3820	\\c\\f4_You are Alderman	\\c\\f4_U bent ouderman
+0x2A3820	\\c\\f4_You are Alderman	\\c\\f4_U bent olderman
 0x2A386C	\\c\\f4_Trader	\\c\\f4_Handelaarster
 0x2A3870	\\c\\f4_Merchant	\\c\\f4_Koopvrouw
 0x2A3874	\\c\\f4_Travelling Merchant	\\c\\f4_Reizende koopvrouw
@@ -3108,7 +3108,7 @@ frag	day_many	{n} dagen
 0x2A3BD8	You are Travelling Merchant	U bent reizend koopman
 0x2A3BDC	You are Patrician	U bent patricier
 0x2A3BE0	You are councillor	U bent raadsheer
-0x2A3BE8	You are Alderman	U bent ouderman
+0x2A3BE8	You are Alderman	U bent olderman
 0x2A3C34	You are Trader	U bent handelaarster
 0x2A3C38	You are Merchant	U bent koopvrouw
 0x2A3C3C	You are Travelling Merchant	U bent reizende koopvrouw
@@ -3122,7 +3122,7 @@ frag	day_many	{n} dagen
 0x2A3F98	Councillor	raadsheer
 0x2A3F9C	Patrician	patricier
 0x2A3FA0	Lord Mayor	burgemeester
-0x2A3FA4	Alderman	ouderman
+0x2A3FA4	Alderman	olderman
 0x2A4390	Announce celebration	Feest aankondigen
 0x2A439C	Announce celebration	Feest aangekondigd
 0x2A4674	\n\\c\\f0_Network failure\n\n\\l\\f1_A synchronizing error has occured.\nIt is recommended to stop the current game and to start a new network game by loading the savegame "network". This savegame has been created automatically when the error occured.	\n\\c\\f0_Netwerkfout\n\n\\l\\f1_Er is een synchronisatiefout opgetreden.\nAanbevolen wordt het huidige spel te beeindigen en een nieuw netwerkspel te starten door het spelbestand "network" te laden. Dit spelbestand is automatisch aangemaakt toen de fout optrad.
@@ -3134,7 +3134,7 @@ frag	day_many	{n} dagen
 0x2A5424	Lord Mayor	Burgemeester
 0x2A5444	Auctioned	Verworven op veiling
 0x2A5448	Reputation	Aanzien
-0x2A5484	Alderman	Ouderman
+0x2A5484	Alderman	Olderman
 0x2A548C	Reputation	Erkenning
 0x2A54A0	Broken in	Ingebroken
 0x2A57FC	Saltworks	Zoutziederij
@@ -3179,10 +3179,10 @@ frag	day_many	{n} dagen
 0x2AB634	 Lord Mayor 	 burgemeester 
 0x2AB638	Honourable 	Eerzame 
 0x2AB63C	 Lady Mayoress 	 burgemeesteres 
-0x2AB640	,\n\nThe Hanseatic League council has long been observing your meteoric rise in establishing yourself as one of the most successful traders in the Hanseatic League. Even the office of Alderman appears to be coming within your grasp in the not too distant future. However consider this: Only someone who is exemplory in supporting the Hanseatic League 's interests and expansion can expect to become Alderman. Therefore accept and fulfill special contracts and prove yourself worthy by your deeds as well as with your gold. Come to my office in the town hall, 	,\n\nde raad van de Hanze volgt al lang uw onstuitbare opmars tot een van de succesvolste handelaars van de Hanze. Ook lijkt het ambt van ouderman niet meer in al te verre toekomst te liggen. Maar bedenk: ouderman kan alleen worden wie zich in uitzonderlijke mate inzet voor de groei en het behoud van de Hanze. Neem daarom bijzondere opdrachten aan en bewijs door de vervulling ervan dat u niet alleen met goud, maar ook met daden kunt pronken. Kom naar mijn kantoor in het stadhuis op 
+0x2AB640	,\n\nThe Hanseatic League council has long been observing your meteoric rise in establishing yourself as one of the most successful traders in the Hanseatic League. Even the office of Alderman appears to be coming within your grasp in the not too distant future. However consider this: Only someone who is exemplory in supporting the Hanseatic League 's interests and expansion can expect to become Alderman. Therefore accept and fulfill special contracts and prove yourself worthy by your deeds as well as with your gold. Come to my office in the town hall, 	,\n\nde raad van de Hanze volgt al lang uw onstuitbare opmars tot een van de succesvolste handelaars van de Hanze. Ook lijkt het ambt van olderman niet meer in al te verre toekomst te liggen. Maar bedenk: olderman kan alleen worden wie zich in uitzonderlijke mate inzet voor de groei en het behoud van de Hanze. Neem daarom bijzondere opdrachten aan en bewijs door de vervulling ervan dat u niet alleen met goud, maar ook met daden kunt pronken. Kom naar mijn kantoor in het stadhuis op 
 0x2AB644	 so that we can have a little chat about some Hanseatic League business. \n\nRespectfully yours,\n	 zodat wij over enkele zaken van de Hanze kunnen praten.\n\nHoogachtend,\n
 0x2AB648	the 	de 
-0x2AB64C	 Alderman\n	 ouderman\n
+0x2AB64C	 Alderman\n	 olderman\n
 0x2AB650	the 	de 
 0x2AB654	 Alderman\n	 oudervrouw\n
 0x2AB744	 has eliminated a pirate hideout.	 heeft een piratenschuilplaats uitgeroeid.
@@ -3249,7 +3249,7 @@ frag	day_many	{n} dagen
 0x2B0384	Name	Dopen
 0x2B0500	Save	Opslaan
 0x2B0540	...Trading Office transfer	...Kantooroverdracht
-0x2B061C	School	Lagere school
+0x2B061C	School	School
 0x2B1364	 (Sunk)\n	 (Gezonken)\n
 0x2B1368	 (Seized)\n	 (Gekaapt)\n
 0x2B1750	 where new and lucrative trade opportunities have been discovered.\n	 waar nieuwe en lucratieve handelsmogelijkheden zijn ontdekt.\n

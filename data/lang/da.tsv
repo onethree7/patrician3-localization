@@ -426,7 +426,7 @@
 0x2A52F4	Harvest failure	Misvaekst
 0x2A52F8	Charge	Anklage
 0x2A52FC	Hanse Day	Hansedag
-0x2A5300	Guild entry	Optagelse i lavet
+0x2A5300	Guild entry	Optagelse i gildet
 0x2A5304	Opening	Indvielse
 0x2A5308	Move	Flytning
 0x2A530C	Dump	Affald
@@ -563,7 +563,7 @@
 0x2A5844	Church	Kirke
 0x2A5848	Town Hall	Raadhus
 0x2A584C	Armoury	Toejhus
-0x2A5850	Guild Hall	Lavshus
+0x2A5850	Guild Hall	Gildehus
 0x2A5854	Market Hall	Torvehal
 0x2A5858	Tavern	Kro
 0x2A585C	Lender's House	Pengeudlaaner
@@ -754,7 +754,7 @@
 0x2AFDFC	Churches	Kirker
 0x2AFE00	Town Halls	Raadhuse
 0x2AFE04	Armouries	Toejhuse
-0x2AFE08	Guild Halls	Lavshuse
+0x2AFE08	Guild Halls	Gildehuse
 0x2AFE0C	Market Halls	Torvehaller
 0x2AFE10	Pubs	Kroer
 0x2AFE14	Lender's Houses	Pengeudlaanere
@@ -1158,7 +1158,7 @@
 0x2C3500	a ship attacks	et skib angriber
 0x2C3508	social ascent	social opstigning
 0x2C3510	incoming message	en meddelelse er ankommet
-render	Guild	Lav
+render	Guild	Gilde
 render	Town information	Byinfo
 render	Statistics	Statistik
 render	Goods Supply	Varetilfoersel
@@ -1264,7 +1264,7 @@ resource:30003	Town Hall	Raadhus
 resource:30004	Church	Kirke
 resource:30005	Money lender	Pengeudlaaner
 resource:30006	Market	Marked
-resource:30007	Guild	Lav
+resource:30007	Guild	Gilde
 resource:30008	Weapon smith	Vaabensmedje
 resource:30009	Bath house	Badstue
 resource:30010	Town information	Byinfo
@@ -2508,7 +2508,7 @@ frag	day_many	{n} dage
 0x2B3600	Crop failure in %s.\n\nDifficult times ahead.	Misvaekst i %s.\n\nVanskelige tider venter.
 0x2B3604	Harvest in %s returning to normal.	Hoesten i %s vender tilbage til det normale.
 0x2B3608	Bad harvest in %s shows signs of improvement.	Den daarlige hoest i %s viser tegn paa bedring.
-0x2B3678	Today %s %s %s %s %s was registered in the guild as a new member in the exalted society in the town %s.	I dag er %s %s %s %s %s blevet indskrevet i lavet som nyt medlem af selskabet i byen %s.
+0x2B3678	Today %s %s %s %s %s was registered in the guild as a new member in the exalted society in the town %s.	I dag er %s %s %s %s %s blevet indskrevet i gildet som nyt medlem af selskabet i byen %s.
 0x2B37C0	The %s %s %s %s opened a new trading office in %s today, marking the occasion with an official ceremony.  He now has %i trading offices throughout the Hanse.	%s %s %s %s har i dag aabnet et nyt kontor i %s og markeret begivenheden med en officiel hoejtidelighed. Han har nu %i kontorer i hele Hansen.
 0x2B37C4	The %s %s %s %s opened a new trading office in %s today, marking the occasion with an official ceremony.  She now has %i trading offices throughout the Hanse.	%s %s %s %s har i dag aabnet et nyt kontor i %s og markeret begivenheden med en officiel hoejtidelighed. Hun har nu %i kontorer i hele Hansen.
 0x2B3848	The %s %s %s %s is leaving his hometown %s and moving to %s.	%s %s %s %s forlader sin foedeby %s og flytter til %s.
@@ -2605,9 +2605,9 @@ frag	day_many	{n} dage
 0x2B6C34	\\cThe siege of %s has ended.\n\\l\nThe enemy was beaten back after the %u days continuous siege of the town. This was entirely due to the defence strength and high morale of the troops.	\\cBelejringen af %s er ophoert.\n\\l\nFjenden blev slaaet tilbage efter %u dages uafbrudt belejring af byen. Dette skyldes udelukkende troppernes forsvarsstyrke og hoeje moral.
 0x2B6C38	The enemy armies were beaten back after the %u days continuous siege of the town %s. This was entirely due to the defence strength and high morale of the troops. One building outside the town wall was destroyed.	Fjendens haere blev slaaet tilbage efter %u dages uafbrudt belejring af byen %s. Dette skyldes udelukkende troppernes forsvarsstyrke og hoeje moral. En bygning uden for bymuren blev oedelagt.
 0x2B6C3C	The enemy armies were beaten back after the %u days continuous siege of %s. This was entirely due to the defence strength and the high morale of the troops. %u buildings outside the town wall were destroyed.	Fjendens haere blev slaaet tilbage efter %u dages uafbrudt belejring af %s. Dette skyldes udelukkende troppernes forsvarsstyrke og hoeje moral. %u bygninger uden for bymuren blev oedelagt.
-0x2B6C40	Enemy armies have broken through the defences of %s after %u days continuous siege and plundered the town's bank. Thereby %i\\C was captured and %i buildings destroyed.	Fjendens haere har brudt igennem forsvaret i %s efter %u dages uafbrudt belejring og plyndret byens bank. Derved blev %i\\C taget og %i bygninger oedelagt.
+0x2B6C40	Enemy armies have broken through the defences of %s after %u days continuous siege and plundered the town's bank. Thereby %i\\C was captured and %i buildings destroyed.	Fjendens haere har brudt igennem forsvaret i %s efter %u dages uafbrudt belejring og plyndret byens kasse. Derved blev %i\\C taget og %i bygninger oedelagt.
 0x2B6C44	Enemy armies were beaten back after %u days siege of the town of %s. This was entirely due to the defence strength and high morale of the troops.	Fjendens haere blev slaaet tilbage efter %u dages belejring af byen %s. Dette skyldes udelukkende troppernes forsvarsstyrke og hoeje moral.
-0x2B6C48	Enemy armies have broken through the defences of %s after %u days continuous siege and plundered the town's bank. Thereby %i\\C was captured.	Fjendens haere har brudt igennem forsvaret i %s efter %u dages uafbrudt belejring og plyndret byens bank. Derved blev %i\\C taget.
+0x2B6C48	Enemy armies have broken through the defences of %s after %u days continuous siege and plundered the town's bank. Thereby %i\\C was captured.	Fjendens haere har brudt igennem forsvaret i %s efter %u dages uafbrudt belejring og plyndret byens kasse. Derved blev %i\\C taget.
 0x2B6D34	The pirate attack on %s 	Piratangrebet paa %s 
 0x2B6D38	was thwarted with the help from the %s %s %s %s.	blev afvaerget ved hjaelp af %s %s %s %s.
 0x2B6D3C	was thwarted with the help from the %s %s %s %s.	blev afvaerget ved hjaelp af %s %s %s %s.
@@ -2763,7 +2763,7 @@ frag	day_many	{n} dage
 0x2C2CEC	No important trader could decide to enter	Indtil nu har ingen betydelig koebmand kunnet beslutte sig for at traede ind
 0x2C2CF0	at this point in time.	paa nuvaerende tidspunkt.
 0x2C2D44	Up to now, the following important traders	Indtil nu har foelgende betydelige koebmaend
-0x2C2D48	have joined this venerable guild:	sluttet sig til dette aervaerdige lav:
+0x2C2D48	have joined this venerable guild:	sluttet sig til dette aervaerdige gilde:
 0x2C2D6C	will be auctioned:	vil blive solgt paa auktion:
 0x2C2E20	with a loading capacity of %u	med en lastekapacitet paa %u
 0x2C2E24	and in %u%% condition	og i %u%% stand
@@ -2771,7 +2771,7 @@ frag	day_many	{n} dage
 0x2C2E2C	It's property of %s %s.	Det ejes af %s %s.
 0x2C2E30	The current bid of %u	Det aktuelle bud paa %u
 0x2C2E34	comes from %s %s.	kommer fra %s %s.
-0x2C2E64	The cost of joining the guild	Indtraedelsen i lavet
+0x2C2E64	The cost of joining the guild	Indtraedelsen i gildet
 0x2C2E68	is %u	koster %u
 0x2C2EC8	Discovered on %u. %s %u by	Opdaget den %u. %s %u af
 0x2C2F60	The destination of the convoy is %s	Konvojens maal er %s
@@ -3249,7 +3249,7 @@ frag	day_many	{n} dage
 0x2B0384	Name	Doebe
 0x2B0500	Save	Gem
 0x2B0540	...Trading Office transfer	...Kontoroverdragelse
-0x2B061C	School	Folkeskole
+0x2B061C	School	Skole
 0x2B1364	 (Sunk)\n	 (Sunket)\n
 0x2B1368	 (Seized)\n	 (Opbragt)\n
 0x2B1750	 where new and lucrative trade opportunities have been discovered.\n	 hvor nye og indbringende handelsmuligheder er blevet opdaget.\n
@@ -3284,13 +3284,13 @@ frag	day_many	{n} dage
 0x2B5E80	\\cAuction in 	\\cAuktion i 
 0x2B5E84	\\lHonourable 	\\lAerede 
 0x2B5E88	\\lHonourable Lady 	\\lAerede frue 
-0x2B5E8C	\n\nAt the auction, which took place at the guildhall in 	\n\nVed auktionen, der blev holdt i lavshuset i 
+0x2B5E8C	\n\nAt the auction, which took place at the guildhall in 	\n\nVed auktionen, der blev holdt i gildehuset i 
 0x2B5E90	, we were able to sell your ship 	kunne vi saelge jeres skib 
 0x2B5E94	 for 	 for 
 0x2B5E98	\\C to 	\\C til 
 0x2B5E9C	 . The sum has already been paid to you. We have taken the liberty of retaining a small fee of 	 . Summen er allerede sendt til jer. Vi tillod os at tilbageholde et lille gebyr paa 
 0x2B5EA4	\n\nunfortunately, we were unable to sell your ship 	\n\ndesvaerre kunne vi ikke saelge jeres skib 
-0x2B5EA8	 at the auction, which took place at the guildhall in 	 ved auktionen, der blev holdt i lavshuset i 
+0x2B5EA8	 at the auction, which took place at the guildhall in 	 ved auktionen, der blev holdt i gildehuset i 
 0x2B5EAC	 today. Your ship has been returned to anchor in the harbour.	 i dag. Jeres skib ligger nu igen for anker i havnen.
 0x2B5EB0	\n\nCongratulations! You have bought your own ship. We find it somewhat difficult to understand why you offered the 	\n\nTillykke! I har koebt jeres eget skib. Vi har svaert ved at forstaa, hvorfor I boed paa 
 0x2B5EB4	 for sale, and then bought it yourself for a price of 	 til salg og derefter selv koebe det for en pris af 
@@ -3308,7 +3308,7 @@ frag	day_many	{n} dage
 0x2B62AC	 today.\nThe sum of 	 i dag.\nSummen paa 
 0x2B63B0	Congratulations!\n\\l\nYour wedding with 	Tillykke!\n\\l\nEt bryllup med 
 0x2B65EC	,\n\nthe extension to our town wall was recently completed. Because you, as the Lord Mayor financed the protection of our town, we are compensating you with the sum of 	,\n\nudvidelsen af vores bymur blev faerdig for nylig. Da I som borgmester finansierede beskyttelsen af vores by, kompenserer vi jer med summen 
-0x2B6750	\n\nyou will certainly have noticed that our town was recently plundered. In order to speed up the rebuild and refill the town bank, 	\n\nI har sikkert bemaerket, at vores by blev plyndret for nylig. For at fremskynde genopbygningen og fylde byens bank op igen 
+0x2B6750	\n\nyou will certainly have noticed that our town was recently plundered. In order to speed up the rebuild and refill the town bank, 	\n\nI har sikkert bemaerket, at vores by blev plyndret for nylig. For at fremskynde genopbygningen og fylde byens kasse op igen 
 0x2B6754	 has to raise a special tax against all resident traders in the town.\nYour share amounts to 	 maa opkraeve en saerskat hos alle bosiddende handlende i byen.\nJeres andel udgoer 
 0x2B6758	\\C.\nPay the amount to the lender within the usual period of 20 days.\n\n\\l The town 	\\C.\nBetal beloebet til laangiveren inden for den saedvanlige frist paa 20 dage.\n\n\\l Byen 
 0x2B70F0	been sent out bands of pirates against Hanseatic ships	er der sendt piratflokke ud mod hanseskibe

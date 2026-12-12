@@ -43,7 +43,7 @@
 0x299F88	The harvest is very bad at the moment	Innhoestingen er svaert daarlig for tiden
 0x299F8C	At last, another good harvest!	Endelig en god innhoesting igjen!
 0x299F90	There are not enough wells	Det er ikke nok broenner
-0x299F98	We need more hospitals	Vi trenger flere sykehus
+0x299F98	We need more hospitals	Vi trenger flere hospital
 0x299F9C	The stench on the streets is unbearable	Stanken i gatene er uutholdelig
 0x299FA0	The church could do with an extension	Kirken kunne trenge en utvidelse
 0x299FA4	There is shortage of living space	Det er mangel paa boliger
@@ -372,7 +372,7 @@
 0x2A26BC	Bath house	Badstue
 0x2A2A3C	Have a bath	Ta et bad
 0x2A2A6C	Bribe	Bestikk
-0x2A2B2C	Weapons smith	Vaapensmed
+0x2A2B2C	Weapons smith	Vaapensmie
 0x2A2B30	Smithy	Smie
 0x2A381C	\\c\\f4_You are a Lord Mayor	\\c\\f4_De er borgermester
 0x2A3824	\\c\\f4_Discovery of America	\\c\\f4_Oppdagelsen av Amerika
@@ -409,7 +409,7 @@
 0x2A3D40	\\f0_Hanseatic town	\\f0_Hansaby
 0x2A3D44	\\f0_Hanseatic trading office	\\f0_Hansakontor
 0x2A3D48	\\f0_Hanseatic trading station	\\f0_Hansahandelsstasjon
-0x2A3F80	Hospital	Sykehus
+0x2A3F80	Hospital	Hospital
 0x2A408C	Well	Broenn
 0x2A43A8	Announce	Kunngjoer
 0x2A450C	Select town	Velg by
@@ -535,7 +535,7 @@
 0x2A57C8	Armoury	Toeyhus
 0x2A57CC	Repair Dock	Reparasjonsdokk
 0x2A57D0	Road	Vei
-0x2A57D4	Weaponsmith	Vaapensmed
+0x2A57D4	Weaponsmith	Vaapensmie
 0x2A57D8	Hunting Lodge	Jakthytte
 0x2A57DC	Fisherman's house	Fiskerhus
 0x2A57E0	Brewery	Bryggeri
@@ -570,7 +570,7 @@
 0x2A5860	Public Bath	Offentlig badstue
 0x2A5864	Overland Trade Office	Landhandelskontor
 0x2A5868	Well	Broenn
-0x2A586C	Hospital	Sykehus
+0x2A586C	Hospital	Hospital
 0x2A5870	Mint	Myntverk
 0x2A5878	Chapel	Kapell
 0x2A587C	Monument	Monument
@@ -761,7 +761,7 @@
 0x2AFE18	Public Baths	Offentlige badstuer
 0x2AFE1C	Overland Trade Offices	Landhandelskontorer
 0x2AFE20	Wells	Broenner
-0x2AFE24	Hospitals	Sykehus
+0x2AFE24	Hospitals	Hospital
 0x2AFE28	Mints	Myntverk
 0x2AFE2C	Schools	Skoler
 0x2AFE30	Chapels	Kapeller
@@ -1173,7 +1173,7 @@ render	Only city businesses taken into consideration.	Bare byens virksomheter ta
 render	Fast forward	Spol frem
 render	Configure letter files	Sett opp brevarkivet
 render	Costs (per day)	Kostnader (pr. dag)
-render	Weapon smith	Vaapensmed
+render	Weapon smith	Vaapensmie
 render	News	Nyheter
 render	Construction menu	Byggemeny
 render	Demolish building	Riv bygningen
@@ -1265,7 +1265,7 @@ resource:30004	Church	Kirke
 resource:30005	Money lender	Pengeutlaaner
 resource:30006	Market	Marked
 resource:30007	Guild	Gilde
-resource:30008	Weapon smith	Vaapensmed
+resource:30008	Weapon smith	Vaapensmie
 resource:30009	Bath house	Offentlig badstue
 resource:30010	Town information	Byinfo
 resource:30021	Harbourmaster	Havnefogd
@@ -1297,7 +1297,7 @@ resource:30097	Pitchmaker	Bekbrenneri
 resource:30098	Brickworks	Teglverk
 resource:30099	Pottery	Pottemakeri
 resource:30100	Sawmill	Sagbruk
-resource:30101	Hospital	Sykehus
+resource:30101	Hospital	Hospital
 resource:30102	Warehouse	Lagerhus
 resource:30103	Coining	Myntverk
 resource:30104	School	Skole
@@ -1937,12 +1937,12 @@ frag	day_many	{n} dager
 0x2A3D2C	Information about %s	Informasjon om %s
 0x2A3D30	\\f1_Population: %i	\\f1_Folketall: %i
 0x2A3D34	\\f1_Lord Mayor: %s %s %s %s	\\f1_Borgermester: %s %s %s %s
-0x2A3F68	\\f1_This hospital is a donation of %s %s %s %s %s.	\\f1_Dette sykehuset er en gave fra %s %s %s %s %s.
-0x2A3F6C	\\f1_\nThere are %i hospitals in this town and %i%% of the streets and paths have been extended.\nEpidemic precautions provided by hospitals and wells are %s.	\\f1_\nDet er %i sykehus i denne byen, og %i%% av gatene og stiene er bygd ut.\nSmittevernet fra sykehus og broenner er %s.
+0x2A3F68	\\f1_This hospital is a donation of %s %s %s %s %s.	\\f1_Dette hospitalet er en gave fra %s %s %s %s %s.
+0x2A3F6C	\\f1_\nThere are %i hospitals in this town and %i%% of the streets and paths have been extended.\nEpidemic precautions provided by hospitals and wells are %s.	\\f1_\nDet er %i hospital i denne byen, og %i%% av gatene og stiene er bygd ut.\nSmittevernet fra hospital og broenner er %s.
 0x2A3F70	very bad	svaert daarlig
 0x2A3F78	satisfactory	tilfredsstillende
 0x2A3F7C	very good	svaert godt
-0x2A3F84	\\f1_\nThere is one hospital in this town and %i%% of the streets and paths have been extended.\nEpidemic precautions provided by hospitals and wells in this town are %s.	\\f1_\nDet er ett sykehus i denne byen, og %i%% av gatene og stiene er bygd ut.\nSmittevernet fra sykehus og broenner i denne byen er %s.
+0x2A3F84	\\f1_\nThere is one hospital in this town and %i%% of the streets and paths have been extended.\nEpidemic precautions provided by hospitals and wells in this town are %s.	\\f1_\nDet er ett hospital i denne byen, og %i%% av gatene og stiene er bygd ut.\nSmittevernet fra hospital og broenner i denne byen er %s.
 0x2A3F94	Travelling Merchant	reisende kjoepmann
 0x2A4090	\\f1_This well is a donation of %s %s %s %s %s.	\\f1_Denne broennen er en gave fra %s %s %s %s %s.
 0x2A4094	\\f1_\nThere are %i wells in this town.\nThe water supply by wells in this town is %s.	\\f1_\nDet er %i broenner i denne byen.\nVannforsyningen fra broenner i denne byen er %s.
@@ -2373,14 +2373,14 @@ frag	day_many	{n} dager
 0x2B0620	\\f1_Donated by %s %s %s %s %s.	\\f1_Gave fra %s %s %s %s %s.
 0x2B0624	\\f1_Increases the number of immigrants to the town.	\\f1_Oeker antallet innvandrere til byen.
 0x2B0C94	\\f1_This chapel has been donated by %s %s %s %s %s	\\f1_Dette kapellet er en gave fra %s %s %s %s %s
-0x2B0C98	\\f1_\nThis town has a hospital and %i%% of the roads and paths are improved.\nThe plague prevention measures in this town are %s through provision of hospitals, chapels and road drainage ditches.	\\f1_\nDenne byen har et sykehus, og %i%% av veiene og stiene er forbedret.\nPestforebyggingen i denne byen er %s takket vaere sykehus, kapeller og veigroefter.
-0x2B0C9C	\\f1_\nThis town has %i hospitals and %i%% of the roads and paths are improved.\nVia provision of hospitals and road drainage this town's plague prevention measures are deemed %s.	\\f1_\nDenne byen har %i sykehus, og %i%% av veiene og stiene er forbedret.\nGjennom sykehus og veidrenering vurderes pestforebyggingen i denne byen som %s.
+0x2B0C98	\\f1_\nThis town has a hospital and %i%% of the roads and paths are improved.\nThe plague prevention measures in this town are %s through provision of hospitals, chapels and road drainage ditches.	\\f1_\nDenne byen har et hospital, og %i%% av veiene og stiene er forbedret.\nPestforebyggingen i denne byen er %s takket vaere hospital, kapeller og veigroefter.
+0x2B0C9C	\\f1_\nThis town has %i hospitals and %i%% of the roads and paths are improved.\nVia provision of hospitals and road drainage this town's plague prevention measures are deemed %s.	\\f1_\nDenne byen har %i hospital, og %i%% av veiene og stiene er forbedret.\nGjennom hospital og veidrenering vurderes pestforebyggingen i denne byen som %s.
 0x2B0CA0	\\f1_\nThere is one chapel in this town and %i%% of the roads and paths are improved.\nVia provision of a chapel and road drainage this town's plague prevention measures are deemed %s.	\\f1_\nDet er ett kapell i denne byen, og %i%% av veiene og stiene er forbedret.\nGjennom et kapell og veidrenering vurderes pestforebyggingen i denne byen som %s.
-0x2B0CA4	\\f1_\nThis town has one hospital and one chapel and %i%% of the roads and paths are improved.\nVia provision of a hospital, chapel and road drainage this town's plague prevention measures are deemed %s.	\\f1_\nDenne byen har ett sykehus og ett kapell, og %i%% av veiene og stiene er forbedret.\nGjennom sykehus, kapell og veidrenering vurderes pestforebyggingen i denne byen som %s.
-0x2B0CA8	\\f1_\nThis town has %i hospitals and one chapel and %i%% of the roads and paths are improved.\nVia provision of hospitals, a chapel and road drainage this town's plague prevention measures are deemed %s.	\\f1_\nDenne byen har %i sykehus og ett kapell, og %i%% av veiene og stiene er forbedret.\nGjennom sykehus, et kapell og veidrenering vurderes pestforebyggingen i denne byen som %s.
+0x2B0CA4	\\f1_\nThis town has one hospital and one chapel and %i%% of the roads and paths are improved.\nVia provision of a hospital, chapel and road drainage this town's plague prevention measures are deemed %s.	\\f1_\nDenne byen har ett hospital og ett kapell, og %i%% av veiene og stiene er forbedret.\nGjennom hospital, kapell og veidrenering vurderes pestforebyggingen i denne byen som %s.
+0x2B0CA8	\\f1_\nThis town has %i hospitals and one chapel and %i%% of the roads and paths are improved.\nVia provision of hospitals, a chapel and road drainage this town's plague prevention measures are deemed %s.	\\f1_\nDenne byen har %i hospital og ett kapell, og %i%% av veiene og stiene er forbedret.\nGjennom hospital, et kapell og veidrenering vurderes pestforebyggingen i denne byen som %s.
 0x2B0CAC	\\f1_\nThis town has %i chapels and %i%% of the roads and paths are improved.\nVia provision of chapels and road drainage this town's plague prevention measures are deemed %s.	\\f1_\nDenne byen har %i kapeller, og %i%% av veiene og stiene er forbedret.\nGjennom kapeller og veidrenering vurderes pestforebyggingen i denne byen som %s.
-0x2B0CB0	\\f1_\nThis town has one hospital, %i chapels and %i%% of the roads and paths are improved.\nVia provision of a hospital, chapels and road drainage this town's plague prevention measures are deemed %s.	\\f1_\nDenne byen har ett sykehus og %i kapeller, og %i%% av veiene og stiene er forbedret.\nGjennom et sykehus, kapeller og veidrenering vurderes pestforebyggingen i denne byen som %s.
-0x2B0CB4	\\f1_\nThere are %i hospitals and %i chapels as well as %i%% of the roads and paths receiving improvement.\nVia provision of hospitals, chapels and road drainage this town's plague prevention measures are deemed %s.	\\f1_\nDet er %i sykehus og %i kapeller, og %i%% av veiene og stiene faar forbedring.\nGjennom sykehus, kapeller og veidrenering vurderes pestforebyggingen i denne byen som %s.
+0x2B0CB0	\\f1_\nThis town has one hospital, %i chapels and %i%% of the roads and paths are improved.\nVia provision of a hospital, chapels and road drainage this town's plague prevention measures are deemed %s.	\\f1_\nDenne byen har ett hospital og %i kapeller, og %i%% av veiene og stiene er forbedret.\nGjennom et hospital, kapeller og veidrenering vurderes pestforebyggingen i denne byen som %s.
+0x2B0CB4	\\f1_\nThere are %i hospitals and %i chapels as well as %i%% of the roads and paths receiving improvement.\nVia provision of hospitals, chapels and road drainage this town's plague prevention measures are deemed %s.	\\f1_\nDet er %i hospital og %i kapeller, og %i%% av veiene og stiene faar forbedring.\nGjennom hospital, kapeller og veidrenering vurderes pestforebyggingen i denne byen som %s.
 0x2B0D28	\\f1_Donation from %s %s %s %s %s.	\\f1_Gave fra %s %s %s %s %s.
 0x2B0D2C	\\f1_This will lead to an increase in rich people in this town.	\\f1_Dette vil foere til flere rike folk i denne byen.
 0x2B1338	Flop\n\n\\l\\dThe pirate %s %s was not tracked down despite a 30 day long hunt. He was probably warned of the Hanseatic League's intentions by a spy.\n	Fiasko\n\n\\l\\dPiraten %s %s ble ikke oppsporet til tross for en 30 dager lang jakt. Han ble trolig varslet om Hansaens hensikter av en spion.\n
@@ -3249,7 +3249,7 @@ frag	day_many	{n} dager
 0x2B0384	Name	Doep
 0x2B0500	Save	Lagre
 0x2B0540	...Trading Office transfer	...Kontoroverdragelse
-0x2B061C	School	Folkeskole
+0x2B061C	School	Skole
 0x2B1364	 (Sunk)\n	 (Senket)\n
 0x2B1368	 (Seized)\n	 (Oppbrakt)\n
 0x2B1750	 where new and lucrative trade opportunities have been discovered.\n	 hvor nye og innbringende handelsmuligheter er blitt oppdaget.\n
