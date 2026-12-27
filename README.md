@@ -18,10 +18,11 @@ Play **Patrician III** (GOG and Steam) in your own language. This mod replaces t
 | Norsk (Bokmål) | `no` | complete, not proofread | translated, not proofread | translated, not proofread | translated |
 | Português | `pt` | complete, not proofread | translated, not proofread | translated, not proofread | translated |
 | Polski | `pl` | complete, not proofread | translated, not proofread | translated, not proofread | translated |
+| Čeština | `cs` | complete, not proofread | translated, not proofread | translated, not proofread | translated |
 
 "Not proofread" means: every text is translated, but no native speaker has reviewed it yet. Some sentences, which the game assembles from several pieces, can read a little awkwardly. Corrections are very welcome, see [docs/LANGUAGES.md](docs/LANGUAGES.md).
 
-The game's own fonts lack many letters (`å æ ø ñ ç ã õ ë ï œ`, `¡ ¿`, capitals such as `É`, the Polish letters). The mod adds them, so every language is shown in its proper spelling. Details: [docs/LANGUAGES.md](docs/LANGUAGES.md#character-set).
+The game's own fonts lack many letters (`å æ ø ñ ç ã õ ë ï œ`, `¡ ¿`, capitals such as `É`, the Polish and Czech letters). The mod adds them, so every language is shown in its proper spelling. Details: [docs/LANGUAGES.md](docs/LANGUAGES.md#character-set).
 
 ## Installation
 
@@ -38,7 +39,7 @@ Optional: further mods from [P3Moddings `mods.zip`](https://github.com/P3Modding
 
 ### Step-by-step guide in your language
 
-[Deutsch](docs/install/de.md) · [Français](docs/install/fr.md) · [Nederlands](docs/install/nl.md) · [Español](docs/install/es.md) · [Italiano](docs/install/it.md) · [Svenska](docs/install/sv.md) · [Dansk](docs/install/da.md) · [Norsk](docs/install/no.md) · [Português](docs/install/pt.md) · [Polski](docs/install/pl.md)
+[Deutsch](docs/install/de.md) · [Français](docs/install/fr.md) · [Nederlands](docs/install/nl.md) · [Español](docs/install/es.md) · [Italiano](docs/install/it.md) · [Svenska](docs/install/sv.md) · [Dansk](docs/install/da.md) · [Norsk](docs/install/no.md) · [Português](docs/install/pt.md) · [Polski](docs/install/pl.md) · [Čeština](docs/install/cs.md)
 
 ### Updating from the old German mod
 

@@ -37,8 +37,8 @@ def replacer(towns, language):
             if variant != target[language]:
                 pairs.append((variant, target[language]))
     pairs.sort(key=lambda p: -len(p[0]))
-    # Polish inflects town names ("Torunia"), so only the bare English name is replaced there.
-    ending = r"\b" if language == "pl" else r"(?=[a-zäöüß]*\b)"
+    # Polish and Czech inflect town names ("Torunia"), so only the bare English name is replaced there.
+    ending = r"\b" if language in ("pl", "cs") else r"(?=[a-zäöüß]*\b)"
     pattern = re.compile(r"\b(" + "|".join(re.escape(v) for v, _ in pairs) + r")" + ending)
     table = dict(pairs)
 

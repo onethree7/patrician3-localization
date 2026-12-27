@@ -1014,8 +1014,10 @@ mod language_tests {
             ("it", "London", "Londra"),
             ("da", "Toensberg", "Tønsberg"),
             ("pl", "Cologne", "Kolonia"),
-            // In the bytes of the Polish character set, see charset.rs.
+            // In the bytes of the Central European character set, see charset.rs.
             ("pl", "Torun", "Toruñ"),
+            ("cs", "Cologne", "Kolín"),
+            ("cs", "Torun", "Toruò"),
         ] {
             let towns = language::addon_towns(code).unwrap();
             let found = towns.iter().find(|(town, _)| town == source);

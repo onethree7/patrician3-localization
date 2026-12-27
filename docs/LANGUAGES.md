@@ -12,7 +12,7 @@ Put `localization.ini` into the `mods\` folder (next to the DLL) or into the gam
 language=fr
 ```
 
-Codes: `en`, `de`, `fr`, `nl`, `es`, `it`, `sv`, `da`, `no`, `pt`, `pl`. `fr`, `fr-FR` and `FR_fr` are equivalent. An
+Codes: `en`, `de`, `fr`, `nl`, `es`, `it`, `sv`, `da`, `no`, `pt`, `pl`, `cs`. `fr`, `fr-FR` and `FR_fr` are equivalent. An
 unknown code aborts the start with a message that lists all available languages. With `en`,
 without the file or without a `language=` line the game stays English and nothing is patched: a translation
 is opt-in.
@@ -29,6 +29,7 @@ is opt-in.
 | no   | Norsk      | all slots translated, not proofread |
 | pt   | Português  | all slots translated, not proofread |
 | pl   | Polski     | all slots translated, not proofread |
+| cs   | Čeština    | all slots translated, not proofread |
 
 Untranslated texts stay English. A slot that another mod has already redirected is skipped in the
 additional languages. German still aborts with an error message in that case.
@@ -148,6 +149,8 @@ Limits of quality (cannot be verified by machine):
   an apposition (`w mieście Toruń`), a label (`Brakuje towaru: piwo`) or a count after the noun (`statki: 5`). The
   article of merchant names is the indeclinable `imć`. Their adjectives are always masculine, because parts of the
   game read the table with the female forms for every merchant.
+- Czech works around the same problem the same way (`ve městě Toruň`, `Došlo zboží: pivo`, `kontory: 5`). The
+  adjectives of the merchants end in `-í`, which fits men and women alike.
 - No review by native speakers. Loading in the game has been checked for `de`, `nl` and `sv`. For all
   nine languages the campaign selection and the first campaign letter have been run in the game; other
   missions have not. The tutorial has been opened in the game for `de`, `fr`, `sv` and `es`, the credits
@@ -161,7 +164,7 @@ with one cell per character of a list in the executable. As released they hold A
 lowercase accents `á à â é è ê í ì î ó ò ô ú ù û`; every other character is drawn as an empty gap.
 
 The game only knows bytes, so the character set belongs to the language (`charset` in `src/language.rs`,
-`src/charset.rs`): Windows-1252, or Windows-1250 for Polish. The tables are UTF-8 in every language.
+`src/charset.rs`): Windows-1252, or Windows-1250 for Polish and Czech. The tables are UTF-8 in every language.
 
 The mod adds `å Å æ Æ ø Ø ñ Ñ ç Ç ã Ã õ Õ ë Ë ï Ï œ Œ`, the capitals `Á À Â É È Ê Í Ì Î Ó Ò Ô Ú Ù Û` and
 `¡ ¿ – — „ “ ” ‚ ‘ ’ …`, and the letters of Windows-1250: `Ą Ć Ę Ł Ń Ś Ź Ż` (Polish), `Č Ď Ě Ň Ř Š Ť Ů Ý Ž Ĺ Ľ Ŕ` (Czech, Slovak),
@@ -194,26 +197,27 @@ cogs), not in dictionary or machine style. Guidelines:
    from rogues may use the familiar form where the original does.
 4. Currencies and measures in the unit of the time (Last, not tonne).
 5. Short labels stay short: buttons in the base form, without punctuation.
-6. English is authoritative for the meaning; German is only a reference for length and context.
+6. English is authoritative for the meaning. German is the cross-check: if a translated word does not fit the German
+   one, look again at what the English word means there ("Gone" stands over a letter about dangers, "Gefahren").
 
 ### Working glossary (suggestions)
 
-| English | Deutsch | Français | Nederlands | Español | Italiano | Svenska | Dansk | Norsk | Português | Polski |
-|---|---|---|---|---|---|---|---|---|---|---|
-| Trading office | Kontor | comptoir | kantoor | Kontor | fondaco | kontor | kontor | kontor | escritório | kantor |
-| Hanseatic League | Hanse | Hanse | Hanze | Hansa | Lega anseatica | Hansan | Hansaen | Hansaen | Hansa | Hanza |
-| Hanse Day | Hansetag | diète hanséatique | Hanzedag | dieta hanseática | dieta anseatica | hansedag | hansedag | hansadag | assembleia da Hansa | zjazd Hanzy |
-| Alderman | Eldermann | alderman | olderman | alderman | alderman | ålderman | oldermand | olderman | alderman | alderman |
-| Lord Mayor | Bürgermeister | bourgmestre | burgemeester | alcalde | borgomastro | borgmästare | borgmester | borgermester | burgomestre | burmistrz |
-| Guild | Gilde | guilde | gilde | gremio | gilda | gille | gilde (craft guild: lav) | gilde (craft guild: laug) | guilda | gildia |
-| Cog | Kogge | cogue | kogge | coca | cocca | kogg | kogge | kogge | cogue | koga |
-| Hulk | Holk | hourque | hulk | holk | holk | holk | holk | holk | hulque | holk |
-| Snaikka | Schnigge | schnigge | snikke | schnigge | schnigge | snäcka | snekke | schnigge | schnigge | sznika |
-| Crayer | Kraier | kraier | kraeyer | kraier | kraier | kraier | kraier | kraier | kraier | krajer |
-| Load (measure) | Last | last | last | last | last | läst | læst | last | last | łaszt |
-| Prince | Landesfürst | prince territorial | landsheer | príncipe | principe | furste | fyrste | fyrste | príncipe | książę |
-| Hospital | Spital | hôpital | gasthuis | hospital | ospedale | hospital | hospital | hospital | hospital | szpital |
-| Town hall | Rathaus | hôtel de ville | stadhuis | ayuntamiento | municipio | rådhus | rådhus | rådhus | câmara municipal | ratusz |
+| English | Deutsch | Français | Nederlands | Español | Italiano | Svenska | Dansk | Norsk | Português | Polski | Čeština |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Trading office | Kontor | comptoir | kantoor | Kontor | fondaco | kontor | kontor | kontor | escritório | kantor | kontor |
+| Hanseatic League | Hanse | Hanse | Hanze | Hansa | Lega anseatica | Hansan | Hansaen | Hansaen | Hansa | Hanza | Hanza |
+| Hanse Day | Hansetag | diète hanséatique | Hanzedag | dieta hanseática | dieta anseatica | hansedag | hansedag | hansadag | assembleia da Hansa | zjazd Hanzy | hanzovní sněm |
+| Alderman | Eldermann | alderman | olderman | alderman | alderman | ålderman | oldermand | olderman | alderman | alderman | alderman |
+| Lord Mayor | Bürgermeister | bourgmestre | burgemeester | alcalde | borgomastro | borgmästare | borgmester | borgermester | burgomestre | burmistrz | purkmistr |
+| Guild | Gilde | guilde | gilde | gremio | gilda | gille | gilde (craft guild: lav) | gilde (craft guild: laug) | guilda | gildia | gilda |
+| Cog | Kogge | cogue | kogge | coca | cocca | kogg | kogge | kogge | cogue | koga | koga |
+| Hulk | Holk | hourque | hulk | holk | holk | holk | holk | holk | hulque | holk | holk |
+| Snaikka | Schnigge | schnigge | snikke | schnigge | schnigge | snäcka | snekke | schnigge | schnigge | sznika | šnika |
+| Crayer | Kraier | kraier | kraeyer | kraier | kraier | kraier | kraier | kraier | kraier | krajer | krajer |
+| Load (measure) | Last | last | last | last | last | läst | læst | last | last | łaszt | last |
+| Prince | Landesfürst | prince territorial | landsheer | príncipe | principe | furste | fyrste | fyrste | príncipe | książę | kníže |
+| Hospital | Spital | hôpital | gasthuis | hospital | ospedale | hospital | hospital | hospital | hospital | szpital | špitál |
+| Town hall | Rathaus | hôtel de ville | stadhuis | ayuntamiento | municipio | rådhus | rådhus | rådhus | câmara municipal | ratusz | radnice |
 
 All languages are translated in this form; the glossary is the common starting point, individual words
 differ in the tables (e.g. Schnigge stays Schnigge, "Pitch shoot" is translated freely depending on the

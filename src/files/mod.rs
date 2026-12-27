@@ -563,7 +563,7 @@ mod tests {
                         }
                         let before = text[..at].chars().next_back();
                         // "Torunia" is an inflected "Toruń", not the English "Torun".
-                        let inflects = language.code == "pl";
+                        let inflects = matches!(language.code, "pl" | "cs");
                         let after = text[at + variant.len()..]
                             .chars()
                             .find(|c| inflects || !c.is_lowercase());

@@ -17,7 +17,7 @@ Writes <out>/<lang>/Hauptmenu.jpg, p_hmenu01.bmp, hmenu_colormap.bmp and texture
 The font is not part of the repository (Monotype license); Windows has it as
 C:\\Windows\\Fonts\\GOUDOSB.TTF.
 """
-import argparse, io, json, os, re, struct, mmap
+import argparse, io, json, os, re, struct, mmap, unicodedata
 import numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFont
 
@@ -37,10 +37,13 @@ WORDS = {
     'pt': ['Tutorial', 'Campanha', 'Um jogador', 'Multijogador', 'Carregar', 'Opções', 'Créditos', 'Sair'],
     # Goudy has no Polish letters but ó
     'pl': ['Samouczek', 'Kampania', 'Jeden gracz', 'Wielu graczy', 'Wczytaj', 'Opcje', 'Twórcy', 'Koniec'],
+    'cs': ['Výuka', 'Tažení', 'Jeden hráč', 'Více hráčů', 'Načíst', 'Volby', 'Autoři', 'Konec'],
 }
 SIZE, CW, CH, OX, OY = 120, 2200, 240, 60, 170   # template canvas: font size, size, baseline origin
 FONT = None
 font = None
+# letters Goudy lacks, put together from the letter and a mark it has
+COMPOSED = {'č': 'ˆ', 'ř': 'ˆ', 'ž': 'ˆ', 'ů': '˚'}
 
 GAP = 0.12     # space between initial box and word, in box widths (the English art: 0.24)
 WEIGHT = 0.5   # 0 = plain Goudy Bold, 1 = one pixel stroke at size 120 (top line)
@@ -50,8 +53,31 @@ STROKE = 1
 def render(text, x=OX, stroke=None):
     im = Image.new('L', (CW, CH), 0)
     st = STROKE if stroke is None else stroke
-    ImageDraw.Draw(im).text((x, OY), text, font=font, fill=255, anchor='ls', stroke_width=st, stroke_fill=255)
-    return np.asarray(im, np.float32) / 255
+    bare = ''.join(unicodedata.normalize('NFD', c)[0] if c in COMPOSED else c for c in text)
+    ImageDraw.Draw(im).text((x, OY), bare, font=font, fill=255, anchor='ls', stroke_width=st, stroke_fill=255)
+    a = np.asarray(im, np.float32) / 255
+    for i, c in enumerate(text):
+        if c in COMPOSED:
+            a = np.maximum(a, accent(COMPOSED[c], bare[i], x + font.getlength(bare[:i]), st))
+    return a
+
+
+def accent(mark, base, x, stroke):
+    """A mark Goudy only has as a single character, centred over a letter; the caron is its circumflex upside down."""
+    def ink(c, at):
+        im = Image.new('L', (CW, CH), 0)
+        ImageDraw.Draw(im).text((at, OY), c, font=font, fill=255, anchor='ls', stroke_width=stroke, stroke_fill=255)
+        return np.asarray(im, np.float32) / 255, im.getbbox()
+    a, (x0, y0, x1, y1) = ink(mark, OX)
+    m = a[y0:y1, x0:x1]
+    if mark == 'ˆ':
+        m = m[::-1]
+    _, (bx0, by0, bx1, _) = ink(base, x)
+    left = round((bx0 + bx1 - (x1 - x0)) / 2)
+    top = min(y0, by0 - (y1 - y0) - 4)
+    out = np.zeros((CH, CW), np.float32)
+    out[top:top + y1 - y0, left:left + x1 - x0] = m
+    return out
 
 def read_archive(path, names):
     """Files from an Ascaron archive (p2arch0_eng.cpr) by path, case-insensitive."""

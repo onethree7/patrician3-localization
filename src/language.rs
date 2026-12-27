@@ -106,6 +106,13 @@ pub(crate) const LANGUAGES: &[LanguageInfo] = &[
         table: include_str!("../data/lang/pl.tsv"),
         files: include_str!("../data/files/pl.tsv"),
     },
+    LanguageInfo {
+        code: "cs",
+        name: "Čeština",
+        charset: Charset::Central,
+        table: include_str!("../data/lang/cs.tsv"),
+        files: include_str!("../data/files/cs.tsv"),
+    },
 ];
 
 pub(crate) type Row = (&'static str, &'static str, &'static str);

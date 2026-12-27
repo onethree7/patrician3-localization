@@ -2,44 +2,44 @@
 # column 2 other English spellings used in texts. An empty cell keeps the English map name.
 # Rule: the form customary in the language, with the characters of the game fonts
 # (see docs/LANGUAGES.md).
-english	aliases	de	fr	nl	es	it	pt	sv	da	no	pl
-Edinburgh			Édimbourg		Edimburgo	Edimburgo	Edimburgo				Edynburg
-Newcastle											
-Scarborough											
-Boston											
-London			Londres	Londen	Londres	Londra	Londres				Londyn
-Bruges		Brügge		Brugge	Brujas			Brygge	Brugge	Brugge	Brugia
-Haarlem											
-Harlingen											
-Groningen			Groningue		Groninga	Groninga	Groninga				
-Cologne		Köln		Keulen	Colonia	Colonia	Colónia	Köln	Köln	Köln	Kolonia
-Bremen			Brême			Brema	Brema				Brema
-Ripen									Ribe	Ribe	Ribe
-Hamburg			Hambourg		Hamburgo	Amburgo	Hamburgo				
-Flensburg			Flensbourg								
-Luebeck	Lubeck,Lübeck	Lübeck	Lübeck	Lübeck	Lübeck	Lubecca	Lübeck	Lübeck	Lübeck	Lübeck	Lubeka
-Rostock											
-Bergen											
-Stavanger											
-Tönsberg	Tonsberg								Tønsberg	Tønsberg	
-Oslo											
-Aalborg											
-Göteborg	Gothenburg				Gotemburgo		Gotemburgo				
-Naestved								Næstved	Næstved	Næstved	
-Malmö	Malmo								Malmø	Malmø	
-Ahus								Åhus	Åhus	Åhus	
-Stockholm					Estocolmo	Stoccolma	Estocolmo				Sztokholm
-Visby											
-Helsinki								Helsingfors			
-Stettin											Szczecin
-Rügenwald	Rugenwald										Darłowo
-Gdansk	Danzig	Danzig	Dantzig			Danzica					Gdańsk
-Torun	Thorn	Thorn									Toruń
-Königsberg	Konigsberg										Królewiec
-Memel											Kłajpeda
-Windau											Windawa
-Riga											Ryga
-Pernau											Parnawa
-Reval											Rewel
-Ladoga											Ładoga
-Novgorod											Nowogród
+english	aliases	de	fr	nl	es	it	pt	sv	da	no	pl	cs
+Edinburgh			Édimbourg		Edimburgo	Edimburgo	Edimburgo				Edynburg	
+Newcastle												
+Scarborough												
+Boston												
+London			Londres	Londen	Londres	Londra	Londres				Londyn	Londýn
+Bruges		Brügge		Brugge	Brujas			Brygge	Brugge	Brugge	Brugia	Bruggy
+Haarlem												
+Harlingen												
+Groningen			Groningue		Groninga	Groninga	Groninga					
+Cologne		Köln		Keulen	Colonia	Colonia	Colónia	Köln	Köln	Köln	Kolonia	Kolín
+Bremen			Brême			Brema	Brema				Brema	Brémy
+Ripen									Ribe	Ribe	Ribe	Ribe
+Hamburg			Hambourg		Hamburgo	Amburgo	Hamburgo					Hamburk
+Flensburg			Flensbourg									
+Luebeck	Lubeck,Lübeck	Lübeck	Lübeck	Lübeck	Lübeck	Lubecca	Lübeck	Lübeck	Lübeck	Lübeck	Lubeka	Lübeck
+Rostock												
+Bergen												
+Stavanger												
+Tönsberg	Tonsberg								Tønsberg	Tønsberg		
+Oslo												
+Aalborg												
+Göteborg	Gothenburg				Gotemburgo		Gotemburgo					
+Naestved								Næstved	Næstved	Næstved		
+Malmö	Malmo								Malmø	Malmø		
+Ahus								Åhus	Åhus	Åhus		
+Stockholm					Estocolmo	Stoccolma	Estocolmo				Sztokholm	
+Visby												
+Helsinki								Helsingfors				
+Stettin											Szczecin	Štětín
+Rügenwald	Rugenwald										Darłowo	
+Gdansk	Danzig	Danzig	Dantzig			Danzica					Gdańsk	Gdaňsk
+Torun	Thorn	Thorn									Toruń	Toruň
+Königsberg	Konigsberg										Królewiec	Královec
+Memel											Kłajpeda	Klajpeda
+Windau											Windawa	Vindava
+Riga											Ryga	
+Pernau											Parnawa	
+Reval											Rewel	
+Ladoga											Ładoga	
+Novgorod											Nowogród	
