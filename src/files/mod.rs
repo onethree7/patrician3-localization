@@ -10,6 +10,8 @@
 //! repository, made by `tools/gfx/gen.py`), with `textures.tsv` giving the sprite
 //! rectangles of their sheets in `scripts/textures.ini`.
 //!
+//! The fonts are the same for every language and part of the DLL, see [`font`].
+//!
 //! The tables (`data/files/<code>.tsv`) have one model for all files:
 //! `scope<TAB>English<TAB>translation`. The scope is a pattern of [`FILES`]
 //! (`*.p2m`, `*.gmf`, `scripts/tutorial_eng.ini`, ...) or, for missions, the name of
@@ -19,6 +21,7 @@
 //! every English text of every listed file (`tools/textkit/extract.py`); the tests
 //! require each language to decide on all of them.
 
+pub(crate) mod font;
 mod hooks;
 mod map;
 mod mission;
@@ -46,12 +49,19 @@ pub(crate) enum Format {
     Image,
     /// `scripts/textures.ini`: the `OffsetNSize` rectangles of a replaced sprite sheet.
     Textures,
+    /// `scripts/fonts.ini`: names the extended atlases.
+    Fonts,
+    /// Extended font atlas, asked for by the replaced `scripts/fonts.ini`.
+    Atlas,
 }
 
 impl Format {
     /// Formats whose texts the tables list.
     fn has_texts(self) -> bool {
-        !matches!(self, Format::Image | Format::Textures)
+        !matches!(
+            self,
+            Format::Image | Format::Textures | Format::Fonts | Format::Atlas
+        )
     }
 }
 
@@ -72,6 +82,13 @@ pub(crate) const FILES: &[(&str, Format)] = &[
     ("images/options/p_hmenu01.bmp", Format::Image),
     ("images/options/hmenu_colormap.bmp", Format::Image),
     ("scripts/textures.ini", Format::Textures),
+    ("scripts/fonts.ini", Format::Fonts),
+    ("fonts/tiepolo_black16.tga", Format::Atlas),
+    ("fonts/tiepolo_bold16.tga", Format::Atlas),
+    ("fonts/tiepolo_black20.tga", Format::Atlas),
+    ("fonts/elgreco24.tga", Format::Atlas),
+    ("fonts/tiepolo_bold24.tga", Format::Atlas),
+    ("fonts/elgreco72.tga", Format::Atlas),
 ];
 
 /// Sprite rectangles of the replaced sheets, `data/gfx/<code>/textures.tsv`.
@@ -95,11 +112,15 @@ pub(crate) struct FileTexts {
     images: HashMap<String, Vec<u8>>,
     /// Texture file (as in `TextureFile=`, normalized) -> `x y width height` per sprite.
     sprites: HashMap<String, Vec<String>>,
+    /// Serve the extended fonts; needs the extended character list in the game.
+    pub(crate) extended_fonts: bool,
 }
 
 impl FileTexts {
     pub(crate) fn is_empty(&self) -> bool {
-        self.scopes.values().all(HashMap::is_empty) && self.images.is_empty()
+        self.scopes.values().all(HashMap::is_empty)
+            && self.images.is_empty()
+            && !self.extended_fonts
     }
 
     /// Adds the pictures of a language folder, all or none. A missing folder leaves the
@@ -277,6 +298,8 @@ fn translate_file(name: &[u8], data: &[u8], texts: &FileTexts) -> Option<Vec<u8>
     match format {
         Format::Image => return texts.images.get(pattern).cloned(),
         Format::Textures => return text::translate_textures(data, &texts.sprites),
+        Format::Fonts if texts.extended_fonts => return font::translate_ini(data),
+        Format::Atlas if texts.extended_fonts => return font::picture(&path),
         _ => {}
     }
     let tables: Vec<&Table> = [path.as_str(), base_name(&path), pattern]
@@ -297,7 +320,7 @@ fn translate_file(name: &[u8], data: &[u8], texts: &FileTexts) -> Option<Vec<u8>
         Format::Map => map::translate(data, &lookup),
         Format::Ini => text::translate_ini(data, &lookup),
         Format::Lines | Format::Names => text::translate_lines(data, &lookup),
-        Format::Image | Format::Textures => None,
+        Format::Image | Format::Textures | Format::Fonts | Format::Atlas => None,
     }
 }
 
@@ -395,10 +418,25 @@ mod tests {
         }
     }
 
+    #[test]
+    fn fonts_are_only_served_with_the_extended_character_list() {
+        let ini = b"[Font0]\r\nParams=15 16 0\r\nFont=fonts/tiepolo_black16.aim\r\n";
+        let mut texts = FileTexts::default();
+        assert!(texts.is_empty());
+        assert!(translate_file(b"./scripts/fonts.ini", ini, &texts).is_none());
+        texts.extended_fonts = true;
+        assert!(!texts.is_empty());
+        assert!(translate_file(b"./scripts/fonts.ini", ini, &texts).is_some());
+        for (path, format) in FILES {
+            if *format == Format::Atlas {
+                assert!(translate_file(path.as_bytes(), b"", &texts).is_some());
+            }
+        }
+    }
+
     /// Every language decides on every English text: a translation, `=` or a `*` row.
     #[test]
     fn tables_cover_exactly_the_extracted_english() {
-        const FONT_EXTRA: &str = "äöüÄÖÜßáàâéèêíìîóòôúùû";
         let source = source();
         let mut report = String::new();
         for language in LANGUAGES {
@@ -429,10 +467,7 @@ mod tests {
                     decided.entry(pattern).or_default().insert(english);
                 }
                 if language.code != "de" {
-                    if let Some(c) = translation
-                        .chars()
-                        .find(|c| !(c.is_ascii() || FONT_EXTRA.contains(*c)))
-                    {
+                    if let Some(c) = translation.chars().find(|c| !font::has_glyph(*c)) {
                         panic!("{}: {c:?} has no glyph in: {translation}", language.code);
                     }
                 }

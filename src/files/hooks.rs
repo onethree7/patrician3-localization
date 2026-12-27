@@ -8,7 +8,7 @@
 //! memory under a handle of our own; every export that takes a file handle is
 //! hooked, so the archiver never sees such a handle.
 
-use super::{classify, normalize, translate_file, FileTexts};
+use super::{classify, font, normalize, translate_file, FileTexts};
 use std::{
     collections::HashMap,
     ffi::{c_char, c_void, CStr, CString},
@@ -59,12 +59,21 @@ struct VirtualFile {
     position: usize,
 }
 
+/// A mapped file with replaced bytes.
+struct Mapping {
+    /// The archiver's own handle, which it needs to release its mapping.
+    handle: usize,
+    /// Own name behind the handle given to the caller, if that differs from the archiver's.
+    _name: Option<CString>,
+    _data: Vec<u8>,
+}
+
 static ORIGINALS: OnceLock<Originals> = OnceLock::new();
 static TEXTS: OnceLock<FileTexts> = OnceLock::new();
 /// Our handle (the address of the boxed file) -> file.
 static OPEN: OnceLock<Mutex<HashMap<usize, Box<VirtualFile>>>> = OnceLock::new();
-/// Archiver handle of a mapped file -> the bytes handed out instead.
-static MAPPED: OnceLock<Mutex<HashMap<usize, Vec<u8>>>> = OnceLock::new();
+/// Handle given to the caller -> the mapping handed out instead.
+static MAPPED: OnceLock<Mutex<HashMap<usize, Mapping>>> = OnceLock::new();
 
 fn lock<T: Default>(cell: &'static OnceLock<Mutex<T>>) -> MutexGuard<'static, T> {
     cell.get_or_init(Default::default)
@@ -76,9 +85,13 @@ fn originals() -> &'static Originals {
     ORIGINALS.get().expect("File hooks not initialized")
 }
 
-/// The campaign list asks for a mission whose name differs from the file in the archive
-/// (`Entfuehrung` against `Entf\u{fc}hrung`, CP1252 `0xFC`). Returns the archive's spelling.
+/// The archive's spelling of a name it does not hold: an extended font picture, or the
+/// mission the campaign list asks for under another name (`Entfuehrung` against
+/// `Entf\u{fc}hrung`, CP1252 `0xFC`).
 fn archive_alias(name: &[u8]) -> Option<Vec<u8>> {
+    if let Some(original) = font::archive_name(name) {
+        return Some(original);
+    }
     const ASKED: &[u8] = b"Kampagne3_Entfuehrung.p2m";
     const STORED: &[u8] = b"Kampagne3_Entf\xfchrung.p2m";
     let start = name.len().checked_sub(ASKED.len())?;
@@ -123,7 +136,7 @@ unsafe fn open(name: *const c_char, call: impl Fn(*const c_char) -> *mut c_void)
     // The name the archive knows the file by: the asked one or its alias.
     let mut opened = CStr::from_ptr(name).to_owned();
     if handle.is_null() {
-        // Only a missing mission is retried, under the name the archive really holds.
+        // Only these are retried, under the name the archive really holds.
         let Some(alias) = archive_alias(file_name).and_then(|alias| CString::new(alias).ok())
         else {
             return handle;
@@ -132,7 +145,10 @@ unsafe fn open(name: *const c_char, call: impl Fn(*const c_char) -> *mut c_void)
         if handle.is_null() {
             return handle;
         }
-        opened = alias;
+        // The renderer picks its decoder by the name, so a font picture keeps the asked one.
+        if font::archive_name(file_name).is_none() {
+            opened = alias;
+        }
     }
     let Some(texts) = TEXTS.get() else {
         return handle;
@@ -266,15 +282,25 @@ unsafe extern "C" fn release_file(handle: *mut c_void) -> i32 {
     (originals().release_file)(handle)
 }
 
-/// Keeps the archiver's handle, so the archiver still releases its own mapping, and
-/// hands the caller the replaced bytes in place of the mapped ones.
+/// Hands the caller the replaced bytes in place of the mapped ones and keeps the
+/// archiver's handle, so the archiver still releases its own mapping.
+///
+/// The handle is the file's name in the archive, and the original renderer passes it to
+/// AIM.dll, which picks its decoder by the extension. A font picture is mapped under the
+/// name of the original atlas, so its caller gets the asked name as the handle.
 unsafe extern "C" fn create_mapped(
     container: *mut c_void,
     name: *const c_char,
     data: *mut *const u8,
     size: *mut u32,
 ) -> *mut c_void {
-    let handle = (originals().create_mapped)(container, name, data, size);
+    let mut handle = (originals().create_mapped)(container, name, data, size);
+    if handle.is_null() && !name.is_null() {
+        let alias = archive_alias(CStr::from_ptr(name).to_bytes());
+        if let Some(alias) = alias.and_then(|alias| CString::new(alias).ok()) {
+            handle = (originals().create_mapped)(container, alias.as_ptr(), data, size);
+        }
+    }
     if handle.is_null() || name.is_null() || data.is_null() || size.is_null() || (*data).is_null() {
         return handle;
     }
@@ -289,16 +315,29 @@ unsafe extern "C" fn create_mapped(
     if let Some(replaced) = translate_file(file_name, original, texts) {
         *data = replaced.as_ptr();
         *size = replaced.len() as u32;
-        // Moving the Vec into the map keeps its heap buffer where it is.
-        lock(&MAPPED).insert(handle as usize, replaced);
+        let own_name = font::archive_name(file_name).map(|_| CStr::from_ptr(name).to_owned());
+        let given = own_name
+            .as_ref()
+            .map_or(handle, |name| name.as_ptr().cast_mut().cast());
+        // Moving the Vec and the CString into the map keeps their heap buffers where they are.
+        let mapping = Mapping {
+            handle: handle as usize,
+            _name: own_name,
+            _data: replaced,
+        };
+        lock(&MAPPED).insert(given as usize, mapping);
+        return given;
     }
     handle
 }
 
 unsafe extern "C" fn release_mapped(container: *mut c_void, handle: *mut c_void) -> i32 {
-    let result = (originals().release_mapped)(container, handle);
-    lock(&MAPPED).remove(&(handle as usize));
-    result
+    // Dropped only after the archiver is done.
+    let mapping = lock(&MAPPED).remove(&(handle as usize));
+    let original = mapping
+        .as_ref()
+        .map_or(handle, |mapping| mapping.handle as *mut c_void);
+    (originals().release_mapped)(container, original)
 }
 
 /// `jmp target` written at `from`.
@@ -445,6 +484,10 @@ mod tests {
         assert_eq!(
             archive_alias(b"missions_addon\\kampagne3_entfuehrung.P2M").unwrap(),
             b"missions_addon\\Kampagne3_Entf\xfchrung.p2m"
+        );
+        assert_eq!(
+            archive_alias(b"fonts/elgreco72.tga").unwrap(),
+            b"fonts/elgreco72.aim"
         );
         assert!(archive_alias(b"missions_addon\\Eskorte.p2m").is_none());
         assert!(archive_alias(b"").is_none());

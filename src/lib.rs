@@ -70,6 +70,8 @@ static RENDER_TRANSLATIONS: OnceLock<RenderTranslations> = OnceLock::new();
 static ORIGINAL_LOAD_STRING: OnceLock<usize> = OnceLock::new();
 static GAME_BASE: AtomicUsize = AtomicUsize::new(0);
 static ORIGINAL_MEASURE_TEXT: OnceLock<usize> = OnceLock::new();
+/// Character list of the extended fonts; the game reads it whenever it loads a font.
+static FONT_CHARACTERS: OnceLock<CString> = OnceLock::new();
 static INSTALL_RESULT: OnceLock<Result<usize, String>> = OnceLock::new();
 const LOAD_STRING_IAT_RVA: usize = 0x26A494;
 const UI_RENDER_TEXT_AT_RVA: usize = 0xBB3E0;
@@ -865,6 +867,34 @@ unsafe fn menu_width_patches(base: usize) -> Result<Vec<patch::Patch>, String> {
         .collect()
 }
 
+/// Points the font loader at the character list of the extended fonts
+/// (`files/font.rs`). Fails if the game or another mod uses another list.
+unsafe fn font_list_patch(base: usize) -> Result<patch::Patch, String> {
+    let slot = base + files::font::LIST_SLOT_RVA;
+    let list = base + files::font::LIST_RVA;
+    let before = read_process_bytes(slot, 4)?;
+    if before != (list as u32).to_le_bytes() {
+        return Err("another mod replaced the character list".into());
+    }
+    let original = files::font::original_list()?;
+    let original = original.as_bytes_with_nul();
+    if read_process_bytes(list, original.len())? != original {
+        return Err("unexpected character list".into());
+    }
+    let extended = match FONT_CHARACTERS.get() {
+        Some(extended) => extended,
+        None => {
+            let extended = files::font::extended_list()?;
+            FONT_CHARACTERS.get_or_init(|| extended)
+        }
+    };
+    Ok(patch::Patch {
+        address: slot,
+        before,
+        after: (extended.as_ptr() as usize as u32).to_le_bytes().to_vec(),
+    })
+}
+
 fn report_install_error(message: &str) {
     let message = message.replace('\0', "");
     if let Ok(message) = CString::new(format!("patrician3_localization: {message}")) {
@@ -1155,8 +1185,20 @@ unsafe fn install() -> Result<usize, String> {
             report_install_error(&format!("Main menu pictures stay English: {error}"));
         }
     }
+    // The list and the pictures belong together: neither is changed without the other.
+    let font_list = match font_list_patch(base) {
+        Ok(patch) => Some(patch),
+        Err(error) => {
+            report_install_error(&format!("Fonts stay original: {error}"));
+            None
+        }
+    };
+    file_texts.extended_fonts = font_list.is_some();
     match files::hook_patches(file_texts) {
-        Ok(file_patches) => patches.extend(file_patches),
+        Ok(file_patches) => {
+            patches.extend(file_patches);
+            patches.extend(font_list);
+        }
         Err(error) => report_install_error(&format!("Game files stay English: {error}")),
     }
     patches.extend(entries.iter().map(|entry| {
