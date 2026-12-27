@@ -1013,15 +1013,22 @@ mod language_tests {
             ("nl", "Cologne", "Keulen"),
             ("it", "London", "Londra"),
             ("da", "Toensberg", "Tønsberg"),
+            ("pl", "Cologne", "Kolonia"),
+            // In the bytes of the Polish character set, see charset.rs.
+            ("pl", "Torun", "Toruñ"),
         ] {
             let towns = language::addon_towns(code).unwrap();
             let found = towns.iter().find(|(town, _)| town == source);
-            assert_eq!(found.map_or("", |(_, name)| name), name, "{code}: {source}");
+            assert_eq!(
+                found.map_or("", |(_, name)| name.as_str()),
+                name,
+                "{code}: {source}"
+            );
         }
         for language in LANGUAGES {
             for (town, name) in language::addon_towns(language.code).unwrap() {
                 assert!(town.is_ascii(), "{town}");
-                encode_cp1252(name, "town").unwrap();
+                encode_cp1252(&name, "town").unwrap();
             }
         }
     }
@@ -1099,7 +1106,10 @@ mod language_tests {
         for language in LANGUAGES.iter().filter(|language| language.code != "de") {
             for (scope, _, translation) in language::scoped_rows(language.table).unwrap() {
                 let text = decode_table_text(translation);
-                if let Some(c) = text.chars().find(|c| !crate::files::font::has_glyph(*c)) {
+                if let Some(c) = text
+                    .chars()
+                    .find(|c| !crate::files::font::has_glyph(language.charset, *c))
+                {
                     panic!("{}: {c:?} has no glyph at {scope}: {text}", language.code);
                 }
             }

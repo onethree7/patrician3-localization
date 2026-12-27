@@ -18,7 +18,8 @@ FILES = {
 
 # Fonts: ASCII, these letters of the original atlases and the added ones (NEW_CHARACTERS in
 # src/files/font.rs).
-FONT_EXTRA = set("äöüÄÖÜßáàâéèêíìîóòôúùû" "åÅæÆøØñÑçÇãÃõÕëËïÏœŒÁÀÂÉÈÊÍÌÎÓÒÔÚÙÛ¡¿–—„“”‚‘’…")
+FONT_EXTRA = set("äöüÄÖÜßáàâéèêíìîóòôúùû" "åÅæÆøØñÑçÇãÃõÕëËïÏœŒÁÀÂÉÈÊÍÌÎÓÒÔÚÙÛ¡¿–—„“”‚‘’…"
+                 "ĄĆĘŁŃŚŹŻąćęłńśźż")
 
 
 def is_name_byte(byte: int) -> bool:

@@ -12,6 +12,7 @@
 //!
 //! Anything a language does not list stays English.
 
+use super::charset::Charset;
 use super::{decode_table_text, encode_cp1252, load_translations, parse_rva, TextEntry};
 use std::{
     collections::{HashMap, HashSet},
@@ -27,6 +28,7 @@ pub(crate) const CONFIG_FILE: &str = "localization.ini";
 pub(crate) struct LanguageInfo {
     pub code: &'static str,
     pub name: &'static str,
+    pub charset: Charset,
     /// Embedded table; empty for German (legacy tables).
     pub table: &'static str,
     /// Texts of the game files (`data/files/<code>.tsv`), see `files/mod.rs`.
@@ -37,56 +39,72 @@ pub(crate) const LANGUAGES: &[LanguageInfo] = &[
     LanguageInfo {
         code: "de",
         name: "Deutsch",
+        charset: Charset::Western,
         table: "",
         files: include_str!("../data/files/de.tsv"),
     },
     LanguageInfo {
         code: "fr",
         name: "Français",
+        charset: Charset::Western,
         table: include_str!("../data/lang/fr.tsv"),
         files: include_str!("../data/files/fr.tsv"),
     },
     LanguageInfo {
         code: "nl",
         name: "Nederlands",
+        charset: Charset::Western,
         table: include_str!("../data/lang/nl.tsv"),
         files: include_str!("../data/files/nl.tsv"),
     },
     LanguageInfo {
         code: "es",
         name: "Español",
+        charset: Charset::Western,
         table: include_str!("../data/lang/es.tsv"),
         files: include_str!("../data/files/es.tsv"),
     },
     LanguageInfo {
         code: "it",
         name: "Italiano",
+        charset: Charset::Western,
         table: include_str!("../data/lang/it.tsv"),
         files: include_str!("../data/files/it.tsv"),
     },
     LanguageInfo {
         code: "sv",
         name: "Svenska",
+        charset: Charset::Western,
         table: include_str!("../data/lang/sv.tsv"),
         files: include_str!("../data/files/sv.tsv"),
     },
     LanguageInfo {
         code: "da",
         name: "Dansk",
+        charset: Charset::Western,
         table: include_str!("../data/lang/da.tsv"),
         files: include_str!("../data/files/da.tsv"),
     },
     LanguageInfo {
         code: "no",
         name: "Norsk",
+        charset: Charset::Western,
         table: include_str!("../data/lang/no.tsv"),
         files: include_str!("../data/files/no.tsv"),
     },
     LanguageInfo {
         code: "pt",
         name: "Português",
+        charset: Charset::Western,
         table: include_str!("../data/lang/pt.tsv"),
         files: include_str!("../data/files/pt.tsv"),
+    },
+    LanguageInfo {
+        code: "pl",
+        name: "Polski",
+        charset: Charset::Central,
+        table: include_str!("../data/lang/pl.tsv"),
+        files: include_str!("../data/files/pl.tsv"),
     },
 ];
 
@@ -222,7 +240,8 @@ pub(crate) fn pictures_folder(code: &str) -> Option<std::path::PathBuf> {
 
 /// Town names as other mods write them (`TownId` of p3-api, e.g. "Luebeck" or "Cologne") with
 /// the form of `data/glossary/towns.tsv`; names that stay the same are left out.
-pub(crate) fn addon_towns(code: &str) -> Result<Vec<(String, &'static str)>, String> {
+pub(crate) fn addon_towns(code: &str) -> Result<Vec<(String, String)>, String> {
+    let charset = resolve(code)?.charset;
     let mut rows = include_str!("../data/glossary/towns.tsv")
         .lines()
         .filter(|line| !line.trim().is_empty() && !line.starts_with('#'))
@@ -231,21 +250,20 @@ pub(crate) fn addon_towns(code: &str) -> Result<Vec<(String, &'static str)>, Str
         .next()
         .and_then(|header| header.iter().position(|name| *name == code))
         .ok_or_else(|| format!("No town names for {code}"))?;
-    Ok(rows
-        .filter_map(|row| {
-            let english = row[0];
-            let name = row
-                .get(column)
-                .copied()
-                .filter(|name| !name.is_empty())
-                .unwrap_or(english);
-            let source = english
-                .replace('ä', "ae")
-                .replace('ö', "oe")
-                .replace('ü', "ue");
-            (source != name).then_some((source, name))
-        })
-        .collect())
+    rows.filter_map(|row| {
+        let english = row[0];
+        let name = row
+            .get(column)
+            .copied()
+            .filter(|name| !name.is_empty())
+            .unwrap_or(english);
+        let source = english
+            .replace('ä', "ae")
+            .replace('ö', "oe")
+            .replace('ü', "ue");
+        (source != name).then(|| Ok((source, charset.recode(name)?)))
+    })
+    .collect()
 }
 
 /// `None` stands for English: without a choice the mod leaves the game alone.
@@ -295,7 +313,7 @@ pub(crate) fn load_extra_slots() -> Result<Vec<TextEntry>, String> {
 
 pub(crate) fn load(code: &str) -> Result<Bundle, String> {
     let info = resolve(code)?;
-    load_table(info.code, info.table)
+    load_table(info.code, info.charset.recode_table(info.table)?)
 }
 
 pub(crate) fn load_table(code: &'static str, table: &'static str) -> Result<Bundle, String> {

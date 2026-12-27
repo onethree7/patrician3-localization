@@ -3,21 +3,24 @@
 //! A game font is a picture with one row of equally wide cells. `scripts/fonts.ini`
 //! names the picture and its cell size, and the character list of the executable names
 //! the character of each cell. The pictures in `data/fonts/` (made by
-//! `tools/gfx/fonts.py`) keep the original cells and add those of [`NEW_CHARACTERS`].
+//! `tools/gfx/fonts.py`) keep the original cells and add those of [`NEW_CHARACTERS`],
+//! for all character sets together. The game gets the cells its language has a byte for.
 //!
 //! AIM.dll picks its decoder by the file extension, so `fonts.ini` has to ask for
 //! `.tga` where the archive holds `.aim`; the archiver hooks open the original file
 //! for that name and serve the extended picture.
 
+use crate::charset::Charset;
 use std::ffi::CString;
 
 /// Characters of the original list at [`LIST_RVA`], after the printable ASCII ones.
 const ORIGINAL_EXTENDED: &str = "°äöüÄÖÜßáéíóúàèìòùâêîôû";
+const ORIGINAL_CELLS: usize = 118;
 /// Characters of the added cells, in the order of `NEW` in `tools/gfx/fonts.py`.
 ///
 /// `« » º ª ý ð` stay without a glyph on purpose: some original missions carry
 /// uninitialized memory behind a text ("ýýýý\u{ad}º««««"), which would become visible.
-const NEW_CHARACTERS: &str = "åÅæÆøØñÑçÇãÃõÕëËïÏœŒÁÀÂÉÈÊÍÌÎÓÒÔÚÙÛ¡¿–—„“”‚‘’…";
+const NEW_CHARACTERS: &str = "åÅæÆøØñÑçÇãÃõÕëËïÏœŒÁÀÂÉÈÊÍÌÎÓÒÔÚÙÛ¡¿–—„“”‚‘’…ĄĆĘŁŃŚŹŻąćęłńśźż";
 
 /// The only pointer to a character list that the font loader (0xC1230) reads.
 pub(crate) const LIST_SLOT_RVA: usize = 0x2bf340;
@@ -53,30 +56,37 @@ const ATLASES: [Atlas; 6] = [
 
 /// The game's character list, as the bytes at [`LIST_RVA`].
 pub(crate) fn original_list() -> Result<CString, String> {
-    list(ORIGINAL_EXTENDED)
+    let bytes = cells(Charset::Western).take(ORIGINAL_CELLS);
+    CString::new(bytes.map(|(_, byte)| byte).collect::<Vec<_>>()).map_err(|error| error.to_string())
 }
 
 /// The character list of the extended pictures.
-pub(crate) fn extended_list() -> Result<CString, String> {
-    list(&format!("{ORIGINAL_EXTENDED}{NEW_CHARACTERS}"))
+pub(crate) fn extended_list(charset: Charset) -> Result<CString, String> {
+    CString::new(cells(charset).map(|(_, byte)| byte).collect::<Vec<_>>())
+        .map_err(|error| error.to_string())
 }
 
-fn list(extended: &str) -> Result<CString, String> {
-    let ascii: String = (' '..='~').collect();
-    CString::new(crate::encode_cp1252(
-        &(ascii + extended),
-        "font characters",
-    )?)
-    .map_err(|error| error.to_string())
+/// Cells of the pictures in `data/fonts/` that `charset` uses, with their byte.
+fn cells(charset: Charset) -> impl Iterator<Item = (usize, u8)> {
+    all_characters()
+        .enumerate()
+        .filter_map(move |(cell, character)| Some((cell, charset.byte(character)?)))
+}
+
+fn all_characters() -> impl Iterator<Item = char> {
+    (' '..='~')
+        .chain(ORIGINAL_EXTENDED.chars())
+        .chain(NEW_CHARACTERS.chars())
 }
 
 /// Whether the extended fonts have a glyph for `character` (`\n` and the like count).
 /// The degree sign is listed, but its cell is empty in some original atlases.
 #[cfg(test)]
-pub(crate) fn has_glyph(character: char) -> bool {
+pub(crate) fn has_glyph(charset: Charset, character: char) -> bool {
     character.is_ascii()
-        || (character != '°' && ORIGINAL_EXTENDED.contains(character))
-        || NEW_CHARACTERS.contains(character)
+        || (character != '°'
+            && charset.byte(character).is_some()
+            && all_characters().any(|listed| listed == character))
 }
 
 /// Archive name of an extended picture: `fonts/x.tga` is made from `fonts/x.aim`.
@@ -94,13 +104,30 @@ fn find(path: &str) -> Option<&'static Atlas> {
 }
 
 /// The extended picture behind a normalized `.tga` path.
-pub(super) fn picture(path: &str) -> Option<Vec<u8>> {
-    expand(find(path)?.picture)
+pub(super) fn picture(path: &str, charset: Charset) -> Option<Vec<u8>> {
+    let atlas = find(path)?;
+    pick(&expand(atlas.picture)?, atlas.cell.0, charset)
 }
+
+/// A plain TGA with only the cells of `charset`, in the order of [`extended_list`].
+fn pick(picture: &[u8], width: usize, charset: Charset) -> Option<Vec<u8>> {
+    let used: Vec<usize> = cells(charset).map(|(cell, _)| cell).collect();
+    let (header, pixels) = picture.split_at_checked(HEADER)?;
+    let row = u16::from_le_bytes([header[12], header[13]]) as usize * 4;
+    let mut out = header.to_vec();
+    out[12..14].copy_from_slice(&u16::try_from(used.len() * width).ok()?.to_le_bytes());
+    for line in pixels.chunks_exact(row) {
+        for cell in &used {
+            out.extend_from_slice(line.get(cell * width * 4..(cell + 1) * width * 4)?);
+        }
+    }
+    Some(out)
+}
+
+const HEADER: usize = 18;
 
 /// Turns a run-length encoded 32-bit TGA without a colour map into a plain one.
 fn expand(data: &[u8]) -> Option<Vec<u8>> {
-    const HEADER: usize = 18;
     const ENCODED: u8 = 10;
     const PLAIN: u8 = 2;
     let header = data.get(..HEADER)?;
@@ -181,47 +208,56 @@ fn split_sections(text: &str) -> Vec<&str> {
 mod tests {
     use super::*;
 
+    const CHARSETS: [Charset; 2] = [Charset::Western, Charset::Central];
+
     #[test]
     fn every_picture_has_a_cell_for_every_character() {
-        let count = extended_list().unwrap().as_bytes().len();
-        assert_eq!(original_list().unwrap().as_bytes().len(), 118);
-        // The renderers keep the cell of a character in one byte.
-        assert!(count <= 256);
-        for atlas in &ATLASES {
-            let picture = picture(&format!("{}.tga", atlas.path)).unwrap();
-            let size = |at: usize| u16::from_le_bytes([picture[at], picture[at + 1]]) as usize;
-            assert_eq!(
-                (size(12), size(14)),
-                (atlas.cell.0 * count, atlas.cell.1),
-                "{}",
-                atlas.path
-            );
-            // Direct3D 11 textures are at most 16384 pixels wide.
-            assert!(size(12) <= 16384);
-            // The original atlases have empty cells (space, some a degree sign); new ones none.
-            let row = size(12) * 4;
-            for cell in 118..count {
-                let visible = (0..atlas.cell.1).any(|y| {
-                    let start = 18 + y * row + cell * atlas.cell.0 * 4;
-                    picture[start..start + atlas.cell.0 * 4]
-                        .chunks(4)
-                        .any(|pixel| pixel[3] > 100)
-                });
-                assert!(visible, "{}: cell {cell} is empty", atlas.path);
+        assert_eq!(original_list().unwrap().as_bytes().len(), ORIGINAL_CELLS);
+        for charset in CHARSETS {
+            let count = extended_list(charset).unwrap().as_bytes().len();
+            // The renderers keep the cell of a character in one byte.
+            assert!(count <= 256);
+            for atlas in &ATLASES {
+                let path = format!("{}.tga", atlas.path);
+                let picture = picture(&path, charset).unwrap();
+                let size = |at: usize| u16::from_le_bytes([picture[at], picture[at + 1]]) as usize;
+                let (width, height) = atlas.cell;
+                assert_eq!((size(12), size(14)), (width * count, height), "{path}");
+                assert_eq!(picture.len(), HEADER + width * count * height * 4, "{path}");
+                // Direct3D 11 textures are at most 16384 pixels wide.
+                assert!(size(12) <= 16384);
+                for (cell, character) in all_characters()
+                    .filter(|character| charset.byte(*character).is_some())
+                    .enumerate()
+                {
+                    // The original atlases have empty cells (space, some a degree sign).
+                    let visible = (0..height).any(|y| {
+                        let start = HEADER + (y * count + cell) * width * 4;
+                        picture[start..start + width * 4]
+                            .chunks(4)
+                            .any(|pixel| pixel[3] > 100)
+                    });
+                    assert!(visible || " °".contains(character), "{path}: {character:?}");
+                }
             }
         }
     }
 
     #[test]
     fn characters_are_listed_once() {
-        let list = extended_list().unwrap();
-        let mut bytes = list.as_bytes().to_vec();
-        bytes.sort_unstable();
-        bytes.dedup();
-        assert_eq!(bytes.len(), list.as_bytes().len());
-        for hidden in "ýð\u{ad}º«".chars() {
-            assert!(!has_glyph(hidden), "{hidden:?} must stay invisible");
+        for charset in CHARSETS {
+            let list = extended_list(charset).unwrap();
+            let mut bytes = list.as_bytes().to_vec();
+            bytes.sort_unstable();
+            bytes.dedup();
+            assert_eq!(bytes.len(), list.as_bytes().len());
+            // Bytes, not characters: the memory behind the texts is the same in every set.
+            for hidden in [0xfd, 0xf0, 0xad, 0xba, 0xab] {
+                assert!(!bytes.contains(&hidden), "{hidden:#x} must stay invisible");
+            }
         }
+        assert!(has_glyph(Charset::Central, 'ł') && !has_glyph(Charset::Western, 'ł'));
+        assert!(has_glyph(Charset::Western, 'å') && !has_glyph(Charset::Central, 'å'));
     }
 
     #[test]

@@ -35,6 +35,8 @@ WORDS = {
     'da': ['Øvelse', 'Kampagne', 'Enkeltspil', 'Flerspiller', 'Indlæs', 'Indstillinger', 'Medvirkende', 'Afslut'],
     'no': ['Opplæring', 'Kampanje', 'Enkeltspill', 'Flerspiller', 'Last inn', 'Valg', 'Medvirkende', 'Avslutt'],
     'pt': ['Tutorial', 'Campanha', 'Um jogador', 'Multijogador', 'Carregar', 'Opções', 'Créditos', 'Sair'],
+    # Goudy has no Polish letters but ó
+    'pl': ['Samouczek', 'Kampania', 'Jeden gracz', 'Wielu graczy', 'Wczytaj', 'Opcje', 'Twórcy', 'Koniec'],
 }
 SIZE, CW, CH, OX, OY = 120, 2200, 240, 60, 170   # template canvas: font size, size, baseline origin
 FONT = None

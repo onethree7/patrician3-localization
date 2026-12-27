@@ -27,6 +27,7 @@ mod map;
 mod mission;
 mod text;
 
+use crate::charset::Charset;
 use std::collections::HashMap;
 
 pub(crate) use hooks::hook_patches;
@@ -112,15 +113,15 @@ pub(crate) struct FileTexts {
     images: HashMap<String, Vec<u8>>,
     /// Texture file (as in `TextureFile=`, normalized) -> `x y width height` per sprite.
     sprites: HashMap<String, Vec<String>>,
-    /// Serve the extended fonts; needs the extended character list in the game.
-    pub(crate) extended_fonts: bool,
+    /// Serve the extended fonts of this character set; needs its character list in the game.
+    pub(crate) fonts: Option<Charset>,
 }
 
 impl FileTexts {
     pub(crate) fn is_empty(&self) -> bool {
         self.scopes.values().all(HashMap::is_empty)
             && self.images.is_empty()
-            && !self.extended_fonts
+            && self.fonts.is_none()
     }
 
     /// Adds the pictures of a language folder, all or none. A missing folder leaves the
@@ -298,8 +299,8 @@ fn translate_file(name: &[u8], data: &[u8], texts: &FileTexts) -> Option<Vec<u8>
     match format {
         Format::Image => return texts.images.get(pattern).cloned(),
         Format::Textures => return text::translate_textures(data, &texts.sprites),
-        Format::Fonts if texts.extended_fonts => return font::translate_ini(data),
-        Format::Atlas if texts.extended_fonts => return font::picture(&path),
+        Format::Fonts if texts.fonts.is_some() => return font::translate_ini(data),
+        Format::Atlas => return font::picture(&path, texts.fonts?),
         _ => {}
     }
     let tables: Vec<&Table> = [path.as_str(), base_name(&path), pattern]
@@ -424,7 +425,7 @@ mod tests {
         let mut texts = FileTexts::default();
         assert!(texts.is_empty());
         assert!(translate_file(b"./scripts/fonts.ini", ini, &texts).is_none());
-        texts.extended_fonts = true;
+        texts.fonts = Some(Charset::Western);
         assert!(!texts.is_empty());
         assert!(translate_file(b"./scripts/fonts.ini", ini, &texts).is_some());
         for (path, format) in FILES {
@@ -440,7 +441,11 @@ mod tests {
         let source = source();
         let mut report = String::new();
         for language in LANGUAGES {
-            load_file_texts(language.files).unwrap_or_else(|e| panic!("{}: {e}", language.code));
+            language
+                .charset
+                .recode_table(language.files)
+                .and_then(load_file_texts)
+                .unwrap_or_else(|e| panic!("{}: {e}", language.code));
             let mut decided: HashMap<&str, HashSet<&str>> = HashMap::new();
             let mut whole: HashSet<&str> = HashSet::new();
             for line in language.files.lines() {
@@ -467,7 +472,10 @@ mod tests {
                     decided.entry(pattern).or_default().insert(english);
                 }
                 if language.code != "de" {
-                    if let Some(c) = translation.chars().find(|c| !font::has_glyph(*c)) {
+                    if let Some(c) = translation
+                        .chars()
+                        .find(|c| !font::has_glyph(language.charset, *c))
+                    {
                         panic!("{}: {c:?} has no glyph in: {translation}", language.code);
                     }
                 }
@@ -546,9 +554,11 @@ mod tests {
                             continue;
                         }
                         let before = text[..at].chars().next_back();
+                        // "Torunia" is an inflected "Toruń", not the English "Torun".
+                        let inflects = language.code == "pl";
                         let after = text[at + variant.len()..]
                             .chars()
-                            .find(|c| !c.is_lowercase());
+                            .find(|c| inflects || !c.is_lowercase());
                         let word_start = !before.is_some_and(char::is_alphanumeric);
                         let word_end = !after.is_some_and(char::is_alphanumeric);
                         assert!(

@@ -7,21 +7,28 @@ of NEW follow in the same order as NEW_CHARACTERS in src/files/font.rs.
 
 An accented letter is the original cell of its base letter plus the accent; the accent
 and the other new characters are set in the TrueType fonts the atlases were made from,
-which are in the archive too. The big El Greco has a colour gradient and a gold rim:
+which are in the archive too. Those fonts have no Polish letters; `add_letters` builds
+them from the letters and the loose accents of the same font. The big El Greco has a colour gradient and a gold rim:
 there the colours follow from the original glyphs with the same outline in the same row.
 
 Usage:
-  fonts.py --archive <p2arch0_eng.cpr> --atlases <folder> [--out data/fonts] [--preview x.png]
+  fonts.py --atlases <folder> [--archive <p2arch0_eng.cpr>] [--out data/fonts] [--preview x.png]
 
-<folder> holds the archive's fonts/*.aim converted to BMP (aimcli of P3Modding/p3-lib).
+<folder> holds the archive's fonts/*.aim converted to BMP (aimcli of P3Modding/p3-lib) and,
+without --archive, the TrueType fonts from the same place. Needs fontTools.
 Writes <out>/<atlas>.tga, run-length encoded; the DLL expands them (AIM.dll cannot).
 """
 import argparse, io, mmap, os, re, struct, unicodedata
 import numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFont
+from fontTools.pens.recordingPen import DecomposingRecordingPen
+from fontTools.pens.transformPen import TransformPen
+from fontTools.pens.ttGlyphPen import TTGlyphPen
+from fontTools.ttLib import TTFont
 
 OLD = (''.join(map(chr, range(0x20, 0x7f))) + '°äöüÄÖÜßáéíóúàèìòùâêîôû')
-NEW = 'åÅæÆøØñÑçÇãÃõÕëËïÏœŒÁÀÂÉÈÊÍÌÎÓÒÔÚÙÛ¡¿–—„“”‚‘’…'
+NEW = ('åÅæÆøØñÑçÇãÃõÕëËïÏœŒÁÀÂÉÈÊÍÌÎÓÒÔÚÙÛ¡¿–—„“”‚‘’…'
+       'ĄĆĘŁŃŚŹŻąćęłńśźż')
 # atlas, cell width and height (scripts/fonts.ini), TrueType font, size and baseline that
 # reproduce the original cells best (found by comparing renderings with the cells)
 FONTS = [
@@ -50,6 +57,69 @@ def read_archive(path, names):
     return out
 
 
+def add_letters(ttf):
+    """The font with the Polish letters it lacks."""
+    font = TTFont(io.BytesIO(ttf))
+    glyphs, cmap = font.getGlyphSet(), font.getBestCmap()
+    tables = [t.cmap for t in font['cmap'].tables if t.isUnicode()]
+
+    def outline(c, dx=0, dy=0):
+        pen = DecomposingRecordingPen(glyphs)
+        glyphs[cmap[ord(c)]].draw(TransformPen(pen, (1, 0, 0, 1, dx, dy)))
+        return pen
+
+    def box(c):
+        xs, ys = zip(*(p for _, points in outline(c).value for p in points if p))
+        return min(xs), min(ys), max(xs), max(ys)
+
+    def stem(c, y):
+        """Left and right edge of the first stroke of a letter at height y."""
+        size = 1000
+        k = size / font['head'].unitsPerEm
+        im = Image.new('L', (3 * size, 3 * size))
+        ImageDraw.Draw(im).text((size, 2 * size), c, font=ImageFont.truetype(io.BytesIO(ttf), size), fill=255, anchor='ls')
+        ink = np.asarray(im)[round(2 * size - y * k)] > 127
+        a = int(np.argmax(ink))
+        return (a - size) / k, (a + int(np.argmin(ink[a:])) - size) / k
+
+    def bar(x0, y0, x1, y1, t):
+        """Stroke of the l, from (x0, y0) up to (x1, y1), `t` high; clockwise like the letters."""
+        return [('moveTo', ((x0, y0),)), ('lineTo', ((x0, y0 + t),)), ('lineTo', ((x1, y1 + t),)),
+                ('lineTo', ((x1, y1),)), ('closePath', ())]
+
+    for c in 'ĄĆĘŁŃŚŹŻąćęłńśźż':
+        letter = base_letter(c)
+        x0, y0, x1, y1 = box(letter)
+        # The accented o of the font tells how far an accent is from its letter.
+        o = 'O' if c.isupper() else 'o'
+        gap = box({'O': 'Ö', 'o': 'ö'}[o])[3] - (box('¨')[3] - box('¨')[1]) - box(o)[3]
+        if c in 'Łł':
+            y = y0 + 0.52 * (y1 - y0)
+            a, b = stem(letter, y)
+            mid, half, t = (a + b) / 2, 1.05 * (b - a), 0.10 * (box('L')[3] - box('L')[1])
+            mark = bar(mid - half, y - 0.45 * half - t / 2, mid + half, y + 0.45 * half - t / 2, t)
+        else:
+            sign = {'\u0301': '´', '\u0307': '˙', '\u0328': '˛'}[unicodedata.normalize('NFD', c)[1]]
+            m = box(sign)
+            if sign == '˛':     # hangs from the right foot
+                right = x1 - (0.12 * (x1 - x0) if letter in 'Ee' else 0)
+                mark = outline(sign, right - m[2], 0).value
+            else:
+                mark = outline(sign, (x0 + x1 - m[0] - m[2]) / 2, y1 + gap - m[1]).value
+        pen = TTGlyphPen(None)
+        for op, points in outline(letter).value + mark:
+            getattr(pen, op)(*points)
+        name = f'uni{ord(c):04X}'
+        font['glyf'][name] = pen.glyph()
+        font['glyf'][name].recalcBounds(font['glyf'])
+        font['hmtx'][name] = (font['hmtx'][cmap[ord(letter)]][0], font['glyf'][name].xMin)
+        for table in tables:
+            table[ord(c)] = name
+    out = io.BytesIO()
+    font.save(out)
+    return out.getvalue()
+
+
 def draw(font, text, w, h, base):
     """Coverage of `text` with the pen at (PAD, base), on a cell with PAD pixels around."""
     im = Image.new('L', (w + 2 * PAD, h + 2 * PAD))
@@ -72,14 +142,20 @@ def into_cell(cover, w, h, what):
     return out
 
 
+def base_letter(c):
+    return {'Ł': 'L', 'ł': 'l'}.get(c) or unicodedata.normalize('NFD', c)[0]
+
+
 def accented(font, c, cell, w, h, base):
     """Alpha of an accented letter: the original base letter plus the accent."""
-    letter = unicodedata.normalize('NFD', c)[0]
+    letter = base_letter(c)
     plain, full = draw(font, letter, w, h, base), draw(font, c, w, h, base)
     rows = np.where(plain.max(1) > 24)[0]
     accent = np.clip(full - plain, 0, 255)
-    if c in 'çÇ':
+    if c in 'çÇĄąĘę':
         accent[:PAD + base - 1] = 0
+    elif c in 'Łł':
+        pass
     else:
         accent[rows[0] + 1:] = 0
         top = np.where(accent.max(1) > 24)[0][0]
@@ -151,13 +227,12 @@ def extend(name, w, h, ttf, size, base, atlas):
     colours = Colours(atlas, font, w, h, base) if coloured else None
     cells = [atlas]
     for c in NEW:
-        parts = unicodedata.normalize('NFD', c)
         if coloured:
             cells.append(colours.paint(into_cell(draw(font, c, w, h, base), w, h, c)))
             continue
         # The dot of the i gives way to the accent, so i cannot be its own base.
-        if len(parts) == 2 and parts[0] != 'i':
-            i = OLD.index(parts[0])
+        if base_letter(c) not in (c, 'i'):
+            i = OLD.index(base_letter(c))
             alpha = accented(font, c, atlas[:, i * w:(i + 1) * w, 3], w, h, base)
         else:
             alpha = into_cell(draw(font, c, w, h, base), w, h, c)
@@ -191,10 +266,12 @@ def write_tga(path, image):
 
 def preview(path, atlases):
     lines = ['Rådhus Målvillkor Åbo Århus', 'Søfart Øresund Ærø Færøerne', 'España señor ¿Cuántos? ¡Año!',
-             'Français œuvre Écosse À Î', 'Opções São João Coração', '„Größe“ – ‚Köln‘ d’Arc … ”—']
+             'Français œuvre Écosse À Î', 'Opções São João Coração', '„Größe“ – ‚Köln‘ d’Arc … ”—',
+             'Zażółć gęślą jaźń', 'ŻÓŁĆ GĘŚLĄ JAŹŃ', 'Łódź Gdańsk Świętość']
     chars, rows = OLD + NEW, []
     for (name, w, h, *_), atlas in zip(FONTS, atlases):
-        for line in lines if name != 'elgreco72' else ['ÅåÆæØøÑñÇçÃãÕõ', 'ËëÏïŒœÁÀÂÉÈÊÍ', 'ÌÎÓÒÔÚÙÛ¡¿–—„“', 'AÄOÖaäeéuü”‚‘’…']:
+        for line in lines if name != 'elgreco72' else ['ÅåÆæØøÑñÇçÃãÕõ', 'ËëÏïŒœÁÀÂÉÈÊÍ', 'ÌÎÓÒÔÚÙÛ¡¿–—„“', 'AÄOÖaäeéuü”‚‘’…',
+                                                            'ĄĆĘŁŃÓŚŹŻ', 'ąćęłńóśźżalzo']:
             x, row = 4, np.zeros((h + 3, 1300, 4), np.float32)
             for c in line:
                 if c == ' ':
@@ -211,13 +288,16 @@ def preview(path, atlases):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument('--archive', required=True)
+    ap.add_argument('--archive')
     ap.add_argument('--atlases', required=True)
     ap.add_argument('--out', default=os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'data', 'fonts'))
     ap.add_argument('--preview')
     a = ap.parse_args()
     cv2.setRNGSeed(1)       # the nearest-neighbour index is built at random
-    ttf = read_archive(a.archive, sorted({f[3] for f in FONTS}))
+    names = sorted({f[3] for f in FONTS})
+    ttf = (read_archive(a.archive, names) if a.archive
+           else {n: open(os.path.join(a.atlases, n), 'rb').read() for n in names})
+    ttf = {n: add_letters(data) for n, data in ttf.items()}
     os.makedirs(a.out, exist_ok=True)
     atlases = []
     for name, w, h, file, size, base in FONTS:

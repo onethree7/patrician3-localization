@@ -1,7 +1,9 @@
+mod charset;
 mod files;
 mod language;
 mod patch;
 
+use charset::Charset;
 use language::{fill, fill_bytes, Fragments, Row};
 use std::{
     borrow::Cow,
@@ -55,9 +57,9 @@ impl RenderTranslations {
     }
 
     /// Lets other mods show town names in the language's form.
-    fn add_addon_towns(&mut self, towns: Vec<(String, &str)>) -> Result<(), String> {
+    fn add_addon_towns(&mut self, towns: Vec<(String, String)>) -> Result<(), String> {
         for (source, name) in towns {
-            let name = CString::new(encode_cp1252(name, "town name")?)
+            let name = CString::new(encode_cp1252(&name, "town name")?)
                 .map_err(|error| error.to_string())?;
             self.addon.entry(source.into_bytes()).or_insert(name);
         }
@@ -869,7 +871,7 @@ unsafe fn menu_width_patches(base: usize) -> Result<Vec<patch::Patch>, String> {
 
 /// Points the font loader at the character list of the extended fonts
 /// (`files/font.rs`). Fails if the game or another mod uses another list.
-unsafe fn font_list_patch(base: usize) -> Result<patch::Patch, String> {
+unsafe fn font_list_patch(base: usize, charset: Charset) -> Result<patch::Patch, String> {
     let slot = base + files::font::LIST_SLOT_RVA;
     let list = base + files::font::LIST_RVA;
     let before = read_process_bytes(slot, 4)?;
@@ -884,7 +886,7 @@ unsafe fn font_list_patch(base: usize) -> Result<patch::Patch, String> {
     let extended = match FONT_CHARACTERS.get() {
         Some(extended) => extended,
         None => {
-            let extended = files::font::extended_list()?;
+            let extended = files::font::extended_list(charset)?;
             FONT_CHARACTERS.get_or_init(|| extended)
         }
     };
@@ -945,28 +947,16 @@ fn decode_table_text(value: &str) -> String {
 }
 
 // The five undefined Windows-1252 bytes have no Unicode character.
-const CP1252_EXTENDED: [char; 32] = [
-    '€', '\0', '‚', 'ƒ', '„', '…', '†', '‡', 'ˆ', '‰', 'Š', '‹', 'Œ', '\0', 'Ž', '\0', '\0', '‘',
-    '’', '“', '”', '•', '–', '—', '˜', '™', 'š', '›', 'œ', '\0', 'ž', 'Ÿ',
-];
-
 fn encode_cp1252(value: &str, field: &str) -> Result<Vec<u8>, String> {
     value
         .chars()
         .map(|character| {
-            let codepoint = character as u32;
-            if codepoint <= 0x7f || (0xa0..=0xff).contains(&codepoint) {
-                Ok(codepoint as u8)
-            } else if let Some(index) = CP1252_EXTENDED
-                .iter()
-                .position(|candidate| *candidate == character)
-            {
-                Ok(0x80 + index as u8)
-            } else {
-                Err(format!(
-                    "Unsupported CP1252 character U+{codepoint:04X} in {field}"
-                ))
-            }
+            Charset::Western.byte(character).ok_or_else(|| {
+                format!(
+                    "Unsupported CP1252 character U+{:04X} in {field}",
+                    character as u32
+                )
+            })
         })
         .collect()
 }
@@ -1179,21 +1169,21 @@ unsafe fn install() -> Result<usize, String> {
     }
     // Game files and pictures are an addition: if they cannot be served, the game keeps
     // its English files and every other translation still applies.
-    let mut file_texts = files::load_file_texts(language.files)?;
+    let mut file_texts = files::load_file_texts(language.charset.recode_table(language.files)?)?;
     if let Some(folder) = language::pictures_folder(language.code) {
         if let Err(error) = file_texts.load_pictures(&folder) {
             report_install_error(&format!("Main menu pictures stay English: {error}"));
         }
     }
     // The list and the pictures belong together: neither is changed without the other.
-    let font_list = match font_list_patch(base) {
+    let font_list = match font_list_patch(base, language.charset) {
         Ok(patch) => Some(patch),
         Err(error) => {
             report_install_error(&format!("Fonts stay original: {error}"));
             None
         }
     };
-    file_texts.extended_fonts = font_list.is_some();
+    file_texts.fonts = font_list.is_some().then_some(language.charset);
     match files::hook_patches(file_texts) {
         Ok(file_patches) => {
             patches.extend(file_patches);

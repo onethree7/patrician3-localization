@@ -1,7 +1,7 @@
 # Languages
 
-The mod patches text pointers in the game image. The same technique works for every language that can
-be displayed in the Windows-1252 character set of the game fonts. German is the reference language and
+The mod patches text pointers in the game image. The same technique works for every language with a
+single-byte character set (see [Character set](#character-set)). German is the reference language and
 is loaded unchanged from `data/german_localization.tsv` and `data/render_translations.tsv`.
 
 ## Choosing a language
@@ -12,7 +12,7 @@ Put `localization.ini` into the `mods\` folder (next to the DLL) or into the gam
 language=fr
 ```
 
-Codes: `en`, `de`, `fr`, `nl`, `es`, `it`, `sv`, `da`, `no`, `pt`. `fr`, `fr-FR` and `FR_fr` are equivalent. An
+Codes: `en`, `de`, `fr`, `nl`, `es`, `it`, `sv`, `da`, `no`, `pt`, `pl`. `fr`, `fr-FR` and `FR_fr` are equivalent. An
 unknown code aborts the start with a message that lists all available languages. With `en`,
 without the file or without a `language=` line the game stays English and nothing is patched: a translation
 is opt-in.
@@ -28,6 +28,7 @@ is opt-in.
 | da   | Dansk      | all slots translated, not proofread |
 | no   | Norsk      | all slots translated, not proofread |
 | pt   | Português  | all slots translated, not proofread |
+| pl   | Polski     | all slots translated, not proofread |
 
 Untranslated texts stay English. A slot that another mod has already redirected is skipped in the
 additional languages. German still aborts with an error message in that case.
@@ -54,7 +55,7 @@ so a German fix cannot silently stay German-only.
 
 For every embedded language, `cargo test` checks: valid slot, English original matches, `%`
 placeholders, backslash markup, line breaks and edge spaces unchanged, characters representable in
-Windows-1252, templates complete, render table buildable.
+the character set of the language, templates complete, render table buildable.
 
 ## Game file texts (`data/files/<code>.tsv`)
 
@@ -106,7 +107,7 @@ never global render keys, so `May` or `Mar` elsewhere stay untouched.
 
 ## What is translated (and what is not)
 
-All text slots of the slot table are filled for fr, nl, es, it, sv, da, no and pt, plus the
+All text slots of the slot table are filled for fr, nl, es, it, sv, da, no, pt and pl, plus the
 templates (`frag`), render and addon texts. That covers menus, labels, names, letters, event and
 chronicle texts and the composed sentence fragments. Missions (579 texts), the campaign list
 (25 texts), the tutorial (159 texts) and the credits (43 texts) are translated for all languages as well,
@@ -143,6 +144,10 @@ Limits of quality (cannot be verified by machine):
 - Fragment chains and gender, case and genitive forms follow the slot structure of the German
   template and are approximations; some sentences read choppily in the game.
 - The order of placeholders follows English, even where the target language would order differently.
+- Polish inflects nouns, but the game inserts names, wares and towns as they are. The texts work around it with
+  an apposition (`w mieście Toruń`), a label (`Brakuje towaru: piwo`) or a count after the noun (`statki: 5`). The
+  article of merchant names is the indeclinable `imć`. Their adjectives are always masculine, because parts of the
+  game read the table with the female forms for every merchant.
 - No review by native speakers. Loading in the game has been checked for `de`, `nl` and `sv`. For all
   nine languages the campaign selection and the first campaign letter have been run in the game; other
   missions have not. The tutorial has been opened in the game for `de`, `fr`, `sv` and `es`, the credits
@@ -155,18 +160,24 @@ The game draws its texts from six glyph atlases (`fonts/*.aim` in the archive, l
 with one cell per character of a list in the executable. As released they hold ASCII, `ä ö ü Ä Ö Ü ß` and the
 lowercase accents `á à â é è ê í ì î ó ò ô ú ù û`; every other character is drawn as an empty gap.
 
+The game only knows bytes, so the character set belongs to the language (`charset` in `src/language.rs`,
+`src/charset.rs`): Windows-1252, or Windows-1250 for Polish. The tables are UTF-8 in every language.
+
 The mod adds `å Å æ Æ ø Ø ñ Ñ ç Ç ã Ã õ Õ ë Ë ï Ï œ Œ`, the capitals `Á À Â É È Ê Í Ì Î Ó Ò Ô Ú Ù Û` and
-`¡ ¿ – — „ “ ” ‚ ‘ ’ …`. `src/files/font.rs` points the font loader at a longer character list and serves
-extended atlases (`data/fonts/*.tga`, part of the DLL) through the archiver hooks, so it works with every
+`¡ ¿ – — „ “ ” ‚ ‘ ’ …`, and `Ą Ć Ę Ł Ń Ś Ź Ż ą ć ę ł ń ś ź ż` for Polish. The game gets the cells its language has a
+byte for. `src/files/font.rs` points the font loader at a longer character list and serves
+atlases made from `data/fonts/*.tga` (part of the DLL) through the archiver hooks, so it works with every
 renderer. If another mod uses its own list or fonts, the game keeps the original ones. The atlases are made by
 `tools/gfx/fonts.py`: the original cells stay as they are, the new ones are drawn from the TrueType fonts in
-the same archive. A unit test allows only these characters in the tables.
+the same archive; the Polish letters are put together from the letters and loose accents of those fonts. A unit
+test allows only these characters in the tables.
 
 Not available:
 
 - `« » º ª ý ð`: some original mission texts end in uninitialized memory made of these characters, which would
   become visible. Quotation marks are `"` in every language but German.
-- Characters outside Windows-1252, so no Polish, Czech, Hungarian, Baltic languages, Cyrillic or Greek.
+- Czech, Slovak, Hungarian and other letters of Windows-1250: the byte mapping is there, the glyphs are not.
+- Baltic languages, Cyrillic and Greek: they need a further character set and glyphs.
 
 ## Style: the Hanseatic Middle Ages
 
@@ -186,22 +197,22 @@ cogs), not in dictionary or machine style. Guidelines:
 
 ### Working glossary (suggestions)
 
-| English | Deutsch | Français | Nederlands | Español | Italiano | Svenska | Dansk | Norsk | Português |
-|---|---|---|---|---|---|---|---|---|---|
-| Trading office | Kontor | comptoir | kantoor | Kontor | fondaco | kontor | kontor | kontor | escritório |
-| Hanseatic League | Hanse | Hanse | Hanze | Hansa | Lega anseatica | Hansan | Hansaen | Hansaen | Hansa |
-| Hanse Day | Hansetag | diète hanséatique | Hanzedag | dieta hanseática | dieta anseatica | hansedag | hansedag | hansadag | assembleia da Hansa |
-| Alderman | Eldermann | alderman | olderman | alderman | alderman | ålderman | oldermand | olderman | alderman |
-| Lord Mayor | Bürgermeister | bourgmestre | burgemeester | alcalde | borgomastro | borgmästare | borgmester | borgermester | burgomestre |
-| Guild | Gilde | guilde | gilde | gremio | gilda | gille | gilde (craft guild: lav) | gilde (craft guild: laug) | guilda |
-| Cog | Kogge | cogue | kogge | coca | cocca | kogg | kogge | kogge | cogue |
-| Hulk | Holk | hourque | hulk | holk | holk | holk | holk | holk | hulque |
-| Snaikka | Schnigge | schnigge | snikke | schnigge | schnigge | snäcka | snekke | schnigge | schnigge |
-| Crayer | Kraier | kraier | kraeyer | kraier | kraier | kraier | kraier | kraier | kraier |
-| Load (measure) | Last | last | last | last | last | läst | læst | last | last |
-| Prince | Landesfürst | prince territorial | landsheer | príncipe | principe | furste | fyrste | fyrste | príncipe |
-| Hospital | Spital | hôpital | gasthuis | hospital | ospedale | hospital | hospital | hospital | hospital |
-| Town hall | Rathaus | hôtel de ville | stadhuis | ayuntamiento | municipio | rådhus | rådhus | rådhus | câmara municipal |
+| English | Deutsch | Français | Nederlands | Español | Italiano | Svenska | Dansk | Norsk | Português | Polski |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Trading office | Kontor | comptoir | kantoor | Kontor | fondaco | kontor | kontor | kontor | escritório | kantor |
+| Hanseatic League | Hanse | Hanse | Hanze | Hansa | Lega anseatica | Hansan | Hansaen | Hansaen | Hansa | Hanza |
+| Hanse Day | Hansetag | diète hanséatique | Hanzedag | dieta hanseática | dieta anseatica | hansedag | hansedag | hansadag | assembleia da Hansa | zjazd Hanzy |
+| Alderman | Eldermann | alderman | olderman | alderman | alderman | ålderman | oldermand | olderman | alderman | alderman |
+| Lord Mayor | Bürgermeister | bourgmestre | burgemeester | alcalde | borgomastro | borgmästare | borgmester | borgermester | burgomestre | burmistrz |
+| Guild | Gilde | guilde | gilde | gremio | gilda | gille | gilde (craft guild: lav) | gilde (craft guild: laug) | guilda | gildia |
+| Cog | Kogge | cogue | kogge | coca | cocca | kogg | kogge | kogge | cogue | koga |
+| Hulk | Holk | hourque | hulk | holk | holk | holk | holk | holk | hulque | holk |
+| Snaikka | Schnigge | schnigge | snikke | schnigge | schnigge | snäcka | snekke | schnigge | schnigge | sznika |
+| Crayer | Kraier | kraier | kraeyer | kraier | kraier | kraier | kraier | kraier | kraier | krajer |
+| Load (measure) | Last | last | last | last | last | läst | læst | last | last | łaszt |
+| Prince | Landesfürst | prince territorial | landsheer | príncipe | principe | furste | fyrste | fyrste | príncipe | książę |
+| Hospital | Spital | hôpital | gasthuis | hospital | ospedale | hospital | hospital | hospital | hospital | szpital |
+| Town hall | Rathaus | hôtel de ville | stadhuis | ayuntamiento | municipio | rådhus | rådhus | rådhus | câmara municipal | ratusz |
 
 All languages are translated in this form; the glossary is the common starting point, individual words
 differ in the tables (e.g. Schnigge stays Schnigge, "Pitch shoot" is translated freely depending on the
@@ -214,6 +225,6 @@ language). All additional languages should be proofread by native speakers befor
 2. Add the `frag` lines for months and pattern translators (see above).
 3. Create `data/files/<code>.tsv` with a decision for every text of `data/files/source.tsv` (see above), add
    a column to `data/glossary/towns.tsv` and run `tools/textkit/glossary.py <code>`.
-4. Add an entry to `LANGUAGES` in `src/language.rs` using `include_str!` for both tables.
+4. Add an entry to `LANGUAGES` in `src/language.rs` with its character set and `include_str!` for both tables.
 5. Run `cargo test`; then set `language=<code>` in `localization.ini` and check in the game.
 6. Add `docs/install/<code>.md` (copy an existing guide) and list the language in `README.md`.
