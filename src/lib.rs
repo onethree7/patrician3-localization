@@ -79,6 +79,13 @@ const LOAD_STRING_IAT_RVA: usize = 0x26A494;
 const UI_RENDER_TEXT_AT_RVA: usize = 0xBB3E0;
 const UI_RENDER_TEXT_IAT_RVA: usize = 0x2DAA08;
 const GAME_IMAGE_SIZE: usize = 0x309000;
+/// The ships of the running game: pointer to the array (null without a game) and u16 length.
+/// Each ship holds its name as a zero-terminated text of up to 32 bytes.
+const SHIPS_RVA: usize = 0x2DD7A4;
+const SHIP_COUNT_RVA: usize = 0x2DD894;
+const SHIP_SIZE: usize = 0x180;
+const SHIP_NAME_OFFSET: usize = 0x160;
+const SHIP_NAME_SIZE: usize = 0x20;
 const TOOLTIP_MEASURE_CALL_RVA: usize = 0xB8239;
 const TOOLTIP_MEASURE_FUNCTION_RVA: usize = 0xC1B20;
 /// Right edge of the main menu entries: the game reacts to the mouse and redraws only up to
@@ -531,12 +538,48 @@ fn translate_addon_list(translations: &RenderTranslations, value: &[u8]) -> Opti
     CString::new(items.join(b", ".as_slice())).ok()
 }
 
+/// Whether one of the ships in `ships`, the raw ship array, is called `text`. Spaces around the
+/// name do not count, as they do not count when a translation is looked up.
+fn names_a_ship(ships: &[u8], text: &[u8]) -> bool {
+    let text = text.trim_ascii();
+    !text.is_empty()
+        && ships.chunks_exact(SHIP_SIZE).any(|ship| {
+            let name = &ship[SHIP_NAME_OFFSET..SHIP_NAME_OFFSET + SHIP_NAME_SIZE];
+            let end = name.iter().position(|&byte| byte == 0);
+            name[..end.unwrap_or(name.len())].trim_ascii() == text
+        })
+}
+
+/// The raw ship array of the running game; empty without a game.
+unsafe fn game_ships<'a>() -> &'a [u8] {
+    let base = GAME_BASE.load(Ordering::Acquire);
+    if base == 0 {
+        return &[];
+    }
+    // The game clears the pointer when a game ends, but not the count.
+    let ships = std::ptr::read_volatile((base + SHIPS_RVA) as *const u32) as *const u8;
+    if ships.is_null() {
+        return &[];
+    }
+    let count = std::ptr::read_volatile((base + SHIP_COUNT_RVA) as *const u16);
+    std::slice::from_raw_parts(ships, usize::from(count) * SHIP_SIZE)
+}
+
+/// Translates a text the game itself draws or measures. A ship keeps the name it was given, even
+/// if that is a word of the game such as "Cog" or "Beer". The game's own words are not affected:
+/// they are translated where they are stored and arrive here in the language of the player.
+unsafe fn translate_game_text(value: &[u8]) -> Option<Cow<'static, CStr>> {
+    translate_render_text(value).filter(|_| !names_a_ship(game_ships(), value))
+}
+
 unsafe extern "C" fn render_text(caller: usize, x: i32, y: i32, text: *const c_void) {
     let base = GAME_BASE.load(Ordering::Acquire);
-    let translate = if is_addon_caller(caller, base) {
-        translate_addon_render_text
-    } else {
-        translate_render_text
+    let translate = |text: &[u8]| {
+        if is_addon_caller(caller, base) {
+            translate_addon_render_text(text)
+        } else {
+            translate_game_text(text)
+        }
     };
     let original_text = if text.is_null() {
         None
@@ -569,7 +612,7 @@ unsafe extern "thiscall" fn measure_tooltip_text_hook(
     let translation = if text.is_null() {
         None
     } else {
-        translate_render_text(CStr::from_ptr(text.cast()).to_bytes())
+        translate_game_text(CStr::from_ptr(text.cast()).to_bytes())
     };
     let text = translation
         .as_ref()

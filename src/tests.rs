@@ -375,6 +375,69 @@ mod translation_tests {
     }
 }
 
+mod ship_name_tests {
+    use super::*;
+
+    fn ships(names: &[&[u8]]) -> Vec<u8> {
+        let mut ships = vec![0xffu8; names.len() * SHIP_SIZE];
+        for (ship, name) in ships.chunks_exact_mut(SHIP_SIZE).zip(names) {
+            let field = &mut ship[SHIP_NAME_OFFSET..SHIP_NAME_OFFSET + SHIP_NAME_SIZE];
+            field[..name.len()].copy_from_slice(name);
+            if let Some(end) = field.get_mut(name.len()) {
+                *end = 0;
+            }
+        }
+        ships
+    }
+
+    #[test]
+    fn finds_exactly_the_names_in_use() {
+        let longest = [b'x'; SHIP_NAME_SIZE];
+        let ships = ships(&[b"", b"cog", b"Beer", b"Hulk ", &longest]);
+        for name in [&b"cog"[..], b" cog ", b"Beer", b"Hulk", &longest] {
+            assert!(names_a_ship(&ships, name));
+        }
+        for other in [
+            &b""[..],
+            b" ",
+            b"co",
+            b"cogs",
+            b"Cog",
+            b"COG",
+            &longest[1..],
+        ] {
+            assert!(!names_a_ship(&ships, other));
+        }
+        assert!(!names_a_ship(&ships, &[b'x'; SHIP_NAME_SIZE + 1]));
+        assert!(!names_a_ship(&[], b"cog"));
+    }
+
+    /// Every word a language translates can be the name of a ship.
+    #[test]
+    fn any_translated_word_can_name_a_ship_in_every_language() {
+        for language in crate::language::LANGUAGES {
+            let bundle = crate::language::load(language.code).unwrap();
+            let render = crate::build_render_translations(
+                &bundle.entries,
+                &bundle.overrides,
+                bundle.fragments,
+                bundle.strict,
+            )
+            .unwrap();
+            for word in [b"Beer".as_slice(), b"Cog"] {
+                assert!(render.get(word).is_some(), "{}: {word:?}", language.code);
+            }
+            for word in render.exact.keys().chain(render.insensitive.keys()) {
+                if word.len() < SHIP_NAME_SIZE && !word.trim_ascii().is_empty() {
+                    assert!(names_a_ship(&ships(&[b"Seagull", word]), word));
+                    assert!(!names_a_ship(&ships(&[b"Seagull"]), word));
+                }
+            }
+        }
+    }
+}
+
+#[cfg(test)]
 mod renderer_tests {
     use super::*;
 
