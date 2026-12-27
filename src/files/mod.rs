@@ -471,6 +471,14 @@ mod tests {
                 if pattern == scope {
                     decided.entry(pattern).or_default().insert(english);
                 }
+                // The uninitialized memory behind two mission texts, see font.rs.
+                if language.charset != Charset::Western && english.contains("ýýý") {
+                    assert!(
+                        translation != KEEP && !translation.contains("ýý"),
+                        "{}: {translation}",
+                        language.code
+                    );
+                }
                 if language.code != "de" {
                     if let Some(c) = translation
                         .chars()

@@ -164,19 +164,20 @@ The game only knows bytes, so the character set belongs to the language (`charse
 `src/charset.rs`): Windows-1252, or Windows-1250 for Polish. The tables are UTF-8 in every language.
 
 The mod adds `å Å æ Æ ø Ø ñ Ñ ç Ç ã Ã õ Õ ë Ë ï Ï œ Œ`, the capitals `Á À Â É È Ê Í Ì Î Ó Ò Ô Ú Ù Û` and
-`¡ ¿ – — „ “ ” ‚ ‘ ’ …`, and `Ą Ć Ę Ł Ń Ś Ź Ż ą ć ę ł ń ś ź ż` for Polish. The game gets the cells its language has a
+`¡ ¿ – — „ “ ” ‚ ‘ ’ …`, and the letters of Windows-1250: `Ą Ć Ę Ł Ń Ś Ź Ż` (Polish), `Č Ď Ě Ň Ř Š Ť Ů Ý Ž Ĺ Ľ Ŕ` (Czech, Slovak),
+`Ő Ű` (Hungarian), `Đ` (Croatian), `Ă Ş Ţ` (Romanian) and their lowercase forms. The game gets the cells its language has a
 byte for. `src/files/font.rs` points the font loader at a longer character list and serves
 atlases made from `data/fonts/*.tga` (part of the DLL) through the archiver hooks, so it works with every
 renderer. If another mod uses its own list or fonts, the game keeps the original ones. The atlases are made by
 `tools/gfx/fonts.py`: the original cells stay as they are, the new ones are drawn from the TrueType fonts in
-the same archive; the Polish letters are put together from the letters and loose accents of those fonts. A unit
+the same archive; the letters of Windows-1250 are put together from the letters and loose accents of those fonts. A unit
 test allows only these characters in the tables.
 
 Not available:
 
-- `« » º ª ý ð`: some original mission texts end in uninitialized memory made of these characters, which would
-  become visible. Quotation marks are `"` in every language but German.
-- Czech, Slovak, Hungarian and other letters of Windows-1250: the byte mapping is there, the glyphs are not.
+- `« » º ª ð`, and `ý` in Windows-1252: two original mission texts end in uninitialized memory made of these
+  characters, which would become visible. A table for Windows-1250 has to translate both texts without it (a unit
+  test checks that), so `ý đ ş` work there. Quotation marks are `"` in every language but German.
 - Baltic languages, Cyrillic and Greek: they need a further character set and glyphs.
 
 ## Style: the Hanseatic Middle Ages

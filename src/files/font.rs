@@ -18,9 +18,12 @@ const ORIGINAL_EXTENDED: &str = "°äöüÄÖÜßáéíóúàèìòùâêîôû"
 const ORIGINAL_CELLS: usize = 118;
 /// Characters of the added cells, in the order of `NEW` in `tools/gfx/fonts.py`.
 ///
-/// `« » º ª ý ð` stay without a glyph on purpose: some original missions carry
-/// uninitialized memory behind a text ("ýýýý\u{ad}º««««"), which would become visible.
-const NEW_CHARACTERS: &str = "åÅæÆøØñÑçÇãÃõÕëËïÏœŒÁÀÂÉÈÊÍÌÎÓÒÔÚÙÛ¡¿–—„“”‚‘’…ĄĆĘŁŃŚŹŻąćęłńśźż";
+/// `« » º ª ð` stay without a glyph on purpose, and `ý` in Windows-1252: two original
+/// missions carry uninitialized memory behind a text ("ýýýý\u{ad}º««««"), which would
+/// become visible. Only the German table keeps it. The languages of Windows-1250 need
+/// three of these bytes (`ý đ ş`); a test makes sure that their tables drop that memory.
+const NEW_CHARACTERS: &str = "åÅæÆøØñÑçÇãÃõÕëËïÏœŒÁÀÂÉÈÊÍÌÎÓÒÔÚÙÛ¡¿–—„“”‚‘’…ĄĆĘŁŃŚŹŻąćęłńśźż\
+ČĎĚŇŘŠŤŮÝŽčďěňřšťůýžĹĽŔĺľŕŐŰőűĐđĂŞŢăşţ";
 
 /// The only pointer to a character list that the font loader (0xC1230) reads.
 pub(crate) const LIST_SLOT_RVA: usize = 0x2bf340;
@@ -70,7 +73,13 @@ pub(crate) fn extended_list(charset: Charset) -> Result<CString, String> {
 fn cells(charset: Charset) -> impl Iterator<Item = (usize, u8)> {
     all_characters()
         .enumerate()
-        .filter_map(move |(cell, character)| Some((cell, charset.byte(character)?)))
+        .filter_map(move |(cell, character)| Some((cell, drawn_byte(charset, character)?)))
+}
+
+/// Byte of `character`, unless it has to stay invisible (see [`NEW_CHARACTERS`]).
+fn drawn_byte(charset: Charset, character: char) -> Option<u8> {
+    let hidden = charset == Charset::Western && character == 'ý';
+    charset.byte(character).filter(|_| !hidden)
 }
 
 fn all_characters() -> impl Iterator<Item = char> {
@@ -85,7 +94,7 @@ fn all_characters() -> impl Iterator<Item = char> {
 pub(crate) fn has_glyph(charset: Charset, character: char) -> bool {
     character.is_ascii()
         || (character != '°'
-            && charset.byte(character).is_some()
+            && drawn_byte(charset, character).is_some()
             && all_characters().any(|listed| listed == character))
 }
 
@@ -227,7 +236,7 @@ mod tests {
                 // Direct3D 11 textures are at most 16384 pixels wide.
                 assert!(size(12) <= 16384);
                 for (cell, character) in all_characters()
-                    .filter(|character| charset.byte(*character).is_some())
+                    .filter(|character| drawn_byte(charset, *character).is_some())
                     .enumerate()
                 {
                     // The original atlases have empty cells (space, some a degree sign).
@@ -251,13 +260,33 @@ mod tests {
             bytes.sort_unstable();
             bytes.dedup();
             assert_eq!(bytes.len(), list.as_bytes().len());
-            // Bytes, not characters: the memory behind the texts is the same in every set.
-            for hidden in [0xfd, 0xf0, 0xad, 0xba, 0xab] {
-                assert!(!bytes.contains(&hidden), "{hidden:#x} must stay invisible");
-            }
+        }
+        let western = extended_list(Charset::Western).unwrap();
+        for hidden in [0xfd, 0xf0, 0xad, 0xba, 0xab] {
+            assert!(
+                !western.as_bytes().contains(&hidden),
+                "{hidden:#x} must stay invisible"
+            );
         }
         assert!(has_glyph(Charset::Central, 'ł') && !has_glyph(Charset::Western, 'ł'));
         assert!(has_glyph(Charset::Western, 'å') && !has_glyph(Charset::Central, 'å'));
+        assert!(has_glyph(Charset::Central, 'ý') && !has_glyph(Charset::Western, 'ý'));
+    }
+
+    #[test]
+    fn central_set_covers_its_languages() {
+        for (language, letters) in [
+            ("Czech", "áčďéěíňóřšťúůýž"),
+            ("Slovak", "áäčďéíĺľňóôŕšťúýž"),
+            ("Polish", "ąćęłńóśźż"),
+            ("Hungarian", "áéíóöőúüű"),
+            ("Croatian", "čćđšž"),
+            ("Romanian", "ăâîşţ"),
+        ] {
+            for letter in letters.chars().chain(letters.to_uppercase().chars()) {
+                assert!(has_glyph(Charset::Central, letter), "{language}: {letter}");
+            }
+        }
     }
 
     #[test]
