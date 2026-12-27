@@ -111,7 +111,7 @@ cargo test --locked --target i686-pc-windows-msvc
 
 ## License
 
-The mod code and our own contributions to the translation tables are licensed under the [Apache License 2.0](LICENSE). The font pictures in `data/fonts` are the exception: they extend the fonts of the original game and therefore contain its letters, which belong to the rights holders of the game. No other graphics from the original game are included in this release.
+The mod code and our own contributions to the translation tables are licensed under the [Apache License 2.0](LICENSE).
 
 ## Credits and origin
 
