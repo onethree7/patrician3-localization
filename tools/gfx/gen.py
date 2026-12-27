@@ -38,6 +38,8 @@ WORDS = {
     # Goudy has no Polish letters but ó
     'pl': ['Samouczek', 'Kampania', 'Jeden gracz', 'Wielu graczy', 'Wczytaj', 'Opcje', 'Twórcy', 'Koniec'],
     'cs': ['Výuka', 'Tažení', 'Jeden hráč', 'Více hráčů', 'Načíst', 'Volby', 'Autoři', 'Konec'],
+    # chosen without ő and ű, which Goudy lacks
+    'hu': ['Tanulóút', 'Hadjárat', 'Egy játékos', 'Több játékos', 'Betöltés', 'Beállítások', 'Alkotók', 'Kilépés'],
 }
 SIZE, CW, CH, OX, OY = 120, 2200, 240, 60, 170   # template canvas: font size, size, baseline origin
 FONT = None

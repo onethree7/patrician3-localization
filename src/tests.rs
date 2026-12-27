@@ -1018,6 +1018,8 @@ mod language_tests {
             ("pl", "Torun", "Toruñ"),
             ("cs", "Cologne", "Kolín"),
             ("cs", "Torun", "Toruò"),
+            ("hu", "Bruges", "Brugge"),
+            ("hu", "Bremen", "Bréma"),
         ] {
             let towns = language::addon_towns(code).unwrap();
             let found = towns.iter().find(|(town, _)| town == source);

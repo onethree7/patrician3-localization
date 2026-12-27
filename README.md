@@ -19,10 +19,11 @@ Play **Patrician III** (GOG and Steam) in your own language. This mod replaces t
 | Português | `pt` | complete, not proofread | translated, not proofread | translated, not proofread | translated |
 | Polski | `pl` | complete, not proofread | translated, not proofread | translated, not proofread | translated |
 | Čeština | `cs` | complete, not proofread | translated, not proofread | translated, not proofread | translated |
+| Magyar | `hu` | complete, not proofread | translated, not proofread | translated, not proofread | translated |
 
 "Not proofread" means: every text is translated, but no native speaker has reviewed it yet. Some sentences, which the game assembles from several pieces, can read a little awkwardly. Corrections are very welcome, see [docs/LANGUAGES.md](docs/LANGUAGES.md).
 
-The game's own fonts lack many letters (`å æ ø ñ ç ã õ ë ï œ`, `¡ ¿`, capitals such as `É`, the Polish and Czech letters). The mod adds them, so every language is shown in its proper spelling. Details: [docs/LANGUAGES.md](docs/LANGUAGES.md#character-set).
+The game's own fonts lack many letters (`å æ ø ñ ç ã õ ë ï œ`, `¡ ¿`, capitals such as `É`, the Polish, Czech and Hungarian letters). The mod adds them, so every language is shown in its proper spelling. Details: [docs/LANGUAGES.md](docs/LANGUAGES.md#character-set).
 
 ## Installation
 
@@ -39,7 +40,7 @@ Optional: further mods from [P3Moddings `mods.zip`](https://github.com/P3Modding
 
 ### Step-by-step guide in your language
 
-[Deutsch](docs/install/de.md) · [Français](docs/install/fr.md) · [Nederlands](docs/install/nl.md) · [Español](docs/install/es.md) · [Italiano](docs/install/it.md) · [Svenska](docs/install/sv.md) · [Dansk](docs/install/da.md) · [Norsk](docs/install/no.md) · [Português](docs/install/pt.md) · [Polski](docs/install/pl.md) · [Čeština](docs/install/cs.md)
+[Deutsch](docs/install/de.md) · [Français](docs/install/fr.md) · [Nederlands](docs/install/nl.md) · [Español](docs/install/es.md) · [Italiano](docs/install/it.md) · [Svenska](docs/install/sv.md) · [Dansk](docs/install/da.md) · [Norsk](docs/install/no.md) · [Português](docs/install/pt.md) · [Polski](docs/install/pl.md) · [Čeština](docs/install/cs.md) · [Magyar](docs/install/hu.md)
 
 ### Updating from the old German mod
 
@@ -48,7 +49,7 @@ Earlier versions were called "Deutschmod" and shipped as `german_localization.dl
 ### Something went wrong?
 
 - **The game is still English.** English is the default. Check that `localization.ini` is in the `mods` folder and names your language, and that you started the game with `Patrician3_modloader.exe`.
-- **An error message appears at start and lists the available languages.** The language code in `localization.ini` is misspelled. Use one of: `en`, `de`, `fr`, `nl`, `es`, `it`, `sv`, `da`, `no`, `pt`, `pl`.
+- **An error message appears at start and lists the available languages.** The language code in `localization.ini` is misspelled. Use one of: `en`, `de`, `fr`, `nl`, `es`, `it`, `sv`, `da`, `no`, `pt`, `pl`, `cs`, `hu`.
 - **Some tavern missions are in another language.** The game copies the text of a mission into the savegame. Missions that were already on offer when you saved keep the language of that time; new ones use the current language.
 - **The main menu shows another language, or its highlight is cut up.** Loose files from the German resources zip of earlier versions override the mod. Delete `images\Options\Hauptmenu.jpg`, `p_hmenu01.bmp`, `hmenu_colormap.bmp` and `scripts\textures.ini` in the game folder (and `maps\Standard24.gmf`, `missions` and `missions_addon` if an older zip added them), or reinstall the game files.
 
