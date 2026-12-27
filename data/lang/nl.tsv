@@ -1339,6 +1339,10 @@ render	amtliche Nachricht: Hanse Day	Officiele mededeling: Hanzedag
 render	He demands 50% of the loot.	Hij eist 50 % van de buit.
 render	Are you willing to announce a celebration?	Bent u bereid een feest aan te kondigen?
 addon	Pottery	Aardewerk
+addon	Rescheduling in	Nieuwe termijn over
+addon	Reschedule Counter	Aantal malen uitgesteld
+addon	Effective Production	Effectieve productie
+addon	Low Production	Lage productie
 frag	month.Jan	jan
 frag	month.Feb	feb
 frag	month.Mar	mrt
@@ -3385,6 +3389,7 @@ frag	day_many	{n} dagen
 0x2B95FC	 the following transaction took place:\n	 vond de volgende handel plaats:\n
 0x2B9608	\nYou have given your captain 	\nU hebt kapitein 
 0x2B960C	 to take with him on his voyage. He returns with 	 meegegeven op reis. Hij keert terug met 
+0x2B9610	 .	 .
 0x2B9614	\nWith the Indian tribe	\nMet de Indiaanse stam
 0x2B9618	\nNo new trading centres could be made accessible.	\nEr konden geen nieuwe overslagplaatsen worden ontsloten.
 0x2B961C	\nYou owe to the trained eyes of your lookout and to your captain's nose that two new, profitable trading possibilities, namely 	\nAan het waakzame oog van uw uitkijk en de fijne neus van uw kapitein hebt u het te danken dat met 

@@ -18,7 +18,10 @@ use std::{
     ffi::CString,
 };
 
-pub(crate) const DEFAULT_LANGUAGE: &str = "de";
+/// Language of the tables that all others are checked against.
+pub(crate) const REFERENCE_LANGUAGE: &str = "de";
+/// The language of the game itself: nothing is changed. Applies until the player chooses another.
+pub(crate) const DEFAULT_LANGUAGE: &str = "en";
 pub(crate) const CONFIG_FILE: &str = "localization.ini";
 
 pub(crate) struct LanguageInfo {
@@ -173,9 +176,12 @@ pub(crate) fn find(code: &str) -> Option<&'static LanguageInfo> {
 }
 
 pub(crate) fn available_codes() -> String {
-    LANGUAGES
-        .iter()
-        .map(|language| format!("{} ({})", language.code, language.name))
+    std::iter::once(format!("{DEFAULT_LANGUAGE} (English)"))
+        .chain(
+            LANGUAGES
+                .iter()
+                .map(|language| format!("{} ({})", language.code, language.name)),
+        )
         .collect::<Vec<_>>()
         .join(", ")
 }
@@ -214,8 +220,44 @@ pub(crate) fn pictures_folder(code: &str) -> Option<std::path::PathBuf> {
     Some(exe.parent()?.join("mods").join("localization").join(code))
 }
 
+/// Town names as other mods write them (`TownId` of p3-api, e.g. "Luebeck" or "Cologne") with
+/// the form of `data/glossary/towns.tsv`; names that stay the same are left out.
+pub(crate) fn addon_towns(code: &str) -> Result<Vec<(String, &'static str)>, String> {
+    let mut rows = include_str!("../data/glossary/towns.tsv")
+        .lines()
+        .filter(|line| !line.trim().is_empty() && !line.starts_with('#'))
+        .map(|line| line.split('\t').collect::<Vec<_>>());
+    let column = rows
+        .next()
+        .and_then(|header| header.iter().position(|name| *name == code))
+        .ok_or_else(|| format!("No town names for {code}"))?;
+    Ok(rows
+        .filter_map(|row| {
+            let english = row[0];
+            let name = row
+                .get(column)
+                .copied()
+                .filter(|name| !name.is_empty())
+                .unwrap_or(english);
+            let source = english
+                .replace('ä', "ae")
+                .replace('ö', "oe")
+                .replace('ü', "ue");
+            (source != name).then_some((source, name))
+        })
+        .collect())
+}
+
+/// `None` stands for English: without a choice the mod leaves the game alone.
+pub(crate) fn choose(setting: Option<&str>) -> Result<Option<&'static LanguageInfo>, String> {
+    match setting.unwrap_or(DEFAULT_LANGUAGE) {
+        DEFAULT_LANGUAGE => Ok(None),
+        code => resolve(code).map(Some),
+    }
+}
+
 /// Language chosen by `localization.ini` next to the game (in `mods\` or the game folder).
-pub(crate) fn configured_language() -> Result<&'static LanguageInfo, String> {
+pub(crate) fn configured_language() -> Result<Option<&'static LanguageInfo>, String> {
     let setting = std::env::current_exe()
         .ok()
         .and_then(|exe| {
@@ -225,7 +267,7 @@ pub(crate) fn configured_language() -> Result<&'static LanguageInfo, String> {
                 .find_map(|path| std::fs::read(path).ok())
         })
         .and_then(|bytes| parse_language_setting(&String::from_utf8_lossy(&bytes)));
-    resolve(setting.as_deref().unwrap_or(DEFAULT_LANGUAGE))
+    choose(setting.as_deref())
 }
 
 pub(crate) fn load_extra_slots() -> Result<Vec<TextEntry>, String> {
@@ -257,7 +299,7 @@ pub(crate) fn load(code: &str) -> Result<Bundle, String> {
 }
 
 pub(crate) fn load_table(code: &'static str, table: &'static str) -> Result<Bundle, String> {
-    if code == DEFAULT_LANGUAGE {
+    if code == REFERENCE_LANGUAGE {
         let rows = super::render_overrides()?;
         let fragments = Fragments::from_rows(&rows)?;
         let overrides = rows

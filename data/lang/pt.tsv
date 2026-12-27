@@ -1339,6 +1339,10 @@ render	amtliche Nachricht: Hanse Day	Aviso oficial: Assembleia da Hansa
 render	He demands 50% of the loot.	Exige 50 % do saque.
 render	Are you willing to announce a celebration?	Estás disposto a anunciar uma festa?
 addon	Pottery	Cerâmica
+addon	Rescheduling in	Novo prazo em
+addon	Reschedule Counter	Adiamentos
+addon	Effective Production	Producao efetiva
+addon	Low Production	Producao baixa
 frag	month.Jan	jan
 frag	month.Feb	fev
 frag	month.Mar	mar
@@ -3385,6 +3389,7 @@ frag	day_many	{n} dias
 0x2B95FC	 the following transaction took place:\n	 realizou-se o seguinte negócio:\n
 0x2B9608	\nYou have given your captain 	\nDestes ao vosso capitao 
 0x2B960C	 to take with him on his voyage. He returns with 	 para levar consigo na viagem. Regressa com 
+0x2B9610	 .	 .
 0x2B9614	\nWith the Indian tribe	\nCom a tribo indígena
 0x2B9618	\nNo new trading centres could be made accessible.	\nNao foi possível abrir nenhum novo centro comercial.
 0x2B961C	\nYou owe to the trained eyes of your lookout and to your captain's nose that two new, profitable trading possibilities, namely 	\nA vista agucada do vosso vigia e ao faro do vosso capitao deveis o facto de duas novas e lucrativas possibilidades de comércio, a saber 

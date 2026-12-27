@@ -5,7 +5,7 @@ Deze handleiding installeert de Nederlandse vertaling van Patrician III (GOG of 
 1. Installeer Patrician III via GOG of Steam.
 2. Download de [P3Modding-modloader](https://p3modding.github.io/modloader.html) en kopieer `p3_modloader.dll` en `Patrician3_modloader.exe` naar de spelmap (de map met het `.exe`-bestand van het spel).
 3. Download op de [releasepagina](../../../../releases) het bestand `patrician3-localization-<versie>.zip` en pak het uit in de spelmap. In de map `mods` staan daarna `patrician3_localization.dll` en `localization.ini`.
-4. Open `mods\localization.ini` met Kladblok en zet `language=nl`. Zonder dit bestand gebruikt de mod Duits.
+4. Open `mods\localization.ini` met Kladblok en zet `language=nl`. Standaard staat er Engels (`en`): zonder deze instelling of zonder het bestand blijft het spel ongewijzigd. Bij een update overschrijft de zip dit bestand; stel de taal dan opnieuw in.
 5. Verder hoeft u niets te installeren: missies, de campagnelijst, de tutorial en de aftiteling zijn vertaald, en het zip-bestand bevat ook de afbeeldingen van het hoofdmenu voor elke taal (`mods\localization\<code>\`).
 6. Start het spel met `Patrician3_modloader.exe`.
 

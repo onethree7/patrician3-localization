@@ -29,7 +29,7 @@ You need two things besides this mod: the game itself and the modloader.
 1. Install Patrician III from GOG or Steam.
 2. Download the [P3Modding modloader](https://p3modding.github.io/modloader.html) and copy `p3_modloader.dll` and `Patrician3_modloader.exe` into the game folder (the folder that contains the game's `.exe`).
 3. From the [Releases](../../releases) page, download **`patrician3-localization-<version>.zip`** and extract it into the game folder. This creates two files in the `mods` folder: `patrician3_localization.dll` and `localization.ini`.
-4. Open `mods\localization.ini` with Notepad and set your language code, for example `language=fr` for French. Without this file the mod uses German.
+4. Open `mods\localization.ini` with Notepad and set your language code, for example `language=fr` for French. The default is `language=en`: until you choose a language, the game stays English and unchanged. When you update, the zip overwrites this file, so set your language again.
 5. Nothing else to download: the zip also holds the main menu pictures of every language (`mods\localization\<code>\`), and the mod shows those of the language set in `localization.ini`.
 6. Start the game with `Patrician3_modloader.exe`.
 
@@ -45,8 +45,9 @@ Earlier versions were called "Deutschmod" and shipped as `german_localization.dl
 
 ### Something went wrong?
 
-- **The game is still English.** Check that `localization.ini` is in the `mods` folder and that you started the game with `Patrician3_modloader.exe`.
-- **An error message appears at start and lists the available languages.** The language code in `localization.ini` is misspelled. Use one of: `de`, `fr`, `nl`, `es`, `it`, `sv`, `da`, `no`, `pt`.
+- **The game is still English.** English is the default. Check that `localization.ini` is in the `mods` folder and names your language, and that you started the game with `Patrician3_modloader.exe`.
+- **An error message appears at start and lists the available languages.** The language code in `localization.ini` is misspelled. Use one of: `en`, `de`, `fr`, `nl`, `es`, `it`, `sv`, `da`, `no`, `pt`.
+- **Some tavern missions are in another language.** The game copies the text of a mission into the savegame. Missions that were already on offer when you saved keep the language of that time; new ones use the current language.
 - **The main menu shows another language, or its highlight is cut up.** Loose files from the German resources zip of earlier versions override the mod. Delete `images\Options\Hauptmenu.jpg`, `p_hmenu01.bmp`, `hmenu_colormap.bmp` and `scripts\textures.ini` in the game folder (and `maps\Standard24.gmf`, `missions` and `missions_addon` if an older zip added them), or reinstall the game files.
 
 ## Screenshots

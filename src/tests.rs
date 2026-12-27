@@ -853,7 +853,11 @@ mod language_tests {
                                 .any(|entry| entry.source.as_bytes() == english)
                             || language.files.contains(&format!("\t{source}\t"))
                     }
-                    "frag" | "addon" => true,
+                    "frag" => true,
+                    "addon" => bundle
+                        .overrides
+                        .iter()
+                        .any(|row| row.0 == "addon" && row.1 == *source),
                     _ => bundle.overrides.iter().any(|row| row.0 == *scope),
                 };
                 if !covered {
@@ -865,13 +869,14 @@ mod language_tests {
     }
 
     #[test]
-    fn language_codes_are_unique_lowercase_and_german_is_the_default() {
+    fn language_codes_are_unique_lowercase_and_german_is_the_reference() {
         let mut seen = std::collections::HashSet::new();
         for language in LANGUAGES {
             assert!(seen.insert(language.code), "duplicate {}", language.code);
             assert_eq!(language.code, language.code.to_ascii_lowercase());
         }
-        assert!(language::find(language::DEFAULT_LANGUAGE).is_some());
+        assert!(language::find(language::REFERENCE_LANGUAGE).is_some());
+        assert!(language::find(language::DEFAULT_LANGUAGE).is_none());
         assert!(language::resolve("xx").is_err());
     }
 
@@ -887,6 +892,138 @@ mod language_tests {
         assert_eq!(parse("# language=fr\nvolume=3"), None);
         assert_eq!(parse("language="), None);
         assert_eq!(parse(""), None);
+    }
+
+    /// Issue #15: the mod changes nothing until the player asks for a language.
+    #[test]
+    fn english_is_the_default_and_other_languages_are_opt_in() {
+        let chosen = |ini: &str| {
+            language::choose(language::parse_language_setting(ini).as_deref())
+                .map(|language| language.map(|language| language.code))
+        };
+        assert_eq!(language::choose(None).map(|l| l.is_none()), Ok(true));
+        assert_eq!(chosen("language="), Ok(None));
+        assert_eq!(chosen("language=en-GB"), Ok(None));
+        assert_eq!(chosen("language=de"), Ok(Some("de")));
+        assert_eq!(chosen("language=pt-BR"), Ok(Some("pt")));
+        assert!(chosen("language=xx").unwrap_err().contains("en (English)"));
+        assert_eq!(
+            chosen(include_str!("../tools/localization.ini")),
+            Ok(None),
+            "the released localization.ini must not preselect a language"
+        );
+    }
+
+    /// Issue #16: German puts the verb behind the amount ("Er kehrt mit 137693 zurück.").
+    /// The fragment " ." is too general to be translated anywhere else.
+    #[test]
+    fn expedition_report_ends_with_the_verb_only_in_german() {
+        for language in LANGUAGES {
+            let bundle = bundle(language.code);
+            let end = bundle
+                .entries
+                .iter()
+                .find(|entry| entry.slot_rva == 0x2B9610)
+                .unwrap_or_else(|| panic!("{} lacks the end of the report", language.code));
+            let expected = if language.code == "de" {
+                b" zur\xfcck.".as_slice()
+            } else {
+                b" ."
+            };
+            assert_eq!(end.source.as_bytes(), b" .");
+            assert_eq!(end.translation.as_bytes(), expected, "{}", language.code);
+            let render = build_render_translations(
+                &bundle.entries,
+                &bundle.overrides,
+                bundle.fragments,
+                bundle.strict,
+            )
+            .unwrap();
+            assert!(render.get(b" .").is_none());
+            assert!(render.get(b".").is_none());
+        }
+    }
+
+    /// Issue #13: texts that `town_hall_details` draws in the alderman's office.
+    #[test]
+    fn alderman_office_details_are_translated_in_every_language() {
+        const WARES: &str = "Skins, Whale Oil, Fish, Beer, Iron Goods, Honey, Grain, Meat, \
+            Leather, Timber, Cloth, Salt, Pig Iron, Wool, Wine, Pottery, Bricks, Pitch, Hemp";
+        for language in LANGUAGES {
+            let bundle = bundle(language.code);
+            let ware = |name: &str| {
+                bundle
+                    .entries
+                    .iter()
+                    .find(|entry| {
+                        (0x2C0BB0..=0x2C0BFC).contains(&entry.slot_rva)
+                            && entry
+                                .source
+                                .as_bytes()
+                                .eq_ignore_ascii_case(name.as_bytes())
+                    })
+                    .unwrap_or_else(|| panic!("{} lacks {name}", language.code))
+                    .translation
+                    .as_bytes()
+                    .to_ascii_lowercase()
+            };
+            let expected = WARES.split(", ").map(ware).collect::<Vec<_>>();
+            let mut render = build_render_translations(
+                &bundle.entries,
+                &bundle.overrides,
+                bundle.fragments,
+                bundle.strict,
+            )
+            .unwrap();
+            render
+                .add_addon_towns(language::addon_towns(language.code).unwrap())
+                .unwrap();
+            for label in [
+                "Rescheduling in",
+                "Reschedule Counter",
+                "Effective Production",
+                "Low Production",
+            ] {
+                assert!(
+                    render.addon.contains_key(label.as_bytes()),
+                    "{} lacks {label}",
+                    language.code
+                );
+            }
+            let list = crate::translate_addon_list(&render, WARES.as_bytes())
+                .unwrap_or_else(|| panic!("{}: ware list", language.code));
+            assert_eq!(
+                list.as_bytes().to_ascii_lowercase(),
+                expected.join(b", ".as_slice()),
+                "{}",
+                language.code
+            );
+            assert!(crate::translate_addon_list(&render, b"Skins").is_none());
+            assert!(crate::translate_addon_list(&render, b"Skins, Dragons").is_none());
+        }
+    }
+
+    #[test]
+    fn mods_show_town_names_in_the_language_of_the_player() {
+        for (code, source, name) in [
+            ("de", "Luebeck", "Lübeck"),
+            ("de", "Cologne", "Köln"),
+            ("de", "Goeteborg", "Göteborg"),
+            ("fr", "Cologne", ""),
+            ("nl", "Cologne", "Keulen"),
+            ("it", "London", "Londra"),
+            ("da", "Toensberg", ""),
+        ] {
+            let towns = language::addon_towns(code).unwrap();
+            let found = towns.iter().find(|(town, _)| town == source);
+            assert_eq!(found.map_or("", |(_, name)| name), name, "{code}: {source}");
+        }
+        for language in LANGUAGES {
+            for (town, name) in language::addon_towns(language.code).unwrap() {
+                assert!(town.is_ascii(), "{town}");
+                encode_cp1252(name, "town").unwrap();
+            }
+        }
     }
 
     #[test]

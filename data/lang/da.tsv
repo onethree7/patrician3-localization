@@ -1339,6 +1339,10 @@ render	amtliche Nachricht: Hanse Day	Officiel meddelelse: Hansedag
 render	He demands 50% of the loot.	Han forlanger 50 % af byttet.
 render	Are you willing to announce a celebration?	Er I villige til at bekendtgoere en fest?
 addon	Pottery	Keramik
+addon	Rescheduling in	Ny frist om
+addon	Reschedule Counter	Udsaettelser
+addon	Effective Production	Effektiv produktion
+addon	Low Production	Lav produktion
 frag	month.Jan	jan
 frag	month.Feb	feb
 frag	month.Mar	mar
@@ -3385,6 +3389,7 @@ frag	day_many	{n} dage
 0x2B95FC	 the following transaction took place:\n	 fandt foelgende handel sted:\n
 0x2B9608	\nYou have given your captain 	\nI har givet jeres kaptajn 
 0x2B960C	 to take with him on his voyage. He returns with 	 med paa rejsen. Han vender tilbage med 
+0x2B9610	 .	 .
 0x2B9614	\nWith the Indian tribe	\nMed indianerstammen
 0x2B9618	\nNo new trading centres could be made accessible.	\nDer kunne ikke aabnes nye handelspladser.
 0x2B961C	\nYou owe to the trained eyes of your lookout and to your captain's nose that two new, profitable trading possibilities, namely 	\nDet er jeres udsigtsmands vaagne oeje og jeres kaptajns naese, I har at takke for, at to nye, indbringende handelsmuligheder, nemlig 

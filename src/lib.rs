@@ -53,6 +53,16 @@ impl RenderTranslations {
             self.insensitive.get(&key)
         })
     }
+
+    /// Lets other mods show town names in the language's form.
+    fn add_addon_towns(&mut self, towns: Vec<(String, &str)>) -> Result<(), String> {
+        for (source, name) in towns {
+            let name = CString::new(encode_cp1252(name, "town name")?)
+                .map_err(|error| error.to_string())?;
+            self.addon.entry(source.into_bytes()).or_insert(name);
+        }
+        Ok(())
+    }
 }
 
 static TRANSLATIONS: OnceLock<Vec<TextEntry>> = OnceLock::new();
@@ -67,12 +77,20 @@ const UI_RENDER_TEXT_IAT_RVA: usize = 0x2DAA08;
 const GAME_IMAGE_SIZE: usize = 0x309000;
 const TOOLTIP_MEASURE_CALL_RVA: usize = 0xB8239;
 const TOOLTIP_MEASURE_FUNCTION_RVA: usize = 0xC1B20;
+/// Right edge of the main menu entries: the game reacts to the mouse and redraws only up to
+/// x = 427, measured for the English words. Patrizier 2 uses 527, which longer words need.
+const MENU_WIDTH: u32 = 427;
+const MENU_WIDTH_TRANSLATED: u32 = 527;
+/// The instructions that load it, as (RVA, bytes in front of the 32-bit width):
+/// `mov edx, width` in the mouse handler, `mov [esp+10h], width` in the fade-out redraw.
+const MENU_WIDTH_SITES: &[(usize, &[u8])] =
+    &[(0x2F9B7, &[0xba]), (0x2F553, &[0xc7, 0x44, 0x24, 0x10])];
 // Fragments with grammar or identifier meaning must never become global dictionary keys.
 const DIRECT_ONLY_SLOT_RVAS: &[usize] = &[
     0x299928, 0x29C9F8, 0x29D8F0, 0x29D8F4, 0x29D9F4, 0x29D9F8, 0x29DA48, 0x2AB64C, 0x2AB654,
-    0x2B0384, 0x2B74EC, 0x2B7600, 0x2C0DB0, 0x2C0ED8, 0x2C0EDC, 0x2C0EE0, 0x2C0EE4, 0x2C0EE8,
-    0x2C0EEC, 0x2C0EF0, 0x2C0EF4, 0x2C0EF8, 0x2C0EFC, 0x2C0F00, 0x2C0F04, 0x2C0F08, 0x2C0F0C,
-    0x2C0F10,
+    0x2B0384, 0x2B74EC, 0x2B7600, 0x2B9610, 0x2C0DB0, 0x2C0ED8, 0x2C0EDC, 0x2C0EE0, 0x2C0EE4,
+    0x2C0EE8, 0x2C0EEC, 0x2C0EF0, 0x2C0EF4, 0x2C0EF8, 0x2C0EFC, 0x2C0F00, 0x2C0F04, 0x2C0F08,
+    0x2C0F0C, 0x2C0F10,
 ];
 const DIRECT_ONLY_SLOT_RANGES: &[std::ops::RangeInclusive<usize>] = &[
     0x29AF44..=0x29AFA0,
@@ -483,11 +501,30 @@ fn is_addon_caller(caller: usize, base: usize) -> bool {
 }
 
 fn translate_addon_render_text(value: &[u8]) -> Option<Cow<'static, CStr>> {
-    RENDER_TRANSLATIONS
-        .get()
-        .and_then(|translations| translations.addon.get(value))
-        .map(|translation| Cow::Borrowed(translation.as_c_str()))
-        .or_else(|| translate_render_text(value))
+    let translations = RENDER_TRANSLATIONS.get()?;
+    if let Some(translation) = translations.addon.get(value) {
+        return Some(Cow::Borrowed(translation.as_c_str()));
+    }
+    translate_render_text(value)
+        .or_else(|| translate_addon_list(translations, value).map(Cow::Owned))
+}
+
+/// Translates labels that a mod joins itself, such as the wares "Skins, Meat, Leather".
+/// A list with an unknown part stays as it is.
+fn translate_addon_list(translations: &RenderTranslations, value: &[u8]) -> Option<CString> {
+    let items = std::str::from_utf8(value)
+        .ok()?
+        .split(", ")
+        .map(|item| {
+            let item = item.as_bytes();
+            let translation = translations.addon.get(item);
+            Some(translation.or_else(|| translations.get(item))?.as_bytes())
+        })
+        .collect::<Option<Vec<_>>>()?;
+    if items.len() < 2 {
+        return None;
+    }
+    CString::new(items.join(b", ".as_slice())).ok()
 }
 
 unsafe extern "C" fn render_text(caller: usize, x: i32, y: i32, text: *const c_void) {
@@ -809,6 +846,25 @@ unsafe fn hook_patches(base: usize) -> Result<Vec<patch::Patch>, String> {
     ])
 }
 
+unsafe fn menu_width_patches(base: usize) -> Result<Vec<patch::Patch>, String> {
+    MENU_WIDTH_SITES
+        .iter()
+        .map(|(rva, opcode)| {
+            let address = base + rva;
+            let with_width = |width: u32| [*opcode, &width.to_le_bytes()].concat();
+            let before = with_width(MENU_WIDTH);
+            if read_process_bytes(address, before.len())? != before {
+                return Err(format!("Unexpected instruction at 0x{rva:X}"));
+            }
+            Ok(patch::Patch {
+                address,
+                before,
+                after: with_width(MENU_WIDTH_TRANSLATED),
+            })
+        })
+        .collect()
+}
+
 fn report_install_error(message: &str) {
     let message = message.replace('\0', "");
     if let Ok(message) = CString::new(format!("patrician3_localization: {message}")) {
@@ -1024,14 +1080,18 @@ unsafe fn install() -> Result<usize, String> {
     if old_dll.is_some_and(|path| path.exists()) {
         return Err("mods\\german_localization.dll ist eine alte Version dieser Mod, bitte löschen.\nmods\\german_localization.dll is an old version of this mod, please delete it.".into());
     }
-    let language = language::configured_language()?;
+    let Some(language) = language::configured_language()? else {
+        // English, the default: the game stays exactly as released.
+        return Ok(0);
+    };
     let bundle = language::load(language.code)?;
-    let render_translations = build_render_translations(
+    let mut render_translations = build_render_translations(
         &bundle.entries,
         &bundle.overrides,
         bundle.fragments,
         bundle.strict,
     )?;
+    render_translations.add_addon_towns(language::addon_towns(language.code)?)?;
     // The reference language must match the pristine image exactly. Other languages
     // skip slots that another mod already redirected, instead of failing to start.
     let strict = bundle.strict;
@@ -1083,6 +1143,10 @@ unsafe fn install() -> Result<usize, String> {
     }
 
     let mut patches = hook_patches(base)?;
+    match menu_width_patches(base) {
+        Ok(width_patches) => patches.extend(width_patches),
+        Err(error) => report_install_error(&format!("Main menu keeps its width: {error}")),
+    }
     // Game files and pictures are an addition: if they cannot be served, the game keeps
     // its English files and every other translation still applies.
     let mut file_texts = files::load_file_texts(language.files)?;

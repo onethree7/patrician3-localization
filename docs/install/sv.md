@@ -5,7 +5,7 @@ Den här guiden installerar den svenska översättningen av Patrician III (GOG e
 1. Installera Patrician III från GOG eller Steam.
 2. Ladda ner [P3Modding-modloadern](https://p3modding.github.io/modloader.html) och kopiera `p3_modloader.dll` och `Patrician3_modloader.exe` till spelmappen (mappen som innehåller spelets `.exe`).
 3. Ladda ner `patrician3-localization-<version>.zip` från [releasesidan](../../../../releases) och packa upp den i spelmappen. I mappen `mods` finns sedan `patrician3_localization.dll` och `localization.ini`.
-4. Öppna `mods\localization.ini` i Anteckningar och ställ in `language=sv`. Utan filen använder modden tyska.
+4. Öppna `mods\localization.ini` i Anteckningar och ställ in `language=sv`. Standard är engelska (`en`): utan den inställningen eller utan filen förblir spelet oförändrat. Vid en uppdatering skriver zip-filen över den här filen, så ställ in språket igen.
 5. Mer behövs inte: uppdrag, kampanjlistan, handledningen och eftertexterna är översatta, och zip-filen innehåller även huvudmenyns bilder för varje språk (`mods\localization\<code>\`).
 6. Starta spelet med `Patrician3_modloader.exe`.
 

@@ -5,7 +5,7 @@ Denne veiledningen installerer den norske oversettelsen av Patrician III (GOG el
 1. Installer Patrician III fra GOG eller Steam.
 2. Last ned [P3Modding-modloaderen](https://p3modding.github.io/modloader.html) og kopier `p3_modloader.dll` og `Patrician3_modloader.exe` til spillmappen (mappen som inneholder spillets `.exe`).
 3. Last ned `patrician3-localization-<versjon>.zip` fra [utgivelsessiden](../../../../releases) og pakk den ut i spillmappen. I mappen `mods` ligger deretter `patrician3_localization.dll` og `localization.ini`.
-4. Åpne `mods\localization.ini` i Notisblokk og sett `language=no`. Uten filen bruker modden tysk.
+4. Åpne `mods\localization.ini` i Notisblokk og sett `language=no`. Standard er engelsk (`en`): uten denne innstillingen eller uten filen forblir spillet uendret. Ved en oppdatering overskriver zip-filen denne filen, så sett språket på nytt.
 5. Mer trengs ikke: oppdrag, kampanjelisten, opplæringen og rulleteksten er oversatt, og zip-filen inneholder også hovedmenyens bilder for hvert språk (`mods\localization\<code>\`).
 6. Start spillet med `Patrician3_modloader.exe`.
 

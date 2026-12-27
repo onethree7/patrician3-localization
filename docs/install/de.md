@@ -5,7 +5,7 @@ Diese Anleitung installiert die deutsche Übersetzung von Patrician III (GOG ode
 1. Patrician III von GOG oder Steam installieren.
 2. Den [P3Modding-Modloader](https://p3modding.github.io/modloader.html) herunterladen und `p3_modloader.dll` sowie `Patrician3_modloader.exe` ins Spielverzeichnis kopieren (der Ordner, in dem die Spiel-`.exe` liegt).
 3. Auf der [Releases-Seite](../../../../releases) die Datei `patrician3-localization-<version>.zip` herunterladen und ins Spielverzeichnis entpacken. Im Ordner `mods` liegen danach `patrician3_localization.dll` und `localization.ini`.
-4. Standardmäßig ist Deutsch eingestellt. In `mods\localization.ini` muss `language=de` stehen (oder die Datei fehlt).
+4. `mods\localization.ini` mit dem Editor öffnen und `language=de` eintragen. Voreingestellt ist Englisch (`en`): Ohne diesen Eintrag oder ohne die Datei bleibt das Spiel unverändert. Bei einem Update überschreibt die ZIP diese Datei, die Sprache dann erneut eintragen.
 5. Mehr ist nicht nötig: Missionen, Kampagnenliste, Tutorial, Credits sowie Stadt- und Schiffsnamen übersetzt die Mod selbst, und die ZIP enthält auch die Hauptmenü-Bilder jeder Sprache (`mods\localization\<code>\`).
 6. Das Spiel mit `Patrician3_modloader.exe` starten.
 

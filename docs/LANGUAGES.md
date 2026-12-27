@@ -12,9 +12,10 @@ Put `localization.ini` into the `mods\` folder (next to the DLL) or into the gam
 language=fr
 ```
 
-Codes: `de`, `fr`, `nl`, `es`, `it`, `sv`, `da`, `no`, `pt`. `fr`, `fr-FR` and `FR_fr` are equivalent. An
-unknown code aborts the start with a message that lists all available languages. Without the file,
-German is used.
+Codes: `en`, `de`, `fr`, `nl`, `es`, `it`, `sv`, `da`, `no`, `pt`. `fr`, `fr-FR` and `FR_fr` are equivalent. An
+unknown code aborts the start with a message that lists all available languages. With `en`,
+without the file or without a `language=` line the game stays English and nothing is patched: a translation
+is opt-in.
 
 | Code | Language   | Status |
 |------|------------|--------|
@@ -39,7 +40,7 @@ Three columns, tab-separated, `#` starts a comment:
 |--------------|---------|
 | `0x…`        | Text slot in the game image. Column 2 is the English original and must match the slot table exactly. |
 | `render`     | Exact text that is translated only when drawn (also from other mods). |
-| `addon`      | Like `render`, but only for callers outside the game image (e.g. goods names of a mod). |
+| `addon`      | Like `render`, but only for callers outside the game image (e.g. goods names of a mod). Lists that a mod joins with `, ` are translated part by part; town names come from `data/glossary/towns.tsv`. |
 | `resource:N` | String resource N. |
 | `frag`       | Template for the pattern translators: month names `month.Jan` … `month.Dec`, `report_on`, `report_range`, `chronicle`, `goods_supply`, `town_inhabitants`, `town_information`, `town_population`, `lord_mayor`, `lady_mayoress`, `tavern_sailors`, `pirate_capture`, `pirate_captain`, `manager_stage`, `day_one`, `day_many`. Placeholders in `{…}`. |
 
@@ -47,7 +48,7 @@ Slots come from `data/german_localization.tsv` and `data/extra_slots.tsv` (texts
 German and English and therefore missing in the German table). Month names contain no space. If a
 template is missing, the text concerned stays English.
 
-Every `resource:N` row of `data/render_translations.tsv`, and every German `render` row that is not
+Every `resource:N` and `addon` row of `data/render_translations.tsv`, and every German `render` row that is not
 already covered by a slot or the files table, must exist in each language; `cargo test` fails otherwise,
 so a German fix cannot silently stay German-only.
 

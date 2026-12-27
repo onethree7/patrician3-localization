@@ -2733,6 +2733,7 @@
 0x2B9604	0x2B9384	%u\\%c %s bought at %u\\C (total: %u\\C)\n	%u\\%c %s erworben zu %u\\C (Gesamt: %u\\C)\n
 0x2B9608	0x2B93AC	\nYou have given your captain 	\nIhr habt dem Kapitän 
 0x2B960C	0x2B93CC	 to take with him on his voyage. He returns with 	 mit auf die Reise gegeben. Er kehrt mit 
+0x2B9610	0x2B9400	 .	 zurück.
 0x2B9614	0x2B9404	\nWith the Indian tribe	\nMit dem Indianer_stamm
 0x2B9618	0x2B941C	\nNo new trading centres could be made accessible.	\nEs konnten keine neuen Waren_umschlag_plätze er_schlos_sen werden.\n
 0x2B961C	0x2B9450	\nYou owe to the trained eyes of your lookout and to your captain's nose that two new, profitable trading possibilities, namely 	\nDem wachen Auge des Aus_gucks und dem feinen Gespür Eures Kapi_täns habt Ihr es zu ver_dan_ken, daß mit 

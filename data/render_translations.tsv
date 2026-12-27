@@ -154,6 +154,10 @@ render	IronGoods	Eisenwaren
 render	WhaleOil	Tran
 render	PigIron	Eisenerz
 addon	Pottery	Keramik
+addon	Rescheduling in	Neuansetzung in
+addon	Reschedule Counter	Neuansetzungen
+addon	Effective Production	Effektive Produktion
+addon	Low Production	Niedrige Produktion
 # String resources by ID (tooltips, buttons); German text as in Patrizier 2 Gold
 resource:20000	Options	Optionen
 resource:20001	Fast forward	Vorlauf
