@@ -1338,6 +1338,7 @@ render	amtliche Nachricht: Elections	Avviso ufficiale: Elezioni
 render	amtliche Nachricht: Hanse Day	Avviso ufficiale: Dieta anseatica
 render	He demands 50% of the loot.	Pretende il 50 % del bottino.
 render	Are you willing to announce a celebration?	Siete disposto ad annunciare una festa?
+render	Prognose	Previsione
 addon	Pottery	Ceramica
 addon	Rescheduling in	Nuovo termine tra
 addon	Reschedule Counter	Rinvii
@@ -2264,8 +2265,8 @@ frag	day_many	{n} giorni
 0x2ADD58	has imposed an extra tax on Hanseatic League businesses.	ha imposto una tassa straordinaria alle attività della Lega Anseatica.
 0x2ADD74	\n\\l\nAn extraordinary Hanse Day has been declared in %s on %d. %s %d	\n\\l\nE' stata indetta una Dieta anseatica straordinaria a %s il %d %s %d
 0x2ADD78	\nThe subject for discussion is %s%s as %s\n\n	\nOggetto della discussione è %s%s, poiché %s\n\n
-0x2ADD7C	\\lThe %s Alderman\n%s %s	\\lL'alderman di %s\n%s %s
-0x2ADD80	\\lThe %s Alderman\n%s %s	\\lL'alderman di %s\n%s %s
+0x2ADD7C	\\lThe %s Alderman\n%s %s	\\lL'alderman %s\n%s %s
+0x2ADD80	\\lThe %s Alderman\n%s %s	\\lL'alderman %s\n%s %s
 0x2ADD84	\\cExport tax in %s\n\\l\n	\\cDazio di esportazione a %s\n\\l\n
 0x2ADD88	\\cExtra tax in %s\n\\l\n	\\cTassa straordinaria a %s\n\\l\n
 0x2ADD8C	\\cPirate activity in %s\n\\l\n	\\cPirateria a %s\n\\l\n

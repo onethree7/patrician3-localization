@@ -172,7 +172,7 @@ The mod adds `å Å æ Æ ø Ø ñ Ñ ç Ç ã Ã õ Õ ë Ë ï Ï œ Œ`, the 
 byte for. `src/files/font.rs` points the font loader at a longer character list and serves
 atlases made from `data/fonts/*.tga` (part of the DLL) through the archiver hooks, so it works with every
 renderer. If another mod uses its own list or fonts, the game keeps the original ones. The atlases are made by
-`tools/gfx/fonts.py`: the original cells stay as they are, the new ones are drawn from the TrueType fonts in
+`tools/gfx/fonts.py`: the original cells stay as they are (but for the accent of `í` in the script font, which left a gap behind the letter), the new ones are drawn from the TrueType fonts in
 the same archive; the letters of Windows-1250 are put together from the letters and loose accents of those fonts. A unit
 test allows only these characters in the tables.
 

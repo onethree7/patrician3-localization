@@ -1338,6 +1338,7 @@ render	amtliche Nachricht: Elections	Notificación oficial: Elecciones
 render	amtliche Nachricht: Hanse Day	Notificación oficial: Dieta hanseática
 render	He demands 50% of the loot.	Exige el 50 % del botín.
 render	Are you willing to announce a celebration?	¿Estáis dispuesto a anunciar una fiesta?
+render	Prognose	Pronóstico
 addon	Pottery	Cerámica
 addon	Rescheduling in	Nuevo plazo en
 addon	Reschedule Counter	Aplazamientos
@@ -2264,8 +2265,8 @@ frag	day_many	{n} días
 0x2ADD58	has imposed an extra tax on Hanseatic League businesses.	ha impuesto un impuesto extraordinario a los negocios de la Hansa.
 0x2ADD74	\n\\l\nAn extraordinary Hanse Day has been declared in %s on %d. %s %d	\n\\l\nSe ha convocado una Dieta Hanseática extraordinaria en %s el %d de %s de %d
 0x2ADD78	\nThe subject for discussion is %s%s as %s\n\n	\nEl asunto a debatir es %s%s, porque %s\n\n
-0x2ADD7C	\\lThe %s Alderman\n%s %s	\\lEl alderman de %s\n%s %s
-0x2ADD80	\\lThe %s Alderman\n%s %s	\\lEl alderman de %s\n%s %s
+0x2ADD7C	\\lThe %s Alderman\n%s %s	\\lEl alderman %s\n%s %s
+0x2ADD80	\\lThe %s Alderman\n%s %s	\\lEl alderman %s\n%s %s
 0x2ADD84	\\cExport tax in %s\n\\l\n	\\cArancel de exportación en %s\n\\l\n
 0x2ADD88	\\cExtra tax in %s\n\\l\n	\\cImpuesto extraordinario en %s\n\\l\n
 0x2ADD8C	\\cPirate activity in %s\n\\l\n	\\cPiratería en %s\n\\l\n

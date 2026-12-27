@@ -2,7 +2,8 @@
 """Adds the characters the game fonts lack to the six glyph atlases.
 
 An atlas is one row of equally wide cells, one per character of the list at 0x2BF2C8
-of the executable (118 characters). The original cells stay as they are; the characters
+of the executable (118 characters). The original cells stay as they are, except for í in
+the two El Greco fonts (see `tuck_accent`); the characters
 of NEW follow in the same order as NEW_CHARACTERS in src/files/font.rs.
 
 An accented letter is the original cell of its base letter plus the accent; the accent
@@ -275,6 +276,24 @@ def extend(name, w, h, ttf, size, base, atlas, done):
     return np.concatenate(cells, 1)
 
 
+def tuck_accent(cells, w, h):
+    """Moves the accent of í over its stem.
+
+    The game advances by the width of the ink, and the slanted accent stood out to the right,
+    so a gap followed every í ("zboží m")."""
+    x = OLD.index('í') * w
+    cell = cells[:, x:x + w].copy()
+    ink = cell[..., 3] > 20
+    gap = next(y for y in range(h) if ink[:y].any() and not ink[y].any())
+    shift = min(int(np.nonzero(ink[:gap].any(0))[0].max() - np.nonzero(ink[gap:].any(0))[0].max()),
+                int(np.nonzero(cell[:gap, :, 3].any(0))[0].min()))
+    if shift > 0:
+        cell[:gap] = np.concatenate([cell[:gap, shift:], np.zeros((gap, shift, 4), np.uint8)], 1)
+        cells = cells.copy()
+        cells[:, x:x + w] = cell
+    return cells
+
+
 def write_tga(path, image):
     """32-bit TGA, run-length encoded, bottom row first (the order AIM.dll expects)."""
     h, w = image.shape[:2]
@@ -342,6 +361,8 @@ def main():
         path = os.path.join(a.out, name + '.tga')
         done = None if a.redraw else np.asarray(Image.open(path).convert('RGBA'))
         atlases.append(extend(name, w, h, ttf[file], size, base, atlas, done))
+        if name.startswith('elgreco'):
+            atlases[-1] = tuck_accent(atlases[-1], w, h)
         write_tga(path, atlases[-1])
         print(name, atlases[-1].shape[1], 'x', h)
     if a.preview:

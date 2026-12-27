@@ -2264,8 +2264,8 @@ frag	day_many	{n} dagen
 0x2ADD58	has imposed an extra tax on Hanseatic League businesses.	heeft een extra belasting opgelegd aan bedrijven van de Hanze.
 0x2ADD74	\n\\l\nAn extraordinary Hanse Day has been declared in %s on %d. %s %d	\n\\l\nIn %s is op %d %s %d een buitengewone Hanzedag uitgeroepen
 0x2ADD78	\nThe subject for discussion is %s%s as %s\n\n	\nTer bespreking staat %s%s, omdat %s\n\n
-0x2ADD7C	\\lThe %s Alderman\n%s %s	\\lDe olderman %s\n%s %s
-0x2ADD80	\\lThe %s Alderman\n%s %s	\\lDe olderman %s\n%s %s
+0x2ADD7C	\\lThe %s Alderman\n%s %s	\\lDe %s olderman\n%s %s
+0x2ADD80	\\lThe %s Alderman\n%s %s	\\lDe %s olderman\n%s %s
 0x2ADD84	\\cExport tax in %s\n\\l\n	\\cUitvoerrecht in %s\n\\l\n
 0x2ADD88	\\cExtra tax in %s\n\\l\n	\\cExtra belasting in %s\n\\l\n
 0x2ADD8C	\\cPirate activity in %s\n\\l\n	\\cPiraterij bij %s\n\\l\n

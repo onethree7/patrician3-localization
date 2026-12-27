@@ -1338,6 +1338,7 @@ render	amtliche Nachricht: Elections	Officiellt meddelande: Val
 render	amtliche Nachricht: Hanse Day	Officiellt meddelande: Hansedag
 render	He demands 50% of the loot.	Han kräver 50 % av bytet.
 render	Are you willing to announce a celebration?	Vill Ni utlysa en fest?
+render	Prognose	Prognos
 addon	Pottery	Keramik
 addon	Rescheduling in	Ny frist om
 addon	Reschedule Counter	Uppskov
@@ -2264,8 +2265,8 @@ frag	day_many	{n} dagar
 0x2ADD58	has imposed an extra tax on Hanseatic League businesses.	har påfört hansans verksamheter en extra skatt.
 0x2ADD74	\n\\l\nAn extraordinary Hanse Day has been declared in %s on %d. %s %d	\n\\l\nEn extra hansedag har utlysts i %s den %d %s %d
 0x2ADD78	\nThe subject for discussion is %s%s as %s\n\n	\nTill diskussion står %s%s, eftersom %s\n\n
-0x2ADD7C	\\lThe %s Alderman\n%s %s	\\lÅldermannen i %s\n%s %s
-0x2ADD80	\\lThe %s Alderman\n%s %s	\\lÅldermannen i %s\n%s %s
+0x2ADD7C	\\lThe %s Alderman\n%s %s	\\lDen %s åldermannen\n%s %s
+0x2ADD80	\\lThe %s Alderman\n%s %s	\\lDen %s åldermannen\n%s %s
 0x2ADD84	\\cExport tax in %s\n\\l\n	\\cExporttull i %s\n\\l\n
 0x2ADD88	\\cExtra tax in %s\n\\l\n	\\cExtra skatt i %s\n\\l\n
 0x2ADD8C	\\cPirate activity in %s\n\\l\n	\\cPirateri i %s\n\\l\n
