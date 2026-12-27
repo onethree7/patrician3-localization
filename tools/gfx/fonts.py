@@ -3,7 +3,7 @@
 
 An atlas is one row of equally wide cells, one per character of the list at 0x2BF2C8
 of the executable (118 characters). The original cells stay as they are, except for í in
-the two El Greco fonts (see `tuck_accent`); the characters
+the two El Greco fonts (see `tuck_accent`) and X in the small Tiepolo black (see `flush_left`); the characters
 of NEW follow in the same order as NEW_CHARACTERS in src/files/font.rs.
 
 An accented letter is the original cell of its base letter plus the accent; the accent
@@ -294,6 +294,18 @@ def tuck_accent(cells, w, h):
     return cells
 
 
+def flush_left(cells, w, character):
+    """Moves a character to the left edge of its cell, where the others start.
+
+    X in tiepolo_black16 starts four pixels in, so a gap preceded every X ("E XPEDITION")."""
+    x = OLD.index(character) * w
+    cell = cells[:, x:x + w]
+    shift = int(np.nonzero(cell[..., 3].any(0))[0].min())
+    cells = cells.copy()
+    cells[:, x:x + w] = np.concatenate([cell[:, shift:], np.zeros((len(cell), shift, 4), np.uint8)], 1)
+    return cells
+
+
 def write_tga(path, image):
     """32-bit TGA, run-length encoded, bottom row first (the order AIM.dll expects)."""
     h, w = image.shape[:2]
@@ -363,6 +375,8 @@ def main():
         atlases.append(extend(name, w, h, ttf[file], size, base, atlas, done))
         if name.startswith('elgreco'):
             atlases[-1] = tuck_accent(atlases[-1], w, h)
+        if name == 'tiepolo_black16':
+            atlases[-1] = flush_left(atlases[-1], w, 'X')
         write_tga(path, atlases[-1])
         print(name, atlases[-1].shape[1], 'x', h)
     if a.preview:

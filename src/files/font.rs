@@ -252,6 +252,24 @@ mod tests {
         }
     }
 
+    /// The game advances by the ink of a cell and draws the empty columns before it as a gap.
+    #[test]
+    fn letters_start_at_the_left_edge_of_their_cell() {
+        for atlas in &ATLASES {
+            let picture = picture(&format!("{}.tga", atlas.path), Charset::Western).unwrap();
+            let count = extended_list(Charset::Western).unwrap().as_bytes().len();
+            let (width, height) = atlas.cell;
+            for letter in ('A'..='Z').chain('a'..='z') {
+                let cell = letter as usize - ' ' as usize;
+                let inked = |x: usize| {
+                    (0..height)
+                        .any(|y| picture[HEADER + ((y * count + cell) * width + x) * 4 + 3] > 40)
+                };
+                assert!(inked(0) || inked(1), "{}: {letter}", atlas.path);
+            }
+        }
+    }
+
     #[test]
     fn characters_are_listed_once() {
         for charset in CHARSETS {
