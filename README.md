@@ -2,7 +2,7 @@
 
 Play **Patrician III** (GOG and Steam) in your own language. This mod replaces the English game texts with translations: menus, trade goods, letters, chronicle and event messages, guild and Hanseatic League dialogues, missions, the campaign list, the tutorial, the credits, the names of towns, guilds, taverns and ships, and the pictures of the main menu. It is loaded by the [P3Modding modloader](https://p3modding.github.io/modloader.html) and also translates selected texts of the official mods.
 
-**Version 0.6.0** · Tested with GOG, Steam and P3Modding 0.1.15
+**Version 0.6.1** · Tested with GOG, Steam and P3Modding 0.1.15
 
 ## Available languages
 
@@ -58,7 +58,7 @@ Earlier versions were called "Deutschmod" and shipped as `german_localization.dl
 ![Main menu, game settings and market hall in German](docs/screenshots/uebersicht.jpg)
 
 This release has a tool included that will generate these start screens. (no stolen artwork/AI)
-![The main menu in all nine languages](docs/screenshots/hauptmenues.jpg)
+![The main menu in nine of the languages](docs/screenshots/hauptmenues.jpg)
 
 ## How it works
 
@@ -111,7 +111,7 @@ cargo test --locked --target i686-pc-windows-msvc
 
 ## License
 
-The mod code and our own contributions to the translation tables are licensed under the [Apache License 2.0](LICENSE). No graphics from the original game are included in this release.
+The mod code and our own contributions to the translation tables are licensed under the [Apache License 2.0](LICENSE). The font pictures in `data/fonts` are the exception: they extend the fonts of the original game and therefore contain its letters, which belong to the rights holders of the game. No other graphics from the original game are included in this release.
 
 ## Credits and origin
 
