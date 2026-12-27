@@ -20,7 +20,7 @@ Play **Patrician III** (GOG and Steam) in your own language. This mod replaces t
 
 "Not proofread" means: every text is translated, but no native speaker has reviewed it yet. Some sentences, which the game assembles from several pieces, can read a little awkwardly. Corrections are very welcome, see [docs/LANGUAGES.md](docs/LANGUAGES.md).
 
-> **Known limitation - missing font characters.** The game font has no glyphs for `å æ ø ñ ç ã õ ë ï œ`, `¡ ¿ « »` and capital accented letters, so these are replaced by plain letters in the translations (for example Swedish `Rådhus` is shown as `Radhus`, Danish/Norwegian `å` as `aa`). Proper characters need a patched game font. Details and the full substitution table: [docs/LANGUAGES.md](docs/LANGUAGES.md#character-set).
+The game's own fonts lack many letters (`å æ ø ñ ç ã õ ë ï œ`, `¡ ¿`, capitals such as `É`). The mod adds them, so every language is shown in its proper spelling. Details: [docs/LANGUAGES.md](docs/LANGUAGES.md#character-set).
 
 ## Installation
 
@@ -91,9 +91,10 @@ patrician3-localization/
 │   ├── files/              texts of the game files, one table per language, source.tsv = English
 │   ├── glossary/           town names per language
 │   ├── lang/               one table per additional language
+│   ├── fonts/              font atlases with the added characters (tools/gfx/fonts.py)
 │   └── gfx/                main menu pictures per language (not embedded; mods\localization\<code>\)
 ├── tools/                  packaging script, sample localization.ini, textkit/ (extraction, glossary),
-│                           gfx/ (main menu picture generator)
+│                           gfx/ (main menu picture and font generators)
 └── docs/                   language documentation, install guides, screenshots
 ```
 

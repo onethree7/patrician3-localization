@@ -16,8 +16,9 @@ FILES = {
     "scripts/namenfamilien.txt": ("names", None),
 }
 
-# Game font: ASCII plus these letters.
-FONT_EXTRA = set("äöüÄÖÜßáàâéèêíìîóòôúùû")
+# Fonts: ASCII, these letters of the original atlases and the added ones (NEW_CHARACTERS in
+# src/files/font.rs).
+FONT_EXTRA = set("äöüÄÖÜßáàâéèêíìîóòôúùû" "åÅæÆøØñÑçÇãÃõÕëËïÏœŒÁÀÂÉÈÊÍÌÎÓÒÔÚÙÛ¡¿–—„“”‚‘’…")
 
 
 def is_name_byte(byte: int) -> bool:

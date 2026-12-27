@@ -151,23 +151,22 @@ Limits of quality (cannot be verified by machine):
 
 ## Character set
 
-The game font is a bitmap font that only contains ASCII, `ä ö ü Ä Ö Ü ß` and the lowercase accents
-`á à â é è ê í ì î ó ò ô ú ù û` (checked glyph by glyph in the game). Every other character is drawn as
-an empty gap, so the translations use these substitutions (a unit test enforces the allowed set):
+The game draws its texts from six glyph atlases (`fonts/*.aim` in the archive, listed in `scripts/fonts.ini`)
+with one cell per character of a list in the executable. As released they hold ASCII, `ä ö ü Ä Ö Ü ß` and the
+lowercase accents `á à â é è ê í ì î ó ò ô ú ù û`; every other character is drawn as an empty gap.
 
-| Language | Substitution |
-|---|---|
-| sv | `å` -> `aa` (the older Swedish spelling, as in da and no) |
-| da, no | `å` -> `aa`, `æ` -> `ae`, `ø` -> `oe` (accepted digraph spelling) |
-| es | `ñ` -> `nn` (the Old Castilian spelling it comes from: anno, sennor), `¡` `¿` dropped |
-| pt | `ã` -> `a`, `õ` -> `o`, `ç` -> `c` |
-| fr | `ç` -> `c`, `ï` -> `i`, `œ` -> `oe`, `« »` -> `"` |
-| nl | `ë` -> `e`, `ï` -> `i` |
-| it | `È` -> `E'` |
-| all | capital accented letters lose the accent (`É` -> `E`), `º ª °` -> `o a o`, typographic quotes and dashes -> ASCII |
+The mod adds `å Å æ Æ ø Ø ñ Ñ ç Ç ã Ã õ Õ ë Ë ï Ï œ Œ`, the capitals `Á À Â É È Ê Í Ì Î Ó Ò Ô Ú Ù Û` and
+`¡ ¿ – — „ “ ” ‚ ‘ ’ …`. `src/files/font.rs` points the font loader at a longer character list and serves
+extended atlases (`data/fonts/*.tga`, part of the DLL) through the archiver hooks, so it works with every
+renderer. If another mod uses its own list or fonts, the game keeps the original ones. The atlases are made by
+`tools/gfx/fonts.py`: the original cells stay as they are, the new ones are drawn from the TrueType fonts in
+the same archive. A unit test allows only these characters in the tables.
 
-New fonts (or a font patch) would be needed for real `å æ ø ñ ç ã õ` glyphs. Not possible without
-that: Polish, Czech, Hungarian (partly), Baltic languages, Cyrillic, Greek.
+Not available:
+
+- `« » º ª ý ð`: some original mission texts end in uninitialized memory made of these characters, which would
+  become visible. Quotation marks are `"` in every language but German.
+- Characters outside Windows-1252, so no Polish, Czech, Hungarian, Baltic languages, Cyrillic or Greek.
 
 ## Style: the Hanseatic Middle Ages
 

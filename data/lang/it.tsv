@@ -1391,7 +1391,7 @@ frag	day_many	{n} giorni
 0x299D00	\\f1_\n\nThe public convoy %s will be leaving in %u days with the destination %s.	\\f1_\n\nIl convoglio pubblico %s salperà tra %u giorni con destinazione %s.
 0x299F78	Fire! Fire!	Al fuoco! Al fuoco!
 0x299F7C	Hopefully, the sea route will be free again soon	Speriamo che la rotta marittima torni presto libera
-0x299F94	We have not had a good celebration for a long time	E' da molto che non facciamo una bella festa
+0x299F94	We have not had a good celebration for a long time	È da molto che non facciamo una bella festa
 0x29A0F4	There is a shortage of %s	Scarseggia %s
 0x29A0F8	What we need most is %s	Ciò di cui abbiamo più bisogno è %s
 0x29A0FC	If only we had more %s	Se solo avessimo più %s
@@ -1619,7 +1619,7 @@ frag	day_many	{n} giorni
 0x29DA6C	Thank you for the supply within the prescribed period.	Grazie per la fornitura entro il termine stabilito.
 0x29DA70	You receive your premium of %u	Ricevete il vostro premio di %u
 0x29DA74	by %u. %s %u.	entro il %u %s %u.
-0x29DA78	It was a pleasure for me to do business with you.	E' stato un piacere fare affari con voi.
+0x29DA78	It was a pleasure for me to do business with you.	È stato un piacere fare affari con voi.
 0x29DA7C	"I thank you for the supply,	"Vi ringrazio per la fornitura,
 0x29DA80	because we can use it well.	perché ci torna molto utile.
 0x29DA84	As agreed upon you got per	Come pattuito, avete ricevuto per ogni
@@ -1954,7 +1954,7 @@ frag	day_many	{n} giorni
 0x2A4394	\\f1_The %i. %s %i would be a good date to have such a rampage of jollity that would make Bacchus and Lukullus go pale.\nThe playing figures will cost you %i\\C.\n\nAre you willing to announce a celebration?	\\f1_Il %i %s %i sarebbe un buon giorno per un tale baccanale da far impallidire Bacco e Lucullo.\nI figuranti vi costeranno %i\\C.\n\nVolete annunciare una festa?
 0x2A4398	\\f1_In order to organise a celebration, you must have a trading office in this town!	\\f1_Per organizzare una festa dovete avere un fondaco in questa città!
 0x2A43A0	\\f1_%s %s %s %s %s has chosen the %i. %s %i as jubilee day in his honour.\n\nYou should announce your celebration at a later time, to have the right attention.	\\f1_%s %s %s %s %s ha scelto il %i %s %i come giorno di giubileo in suo onore.\n\nDovreste annunciare la vostra festa più tardi, per ottenere la giusta attenzione.
-0x2A43A4	\\f1_Rejoice! It has been decided to have the planned celebration on %i. %s %i.\nMake sure that a few days before the event, you have enough food and drink of the most exquisite kind, as well as selected luxuries in your trading office.	\\f1_Rallegratevi! E' stato deciso di tenere la festa prevista il %i %s %i.\nAssicuratevi di avere, alcuni giorni prima dell'evento, abbastanza cibo e bevande della qualità più squisita, nonché generi di lusso scelti nel vostro fondaco.
+0x2A43A4	\\f1_Rejoice! It has been decided to have the planned celebration on %i. %s %i.\nMake sure that a few days before the event, you have enough food and drink of the most exquisite kind, as well as selected luxuries in your trading office.	\\f1_Rallegratevi! È stato deciso di tenere la festa prevista il %i %s %i.\nAssicuratevi di avere, alcuni giorni prima dell'evento, abbastanza cibo e bevande della qualità più squisita, nonché generi di lusso scelti nel vostro fondaco.
 0x2A4510	active	attivo
 0x2A4518	Automatic trade: The convoy leader %s cannot continue with the automatic trade	Commercio automatico: il capoconvoglio %s non può proseguire il commercio automatico
 0x2A451C	Automatic trade: %s is in too bad a condition	Commercio automatico: %s è in condizioni troppo cattive
@@ -2082,7 +2082,7 @@ frag	day_many	{n} giorni
 0x2A9640	\\f1_The proposal was rejected by %d votes to %d with %d abstentions. The town walls will not be enlarged for the time being.	\\f1_La proposta è stata respinta con %d voti contro %d, con %d astensioni. Per il momento le mura della città non saranno ampliate.
 0x2A9644	\\f1_The proposal was accepted by %d votes to %d, with %d abstentions. The military will be allowed to expand by one unit.	\\f1_La proposta è stata approvata con %d voti contro %d, con %d astensioni. La milizia potrà essere ampliata di un contingente.
 0x2A9648	\\f1_The proposal was rejected by %d votes to %d with %d abstentions. The military will not be allowed to expand for the time being.	\\f1_La proposta è stata respinta con %d voti contro %d, con %d astensioni. Per il momento la milizia non potrà essere ampliata.
-0x2A964C	\\f1_The proposal was accepted by %d votes to %d, with %d abstentions. A new tax rate has been set at %d%%.	\\f1_La proposta è stata approvata con %d voti contro %d, con %d astensioni. E' stata fissata una nuova aliquota del %d%%.
+0x2A964C	\\f1_The proposal was accepted by %d votes to %d, with %d abstentions. A new tax rate has been set at %d%%.	\\f1_La proposta è stata approvata con %d voti contro %d, con %d astensioni. È stata fissata una nuova aliquota del %d%%.
 0x2A9650	\\f1_The proposal was rejected by %d votes to %d with %d abstentions. The tax rate of %d%% remains unchanged.	\\f1_La proposta è stata respinta con %d voti contro %d, con %d astensioni. L'aliquota del %d%% resta invariata.
 0x2A9654	\\f1_You can choose between the following orders, each will allow you to be put forward as candidate for Alderman:	\\f1_Potete scegliere tra i seguenti incarichi; ciascuno vi permetterà di essere proposto come candidato a alderman:
 0x2A966C	\\f1_The Hanseatic League intends to create a new trade and production town in the %s. Negotiations with the prince have already been successfully concluded. Now they are looking for a town manager to erect the various buildings and build a town wall.	\\f1_La Lega Anseatica intende fondare una nuova città di commercio e produzione in %s. Le trattative con il principe si sono già concluse con successo. Ora si cerca un amministratore della città che erga i vari edifici e costruisca una cinta muraria.
@@ -2225,7 +2225,7 @@ frag	day_many	{n} giorni
 0x2ABB80	The following goods were stolen:\n\\c	Sono state rubate le seguenti merci:\n\\c
 0x2ABB84	\n\\lWe should employ more guards to prevent any more fiendish attacks.	\n\\lDovremmo impiegare più guardie per impedire altri attacchi infami.
 0x2ABD0C	,\n\n\\lOur warehouses in %s were broken into last night.	,\n\n\\lLa notte scorsa dei ladri si sono introdotti nei nostri magazzini a %s.
-0x2ABD14	 It has transpired that the culprit was in the employ of your opponent, %s %s %s %s %s.	 E' emerso che il colpevole era al servizio del vostro avversario, %s %s %s %s %s.
+0x2ABD14	 It has transpired that the culprit was in the employ of your opponent, %s %s %s %s %s.	 È emerso che il colpevole era al servizio del vostro avversario, %s %s %s %s %s.
 0x2ABDB4	\n\\lOne of our warehouses has been lost in the town fire.	\n\\lUno dei nostri magazzini è andato perduto nell'incendio della città.
 0x2AC490	\\cBoycott of %s\n\n\\l	\\cBoicottaggio di %s\n\n\\l
 0x2AC498	\\cPirate fleet in %s\n\n\\l	\\cFlotta pirata a %s\n\n\\l
@@ -2253,9 +2253,9 @@ frag	day_many	{n} giorni
 0x2ADD20	The request for boycotting the town of %s was rejected by %u votes to %u.	La richiesta di boicottare la città di %s è stata respinta con %u voti contro %u.
 0x2ADD24	The motion for boycotting the town of %s was carried with %u votes. %u votes against this motion were recorded.	La proposta di boicottare la città di %s è stata approvata con %u voti. Sono stati registrati %u voti contrari a questa proposta.
 0x2ADD28	A request to impose a large fine on %s was rejected by %u votes to %u.	Una richiesta di infliggere una multa elevata a %s è stata respinta con %u voti contro %u.
-0x2ADD2C	It was decided to impose a large fine on the town of %s by %u votes. A total of %u votes were recorded rejecting this idea.	E' stato deciso di infliggere una multa elevata alla città di %s con %u voti. In totale sono stati registrati %u voti contrari a questa idea.
+0x2ADD2C	It was decided to impose a large fine on the town of %s by %u votes. A total of %u votes were recorded rejecting this idea.	È stato deciso di infliggere una multa elevata alla città di %s con %u voti. In totale sono stati registrati %u voti contrari a questa idea.
 0x2ADD30	A request for imposing a moderate fine on %s was rejected by %u votes to %u.	Una richiesta di infliggere una multa moderata a %s è stata respinta con %u voti contro %u.
-0x2ADD34	It was decided to impose a moderate fine on the town of %s with %u votes. There were %u votes objecting to this fine.	E' stato deciso di infliggere una multa moderata alla città di %s con %u voti. Vi sono stati %u voti contrari a questa multa.
+0x2ADD34	It was decided to impose a moderate fine on the town of %s with %u votes. There were %u votes objecting to this fine.	È stato deciso di infliggere una multa moderata alla città di %s con %u voti. Vi sono stati %u voti contrari a questa multa.
 0x2ADD38	The request for imposing a small fine on %s was rejected by %u votes to %u.	La richiesta di infliggere una multa lieve a %s è stata respinta con %u voti contro %u.
 0x2ADD3C	A motion was carried by %$2$u votes to impose a small fine on the town of %$1$s. There were %$3$u votes objecting to this fine.	Con %$2$u voti è stata approvata una proposta di infliggere una multa lieve alla città di %$1$s. Vi sono stati %$3$u voti contrari a questa multa.
 0x2ADD44	\\cProvide a ship for the blockade\n\\l\n	\\cMettere a disposizione una nave per il blocco\n\\l\n
@@ -2298,7 +2298,7 @@ frag	day_many	{n} giorni
 0x2AE640	%u%s %s has been confiscated from your hometown's trading office.	%u%s %s sono stati confiscati dal fondaco della vostra città natale.
 0x2AE644	You will not be permitted to run into the port of %s for the next %u weeks.	Non vi sarà consentito entrare nel porto di %s per le prossime %u settimane.
 0x2AE648	\n\n\\dIt was decided today that there is no proof that you have committed a punishable act undermining the good of the Hanseatic League.	\n\n\\dOggi è stato deciso che non vi sono prove che abbiate commesso un atto punibile che mina il bene della Lega Anseatica.
-0x2AE928	We have managed to sell your building (%$2$s) at the %$1$s Guild's auction. It was sold at a price of %d00\\C to %s %s. The money has already been transferred to your account. We hope you don't object to us having withheld the small sum of %d0\\C in recompense for our services.	Siamo riusciti a vendere il vostro edificio (%$2$s) all'asta della gilda di %$1$s. E' stato venduto al prezzo di %d00\\C a %s %s. Il denaro è già stato accreditato sul vostro conto. Speriamo che non abbiate nulla in contrario al fatto che abbiamo trattenuto la modesta somma di %d0\\C a compenso dei nostri servigi.
+0x2AE928	We have managed to sell your building (%$2$s) at the %$1$s Guild's auction. It was sold at a price of %d00\\C to %s %s. The money has already been transferred to your account. We hope you don't object to us having withheld the small sum of %d0\\C in recompense for our services.	Siamo riusciti a vendere il vostro edificio (%$2$s) all'asta della gilda di %$1$s. È stato venduto al prezzo di %d00\\C a %s %s. Il denaro è già stato accreditato sul vostro conto. Speriamo che non abbiate nulla in contrario al fatto che abbiamo trattenuto la modesta somma di %d0\\C a compenso dei nostri servigi.
 0x2AE92C	We were unfortunately unable to sell your building (%s) at todays auction at the %s Guild.	Purtroppo non siamo riusciti a vendere il vostro edificio (%s) all'asta di oggi presso la gilda di %s.
 0x2AE930	You have aquired your own building (%$2$s) at todays auction in %$1$s at a cost of %d00\\C. Trader's mood swings might be variable, but one thing that remains certain is our fee of %d0\\C.	Avete acquistato il vostro edificio (%$2$s) all'asta di oggi a %$1$s al prezzo di %d00\\C. L'umore dei mercanti può essere variabile, ma una cosa resta certa: la nostra commissione di %d0\\C.
 0x2AE934	You have aquired a building (%$2$s) at the %$1$s Guild's auction today for the sum of %d00\\C bought from %s %s.	Avete acquistato oggi un edificio (%$2$s) all'asta della gilda di %$1$s per la somma di %d00\\C, comprato da %s %s.
@@ -2465,7 +2465,7 @@ frag	day_many	{n} giorni
 0x2B28E0	The %s is attacking.	La %s attacca.
 0x2B28E4	%s %s has discovered a new world.	%s %s ha scoperto un nuovo mondo.
 0x2B28EC	%s %s takes over the chair of the Hanseatic League.	%s %s assume la presidenza della Lega Anseatica.
-0x2B28F0	A message has been received.	E' stato ricevuto un messaggio.
+0x2B28F0	A message has been received.	È stato ricevuto un messaggio.
 0x2B28F4	Plague has broken out in %s	La peste è scoppiata a %s
 0x2B28F8	Fire has broken out in %s	Un incendio è scoppiato a %s
 0x2B28FC	Some of your goods have been impounded in %s.	Parte delle vostre merci è stata pignorata a %s.
@@ -2522,7 +2522,7 @@ frag	day_many	{n} giorni
 0x2B394C	You received rental income of %u\\C for your houses last week.	La settimana scorsa avete ricevuto %u\\C di affitti per le vostre case.
 0x2B3950	Rent of %u\\C for additionally rented warehouses has to be paid.\n	Per i magazzini presi in affitto in aggiunta si devono pagare %u\\C di affitto.\n
 0x2B39F0	Taxes for your trading offices and workshops last week amounted to %u\\C.\n	Le tasse per i vostri fondachi e le vostre botteghe ammontavano la settimana scorsa a %u\\C.\n
-0x2B39F4	You received rent of %u for your houses. Property tax of %u\\C was paid.	Avete ricevuto %u di affitti per le vostre case. E' stata pagata un'imposta sugli immobili di %u\\C.
+0x2B39F4	You received rent of %u for your houses. Property tax of %u\\C was paid.	Avete ricevuto %u di affitti per le vostre case. È stata pagata un'imposta sugli immobili di %u\\C.
 0x2B3AA0	A loan of %i\\C that you took out on %u-%u-%u is due in %s	Un prestito di %i\\C che avete contratto il %u-%u-%u scade oggi a %s
 0x2B3D70	Because you have not repaid your debt in %s, Your wealth %u\\C will be seized.\nYour lender informed you, dutifully and early enough, about the threatening situation, the seizure is therefore legal and final.	Poiché non avete rimborsato il vostro debito a %s, il vostro patrimonio di %u\\C sarà pignorato.\nIl vostro prestatore vi ha informato della situazione minacciosa con diligenza e con largo anticipo; il pignoramento è dunque legale e definitivo.
 0x2B3D74	Because you are in arrears with your payments, goods in %s to the value of %u\\C will be seized.\nYour lender informed you, dutifully and early enough, about the threatening situation. The seizure is therefore legal and final.	Poiché siete in ritardo con i pagamenti, a %s saranno pignorate merci per un valore di %u\\C.\nIl vostro prestatore vi ha informato della situazione minacciosa con diligenza e con largo anticipo. Il pignoramento è dunque legale e definitivo.
@@ -2772,7 +2772,7 @@ frag	day_many	{n} giorni
 0x2C2E20	with a loading capacity of %u	con una capacità di carico di %u
 0x2C2E24	and in %u%% condition	e in condizioni del %u%%
 0x2C2E28	The estimated value of the ship is %u	Il valore stimato della nave è di %u
-0x2C2E2C	It's property of %s %s.	E' proprietà di %s %s.
+0x2C2E2C	It's property of %s %s.	È proprietà di %s %s.
 0x2C2E30	The current bid of %u	L'offerta attuale di %u
 0x2C2E34	comes from %s %s.	proviene da %s %s.
 0x2C2E64	The cost of joining the guild	L'ingresso nella gilda
@@ -3193,7 +3193,7 @@ frag	day_many	{n} giorni
 0x2ABA94	You received a contract 	Avete ricevuto l'incarico di 
 0x2ABB78	,\n\n\\lLast night our warehouses in 	,\n\n\\lNella notte scorsa i nostri magazzini di 
 0x2ABB7C	 were the target of thieves.\n	 sono stati visitati dai ladri.\n
-0x2ABD10	 However the ever vigilant guards were able to capture the culprit. He was immediately handed over to the townguard.	 Grazie alla vigilanza attenta delle guardie, il colpevole è stato però catturato. E' stato subito consegnato alla guardia cittadina.
+0x2ABD10	 However the ever vigilant guards were able to capture the culprit. He was immediately handed over to the townguard.	 Grazie alla vigilanza attenta delle guardie, il colpevole è stato però catturato. È stato subito consegnato alla guardia cittadina.
 0x2ABD18	 A charge has already been brought against this trader.	 Contro questo mercante è già stata presentata denuncia.
 0x2ABD1C	 The vigilant town guard managed to capture the culprit.	 La vigile guardia cittadina è però riuscita a catturare il colpevole.
 0x2ABDB8	 The following goods were engulfed by flames:\n\\c	 Le seguenti merci sono state distrutte dalle fiamme:\n\\c

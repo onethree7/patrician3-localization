@@ -1,26 +1,15 @@
-"""Replaces characters the game font cannot draw (see docs/LANGUAGES.md#character-set)."""
+"""Replaces characters the game fonts cannot draw (see docs/LANGUAGES.md#character-set)."""
 import unicodedata
 
 from files import FONT_EXTRA
 
-COMMON = {"«": '"', "»": '"', "“": '"', "”": '"', "„": '"', "‘": "'", "’": "'",
-          "–": "-", "—": "-", "…": "...", "º": "o", "ª": "a", "°": "o"}
-PER_LANGUAGE = {
-    "fr": {"ç": "c", "ï": "i", "œ": "oe", "ë": "e", "ÿ": "y"},
-    "nl": {"ë": "e", "ï": "i"},
-    "sv": {"å": "a", "Å": "A"},
-    "da": {"å": "aa", "æ": "ae", "ø": "oe", "Å": "Aa", "Æ": "Ae", "Ø": "Oe"},
-    "no": {"å": "aa", "æ": "ae", "ø": "oe", "Å": "Aa", "Æ": "Ae", "Ø": "Oe"},
-    "es": {"ñ": "ni", "Ñ": "Ni", "¡": "", "¿": ""},
-    "pt": {"ã": "a", "õ": "o", "ç": "c", "Ã": "A", "Õ": "O", "Ç": "C"},
-    "it": {"È": "E'"},
-}
+COMMON = {"«": '"', "»": '"', "º": "o", "ª": "a", "°": "o"}
 
 
 def fix(language: str, text: str) -> str:
     if language == "de":
         return text
-    for a, b in {**COMMON, **PER_LANGUAGE.get(language, {})}.items():
+    for a, b in COMMON.items():
         text = text.replace(a, b)
     out = []
     for c in text:

@@ -1,9 +1,9 @@
 # Town names per language. Column 1 is the name in the English map (maps/Standard24.gmf),
 # column 2 other English spellings used in texts. An empty cell keeps the English map name.
-# Rule: the form customary in the language; the game font has no å æ ø ñ ç ã õ and no
-# capital accented letters (see docs/LANGUAGES.md).
+# Rule: the form customary in the language, with the characters of the game fonts
+# (see docs/LANGUAGES.md).
 english	aliases	de	fr	nl	es	it	pt	sv	da	no
-Edinburgh			Edimbourg		Edimburgo	Edimburgo	Edimburgo			
+Edinburgh			Édimbourg		Edimburgo	Edimburgo	Edimburgo			
 Newcastle										
 Scarborough										
 Boston										
@@ -21,13 +21,13 @@ Luebeck	Lubeck,Lübeck	Lübeck	Lübeck	Lübeck	Lübeck	Lubecca	Lübeck	Lübeck	L
 Rostock										
 Bergen										
 Stavanger										
-Tönsberg	Tonsberg								Toensberg	Toensberg
+Tönsberg	Tonsberg								Tønsberg	Tønsberg
 Oslo										
 Aalborg										
 Göteborg	Gothenburg				Gotemburgo		Gotemburgo			
-Naestved										
-Malmö	Malmo									
-Ahus									Aahus	Aahus
+Naestved								Næstved	Næstved	Næstved
+Malmö	Malmo								Malmø	Malmø
+Ahus								Åhus	Åhus	Åhus
 Stockholm					Estocolmo	Stoccolma	Estocolmo			
 Visby										
 Helsinki								Helsingfors		
